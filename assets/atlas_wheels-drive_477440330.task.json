@@ -1,0 +1,172 @@
+{
+ "format": "esasim.robot-task/1",
+ "name": "atlas_wheels-drive",
+ "description": "Drive: follow a commanded forward speed and turn rate on flat ground, and stop when told to.",
+ "robot": {
+  "file": "atlas_wheels_477440330.xml"
+ },
+ "scene": {
+  "friction": 1.0
+ },
+ "observations": "profile",
+ "conditions": {
+  "tipped": {
+   "term": "tipped_over",
+   "params": {
+    "max_deg": 60
+   }
+  }
+ },
+ "commands": {
+  "lin_x": [
+   -1.0,
+   1.5
+  ],
+  "lin_y": [
+   0,
+   0
+  ],
+  "ang_z": [
+   -1.5,
+   1.5
+  ],
+  "resample_s": [
+   3,
+   6
+  ],
+  "still_share": 0.15
+ },
+ "rewards": [
+  {
+   "term": "track_lin_vel_xy",
+   "weight": 2.0,
+   "params": {
+    "std": 0.4
+   }
+  },
+  {
+   "term": "track_ang_vel_z",
+   "weight": 1.0,
+   "params": {
+    "std": 0.4
+   }
+  },
+  {
+   "term": "alive",
+   "weight": 0.2
+  },
+  {
+   "term": "lin_vel_z_l2",
+   "weight": -2.0
+  },
+  {
+   "term": "ang_vel_xy_l2",
+   "weight": -0.05
+  },
+  {
+   "term": "action_rate",
+   "weight": -0.01
+  },
+  {
+   "term": "tilt_l2",
+   "name": "flat_orientation",
+   "weight": -2.0
+  },
+  {
+   "term": "terminated",
+   "weight": -50.0
+  },
+  {
+   "term": "default_pose",
+   "name": "keep_pose",
+   "weight": 0.5,
+   "params": {
+    "sigma": 1.0
+   }
+  },
+  {
+   "term": "joint_limits",
+   "weight": -1.0
+  }
+ ],
+ "terminations": [
+  {
+   "term": "time_out",
+   "seconds": 15
+  },
+  {
+   "term": "condition",
+   "name": "tipped"
+  }
+ ],
+ "events": {
+  "startup": [],
+  "reset": [
+   {
+    "term": "random_yaw"
+   }
+  ],
+  "interval": [
+   {
+    "term": "push",
+    "params": {
+     "every_s": [
+      6,
+      10
+     ],
+     "speed": [
+      0.1,
+      0.3
+     ]
+    }
+   }
+  ]
+ },
+ "curriculum_terms": [
+  {
+   "term": "ramp",
+   "params": {
+    "setting": "command:lin_x",
+    "from": [
+     -0.3,
+     0.5
+    ],
+    "to": [
+     -1.0,
+     1.5
+    ],
+    "steps": 5,
+    "promote_at": 0.7,
+    "in_score": false
+   }
+  },
+  {
+   "term": "ramp",
+   "params": {
+    "setting": "command:ang_z",
+    "from": [
+     -0.5,
+     0.5
+    ],
+    "to": [
+     -1.5,
+     1.5
+    ],
+    "steps": 5,
+    "promote_at": 0.7,
+    "in_score": false
+   }
+  }
+ ],
+ "success": {
+  "survive": true
+ },
+ "training": {
+  "preset": "locomotion",
+  "minutes": 15,
+  "learning_rate": 0.001,
+  "schedule": "adaptive",
+  "init_std": 0.8
+ },
+ "credits": "Scenario written by Robot Lab's New robot for Boston Dynamics Atlas on wheels; edit it freely."
+}

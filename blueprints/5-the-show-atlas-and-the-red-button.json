@@ -1,0 +1,95 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 318
+    },
+    "name": "5 · THE SHOW: Atlas and the red button",
+    "description": "Five Atlases on wheels dance into 2027. A tribute to the work of Boston Dynamics.",
+    "published_version": 0,
+    "updated": "2026-12-28 17:24:32",
+    "graph": {
+        "nodes": [
+            {
+                "id": "files",
+                "type": "project-assets",
+                "x": -420,
+                "y": 0,
+                "params": {
+                    "files": "lib/*.py, atlas_wheels_477440330.xml, motions/*.json"
+                },
+                "title": "Atlas, movements and library"
+            },
+            {
+                "id": "policy",
+                "type": "project-assets",
+                "x": -420,
+                "y": 200,
+                "params": {
+                    "files": "policies/dance/*.pt"
+                },
+                "title": "What it learned in flow 3"
+            },
+            {
+                "id": "perform",
+                "type": "ws-atlas-ny27-perform",
+                "x": 0,
+                "y": 60,
+                "params": {
+                    "before": "",
+                    "after": "",
+                    "plan": "",
+                    "seed": 2027,
+                    "backend": "NVIDIA"
+                },
+                "title": "Atlas performs, in simulation"
+            },
+            {
+                "id": "stage",
+                "type": "ws-atlas-ny27-stage",
+                "x": 460,
+                "y": 60,
+                "params": [],
+                "title": "Atlas and the red button"
+            }
+        ],
+        "edges": [
+            {
+                "id": "files.files>perform.files",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "perform",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "policy.files>perform.policy",
+                "from": {
+                    "node": "policy",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "perform",
+                    "port": "policy"
+                }
+            },
+            {
+                "id": "perform.results>stage.results",
+                "from": {
+                    "node": "perform",
+                    "port": "results"
+                },
+                "to": {
+                    "node": "stage",
+                    "port": "results"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}

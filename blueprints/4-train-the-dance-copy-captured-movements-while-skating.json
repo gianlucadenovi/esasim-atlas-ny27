@@ -1,0 +1,142 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 315
+    },
+    "name": "4 · TRAIN the dance: copy captured movements while skating",
+    "description": "Atlas learns with SuperMimic to follow human dances (Mixamo) and its own skating, on two wheels, with a live view.",
+    "published_version": 1,
+    "updated": "2026-12-28 19:13:35",
+    "graph": {
+        "nodes": [
+            {
+                "id": "files",
+                "type": "project-assets",
+                "x": -420,
+                "y": 0,
+                "params": {
+                    "files": "lib/*.py, atlas_wheels_477440330.xml, motions/*.json"
+                },
+                "title": "Atlas, movements and library"
+            },
+            {
+                "id": "skate",
+                "type": "project-assets",
+                "x": -420,
+                "y": 200,
+                "params": {
+                    "files": "policies/skate/*.pt"
+                },
+                "title": "What it learned at skating school (flow 3)"
+            },
+            {
+                "id": "learn",
+                "type": "ws-atlas-ny27-learn",
+                "x": 0,
+                "y": 0,
+                "params": {
+                    "task": "Copy the movements",
+                    "minutes": 90,
+                    "seed": 1,
+                    "backend": "NVIDIA"
+                },
+                "title": "Learn to dance",
+                "keep": {
+                    "folder": "policies/dance",
+                    "ports": [
+                        "policy",
+                        "curve"
+                    ]
+                }
+            },
+            {
+                "id": "live",
+                "type": "telemetry",
+                "x": 420,
+                "y": 120,
+                "params": {
+                    "interval": 2,
+                    "channels": "race,clip,dance",
+                    "keep": 3000
+                },
+                "title": "Live figures"
+            },
+            {
+                "id": "dash",
+                "type": "ws-atlas-ny27-dashboard",
+                "x": 840,
+                "y": 0,
+                "params": [],
+                "title": "Atlas while it learns to dance"
+            }
+        ],
+        "edges": [
+            {
+                "id": "files.files>learn.files",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "learn",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "skate.files>learn.start",
+                "from": {
+                    "node": "skate",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "learn",
+                    "port": "start"
+                }
+            },
+            {
+                "id": "learn.telemetry>live.from",
+                "from": {
+                    "node": "learn",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "live",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "live.stream>dash.live",
+                "from": {
+                    "node": "live",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "dash",
+                    "port": "live"
+                }
+            },
+            {
+                "id": "learn.curve>dash.results",
+                "from": {
+                    "node": "learn",
+                    "port": "curve"
+                },
+                "to": {
+                    "node": "dash",
+                    "port": "results"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": {
+                "dash": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 6,
+                    "h": 7
+                }
+            }
+        }
+    }
+}

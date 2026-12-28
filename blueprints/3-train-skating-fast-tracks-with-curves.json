@@ -1,0 +1,121 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 323
+    },
+    "name": "3 · TRAIN skating: fast tracks with curves",
+    "description": "The skating school: straights, long arcs, slaloms and figure eights at up to 2.7 m/s. Atlas learns to lean, push off and glide before it dances.",
+    "published_version": 1,
+    "updated": "2026-12-28 20:06:00",
+    "graph": {
+        "nodes": [
+            {
+                "id": "files",
+                "type": "project-assets",
+                "x": -420,
+                "y": 0,
+                "params": {
+                    "files": "lib/*.py, atlas_wheels_477440330.xml, motions/*.json"
+                },
+                "title": "Atlas, movements and library"
+            },
+            {
+                "id": "learn",
+                "type": "ws-atlas-ny27-learn",
+                "x": 0,
+                "y": 0,
+                "params": {
+                    "task": "Skate on fast tracks",
+                    "minutes": 45,
+                    "seed": 1,
+                    "backend": "NVIDIA"
+                },
+                "title": "Learn to skate",
+                "keep": {
+                    "folder": "policies/skate",
+                    "ports": [
+                        "policy",
+                        "curve"
+                    ]
+                }
+            },
+            {
+                "id": "live",
+                "type": "telemetry",
+                "x": 420,
+                "y": 120,
+                "params": {
+                    "interval": 2,
+                    "channels": "race,clip,dance",
+                    "keep": 3000
+                },
+                "title": "Live figures"
+            },
+            {
+                "id": "dash",
+                "type": "ws-atlas-ny27-dashboard",
+                "x": 840,
+                "y": 0,
+                "params": [],
+                "title": "Atlas at skating school"
+            }
+        ],
+        "edges": [
+            {
+                "id": "files.files>learn.files",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "learn",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "learn.telemetry>live.from",
+                "from": {
+                    "node": "learn",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "live",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "live.stream>dash.live",
+                "from": {
+                    "node": "live",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "dash",
+                    "port": "live"
+                }
+            },
+            {
+                "id": "learn.curve>dash.results",
+                "from": {
+                    "node": "learn",
+                    "port": "curve"
+                },
+                "to": {
+                    "node": "dash",
+                    "port": "results"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": {
+                "dash": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 6,
+                    "h": 7
+                }
+            }
+        }
+    }
+}

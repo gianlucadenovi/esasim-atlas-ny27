@@ -5,11 +5,140 @@
         "workspace": "Gianluca De Novi's workspace"
     },
     "name": "Atlas NY27",
-    "description": "A Boston Dynamics Atlas on wheels learns with SuperMimic in MuJoCo to stand, roll, step and cross the G1's obstacle course, then to copy captured human movements while balancing, and performs a New Year 2027 show.",
+    "description": "Atlas on wheels learns in simulation to roll, step, cross obstacles and dance, then performs a New Year show. A tribute to the work of Boston Dynamics.",
     "type": "robotics",
     "cover": "c2",
     "cover_file": "assets/cover.svg",
-    "readme": null,
-    "blueprints": [],
-    "blocks": []
+    "readme": "README.md",
+    "blueprints": [
+        {
+            "name": "1 · TRAIN the basics: stand, roll, walk, obstacles",
+            "file": "blueprints/1-train-the-basics-stand-roll-walk-obstacles.json",
+            "published_version": 3,
+            "nodes": 4
+        },
+        {
+            "name": "2 · TEST the basics: levels and traps",
+            "file": "blueprints/2-test-the-basics-levels-and-traps.json",
+            "published_version": 0,
+            "nodes": 4
+        },
+        {
+            "name": "3 · TRAIN skating: fast tracks with curves",
+            "file": "blueprints/3-train-skating-fast-tracks-with-curves.json",
+            "published_version": 1,
+            "nodes": 4
+        },
+        {
+            "name": "4 · TEST the dance: every move, and when things go wrong",
+            "file": "blueprints/4-test-the-dance-every-move-and-when-things-go-wrong.json",
+            "published_version": 0,
+            "nodes": 4
+        },
+        {
+            "name": "4 · TRAIN the dance: copy captured movements while skating",
+            "file": "blueprints/4-train-the-dance-copy-captured-movements-while-skating.json",
+            "published_version": 1,
+            "nodes": 5
+        },
+        {
+            "name": "5 · THE SHOW: Atlas and the red button",
+            "file": "blueprints/5-the-show-atlas-and-the-red-button.json",
+            "published_version": 0,
+            "nodes": 4
+        },
+        {
+            "name": "6 · THE FILM: rendered like cinema",
+            "file": "blueprints/6-the-film-rendered-like-cinema.json",
+            "published_version": 1,
+            "nodes": 5
+        },
+        {
+            "name": "Choose the moves: pick Mixamo animations and test them",
+            "file": "blueprints/choose-the-moves-pick-mixamo-animations-and-test-them.json",
+            "published_version": 0,
+            "nodes": 4
+        },
+        {
+            "name": "Lab · Compose the show's music",
+            "file": "blueprints/lab-compose-the-show-s-music.json",
+            "published_version": 5,
+            "nodes": 8
+        },
+        {
+            "name": "Lab · Fetch a training's safety copy",
+            "file": "blueprints/lab-fetch-a-training-s-safety-copy.json",
+            "published_version": 2,
+            "nodes": 1
+        },
+        {
+            "name": "Lab · Music: choose the style (six auditions)",
+            "file": "blueprints/lab-music-choose-the-style-six-auditions.json",
+            "published_version": 1,
+            "nodes": 12
+        },
+        {
+            "name": "Lab · The soundtrack: big beat",
+            "file": "blueprints/lab-the-soundtrack-big-beat.json",
+            "published_version": 1,
+            "nodes": 6
+        }
+    ],
+    "blocks": [
+        {
+            "id": "ws-atlas-ny27-learn",
+            "version": 2,
+            "name": "Atlas NY27 · Learn"
+        },
+        {
+            "id": "ws-atlas-ny27-dashboard",
+            "version": 5,
+            "name": "Atlas NY27 · Dashboard"
+        },
+        {
+            "id": "ws-atlas-ny27-test",
+            "version": 1,
+            "name": "Atlas NY27 · Test"
+        },
+        {
+            "id": "ws-atlas-ny27-perform",
+            "version": 3,
+            "name": "Atlas NY27 · Perform"
+        },
+        {
+            "id": "ws-atlas-ny27-stage",
+            "version": 1,
+            "name": "Atlas NY27 · Stage"
+        },
+        {
+            "id": "ws-atlas-ny27-film",
+            "version": 1,
+            "name": "Atlas NY27 · Film"
+        },
+        {
+            "id": "ws-atlas-ny27-moves",
+            "version": 1,
+            "name": "Atlas NY27 · Moves"
+        },
+        {
+            "id": "ws-text-to-music",
+            "version": 50,
+            "name": "Text to music"
+        },
+        {
+            "id": "ws-music-takes-listen-rate-download",
+            "version": 15,
+            "name": "Music takes · listen, rate, download"
+        },
+        {
+            "id": "ws-atlas-ny27-soundtrack",
+            "version": 1,
+            "name": "Atlas NY27 · Soundtrack"
+        },
+        {
+            "id": "ws-atlas-ny27-fetch-safety-copy",
+            "version": 1,
+            "name": "Atlas NY27 · Fetch safety copy"
+        }
+    ]
 }

@@ -1,0 +1,12 @@
+<mujoco model="atlas_wheels on a floor">
+  <include file="atlas_wheels_477440330.xml"/>
+  <visual><headlight ambient="0.35 0.35 0.35" diffuse="0.5 0.5 0.5"/><global offwidth="1920" offheight="1080"/></visual>
+  <asset>
+    <texture name="scene_grid" type="2d" builtin="checker" rgb1="0.55 0.57 0.60" rgb2="0.50 0.52 0.55" width="512" height="512"/>
+    <material name="scene_floor" texture="scene_grid" texrepeat="10 10" reflectance="0.05"/>
+  </asset>
+  <worldbody>
+    <light pos="1 -1 4" dir="-0.2 0.2 -1" diffuse="0.6 0.6 0.6"/>
+    <geom name="scene_floor" type="plane" size="10 10 0.1" material="scene_floor" friction="1 0.005 0.0001"/>
+  </worldbody>
+</mujoco>

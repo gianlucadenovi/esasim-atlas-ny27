@@ -1,0 +1,354 @@
+{
+ "format": "esasim.robot-profile/1",
+ "name": "Boston Dynamics Atlas on wheels",
+ "model": "atlas_wheels_477440330.xml",
+ "view": "atlas_wheels_477440330.robot.json",
+ "kind": "wheel-legged",
+ "source": {
+  "from": "lab/Atlas wheels.glb",
+  "license": "mesh: EloiStree (Beerware), reworked; the rest of the package CC BY 4.0",
+  "credit": "mesh: EloiStree (Beerware, generated with AI); package: Gianluca De Novi"
+ },
+ "base": "pelvis",
+ "body": {
+  "wheels": [
+   "l_wheel",
+   "r_wheel"
+  ],
+  "feet": [
+   "l_wheel",
+   "r_wheel"
+  ],
+  "legs": 2,
+  "torso": "torso",
+  "standing_height": "auto",
+  "fall_height": 0.394,
+  "step_height": 0.087,
+  "end_effector": "torso",
+  "fingers": [
+   "l_thumb_base",
+   "l_thumb_tip",
+   "l_index_proximal",
+   "l_index_distal",
+   "l_middle_proximal",
+   "l_middle_distal",
+   "r_thumb_base",
+   "r_thumb_tip",
+   "r_index_proximal",
+   "r_index_distal",
+   "r_middle_proximal",
+   "r_middle_distal"
+  ]
+ },
+ "joint_groups": {
+  "legs": "l_hip_pitch|l_hip_roll|l_hip_yaw|l_knee|r_hip_pitch|r_hip_roll|r_hip_yaw|r_knee",
+  "upper": "waist_yaw|waist_pitch|neck_yaw|neck_pitch|l_shoulder_pitch|l_shoulder_roll|l_shoulder_yaw|l_elbow|l_wrist_yaw|l_wrist_pitch|l_wrist_roll|r_shoulder_pitch|r_shoulder_roll|r_shoulder_yaw|r_elbow|r_wrist_yaw|r_wrist_pitch|r_wrist_roll",
+  "waist": "waist_yaw|waist_pitch",
+  "neck": "neck_yaw|neck_pitch",
+  "shoulders": "l_shoulder_pitch|l_shoulder_roll|l_shoulder_yaw|r_shoulder_pitch|r_shoulder_roll|r_shoulder_yaw",
+  "elbows": "l_elbow|r_elbow",
+  "wrists": "l_wrist_yaw|l_wrist_pitch|l_wrist_roll|r_wrist_yaw|r_wrist_pitch|r_wrist_roll",
+  "hands": "l_thumb_yaw|l_thumb_flex|l_index_mcp|l_index_pip|l_middle_mcp|l_middle_pip|r_thumb_yaw|r_thumb_flex|r_index_mcp|r_index_pip|r_middle_mcp|r_middle_pip",
+  "hips_pitch": "l_hip_pitch|r_hip_pitch",
+  "hips_roll": "l_hip_roll|r_hip_roll",
+  "hips_yaw": "l_hip_yaw|r_hip_yaw",
+  "knees": "l_knee|r_knee",
+  "wheels": "l_wheel|r_wheel",
+  "all": ".*"
+ },
+ "default_pose": {
+  "waist_yaw": 0.0,
+  "waist_pitch": 0.1,
+  "neck_yaw": 0.0,
+  "neck_pitch": 0.0,
+  "l_shoulder_pitch": 0.0,
+  "l_shoulder_roll": 0.1,
+  "l_shoulder_yaw": 0.0,
+  "l_elbow": 0.7,
+  "l_wrist_yaw": 0.0,
+  "l_wrist_pitch": 0.0,
+  "l_wrist_roll": 0.0,
+  "l_thumb_yaw": 0.0,
+  "l_thumb_flex": 0.0,
+  "l_index_mcp": 0.0,
+  "l_index_pip": 0.0,
+  "l_middle_mcp": 0.0,
+  "l_middle_pip": 0.0,
+  "r_shoulder_pitch": 0.0,
+  "r_shoulder_roll": 0.1,
+  "r_shoulder_yaw": 0.0,
+  "r_elbow": 0.7,
+  "r_wrist_yaw": 0.0,
+  "r_wrist_pitch": 0.0,
+  "r_wrist_roll": 0.0,
+  "r_thumb_yaw": 0.0,
+  "r_thumb_flex": 0.0,
+  "r_index_mcp": 0.0,
+  "r_index_pip": 0.0,
+  "r_middle_mcp": 0.0,
+  "r_middle_pip": 0.0,
+  "l_hip_pitch": 0.4904,
+  "l_hip_roll": 0.0,
+  "l_hip_yaw": 0.0,
+  "l_knee": 1.0,
+  "l_wheel": 0.0,
+  "r_hip_pitch": 0.4904,
+  "r_hip_roll": 0.0,
+  "r_hip_yaw": 0.0,
+  "r_knee": 1.0,
+  "r_wheel": 0.0
+ },
+ "actuators": [
+  {
+   "group": "waist",
+   "kp": 2500.0,
+   "kv": 100.0,
+   "effort": 360.0
+  },
+  {
+   "group": "neck",
+   "kp": 1200.0,
+   "kv": 40.0,
+   "effort": 160.0
+  },
+  {
+   "group": "shoulders",
+   "kp": 1200.0,
+   "kv": 40.0,
+   "effort": 160.0
+  },
+  {
+   "group": "elbows",
+   "kp": 1200.0,
+   "kv": 40.0,
+   "effort": 160.0
+  },
+  {
+   "group": "wrists",
+   "kp": 1200.0,
+   "kv": 40.0,
+   "effort": 160.0
+  },
+  {
+   "group": "hands",
+   "kp": 20.0,
+   "kv": 0.4,
+   "effort": 6.0
+  },
+  {
+   "group": "hips_pitch",
+   "kp": 2500.0,
+   "kv": 100.0,
+   "effort": 360.0
+  },
+  {
+   "group": "hips_roll",
+   "kp": 2500.0,
+   "kv": 100.0,
+   "effort": 360.0
+  },
+  {
+   "group": "hips_yaw",
+   "kp": 2500.0,
+   "kv": 100.0,
+   "effort": 360.0
+  },
+  {
+   "group": "knees",
+   "kp": 2500.0,
+   "kv": 100.0,
+   "effort": 360.0
+  },
+  {
+   "group": "wheels",
+   "type": "velocity",
+   "kv": 8.0,
+   "effort": 160.0,
+   "max_speed": 25.0
+  }
+ ],
+ "control": {
+  "rate_hz": 50,
+  "action": "joint_position",
+  "action_scale": 0.5,
+  "modes": {
+   "wheels": "velocity"
+  },
+  "note": "Wheels are driven by speed: an action of 1 asks a wheel for 25 rad/s, 3 m/s."
+ },
+ "sensors": [
+  {
+   "id": "imu",
+   "type": "imu",
+   "name": "IMU",
+   "mount": {
+    "link": "pelvis",
+    "site": "imu"
+   },
+   "rate_hz": 200,
+   "latency_ms": 2,
+   "noise": {
+    "gyro": 0.2,
+    "gravity": 0.05
+   },
+   "outputs": [
+    "base_ang_vel",
+    "projected_gravity"
+   ]
+  },
+  {
+   "id": "encoders",
+   "type": "joint_encoders",
+   "name": "Joint encoders (30 body joints less 4 ankle joints, 2 wheels, 12 finger joints)",
+   "joints": "all",
+   "rate_hz": 500,
+   "latency_ms": 1,
+   "noise": {
+    "position": 0.005,
+    "velocity": 0.5
+   },
+   "outputs": [
+    "joint_pos",
+    "joint_vel"
+   ]
+  },
+  {
+   "id": "estimator",
+   "type": "state_estimator",
+   "name": "State estimator",
+   "inputs": [
+    "imu",
+    "encoders"
+   ],
+   "noise": {
+    "velocity": 0.1
+   },
+   "outputs": [
+    "base_lin_vel"
+   ]
+  },
+  {
+   "id": "localization",
+   "type": "pose_tracker",
+   "name": "Localization (odometry and a map)",
+   "rate_hz": 20,
+   "latency_ms": 50,
+   "noise": {
+    "position_m": 0.05,
+    "orientation": 0.02,
+    "velocity": 0.05
+   },
+   "outputs": [
+    "point_pos",
+    "point_delta"
+   ],
+   "note": "Where the robot is, relative to its goals, as wheel odometry with a map or GPS gives it."
+  },
+  {
+   "id": "foot_contacts",
+   "type": "contact",
+   "name": "Foot contacts",
+   "bodies": "feet",
+   "threshold_n": 1.0,
+   "outputs": [
+    "feet_contact"
+   ]
+  },
+  {
+   "id": "tracker",
+   "type": "pose_tracker",
+   "name": "Object tracker (camera pose estimate)",
+   "rate_hz": 30,
+   "latency_ms": 40,
+   "noise": {
+    "position_m": 0.005,
+    "orientation": 0.02,
+    "velocity": 0.05
+   },
+   "outputs": [
+    "point_pos",
+    "point_delta",
+    "object_quat",
+    "object_vel",
+    "object_height"
+   ],
+   "note": "Where objects and targets are, as a camera with pose estimation (or motion capture) gives them."
+  },
+  {
+   "id": "ground_truth",
+   "type": "privileged",
+   "name": "Simulator truth (training only)",
+   "outputs": [
+    "base_height",
+    "feet_contact",
+    "height_scan",
+    "point_pos",
+    "point_delta",
+    "object_vel",
+    "object_height"
+   ],
+   "note": "Exact values only a simulator knows: for the critic."
+  },
+  {
+   "id": "battery",
+   "type": "battery",
+   "name": "Battery",
+   "outputs": []
+  }
+ ],
+ "observations": {
+  "policy": [
+   {
+    "term": "base_lin_vel",
+    "from": "estimator"
+   },
+   {
+    "term": "base_ang_vel",
+    "from": "imu",
+    "scale": 0.25
+   },
+   {
+    "term": "projected_gravity",
+    "from": "imu"
+   },
+   {
+    "term": "velocity_command",
+    "from": "command"
+   },
+   {
+    "term": "joint_pos",
+    "from": "encoders"
+   },
+   {
+    "term": "joint_vel",
+    "from": "encoders",
+    "scale": 0.05
+   },
+   {
+    "term": "last_action",
+    "from": "policy"
+   }
+  ],
+  "critic": [
+   {
+    "term": "base_height",
+    "from": "ground_truth"
+   },
+   {
+    "term": "feet_contact",
+    "from": "ground_truth",
+    "params": {
+     "bodies": "@feet"
+    }
+   }
+  ]
+ },
+ "notes": [
+  "Robot faces +x, y to its left, z up. Home is a light crouch with the centre of mass over the axle; key zero is the pose of the GLB, every joint at 0.",
+  "Published by Boston Dynamics: 1.9 m, 90 kg, 56 joints (30 body, 26 in the GR3 hands), 50 kg instant and 30 kg sustained payload, two body actuator types and one for the hands, tactile fingers and palms, head stereo cameras, 360 degree view, a policy at 50 Hz on torso IMU, gravity, joint positions and speeds (ZEST, arXiv 2602.00401).",
+  "Not published: torques (derived from the payloads on this model), speeds, gains, inertias, link masses, ranges (assumed): see each part and README.md.",
+  "The IMU part reads the pelvis, as Robot Lab does; the model also has IMU sensors on the torso (imu_torso_*), where Boston Dynamics reports it.",
+  "Cameras and touch sensors are in the MuJoCo model and in the robot block; Robot Lab policies do not read them yet.",
+  "Each wheel is the ankle actuator turning without end, as Boston Dynamics did it (Atlas On a Roll, November 2026). It falls without a balancing controller: train Drive first."
+ ]
+}

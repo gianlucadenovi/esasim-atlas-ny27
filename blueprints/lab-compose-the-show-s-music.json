@@ -1,0 +1,347 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 314
+    },
+    "name": "Lab · Compose the show's music",
+    "description": "Prompt → N seeded music takes with the chosen Hugging Face model → listen, rate 1–5 stars, compare models and download WAV/MP3.",
+    "published_version": 5,
+    "updated": "2026-12-28 18:52:47",
+    "graph": {
+        "nodes": [
+            {
+                "id": "drums",
+                "type": "ws-text-to-music",
+                "x": -420,
+                "y": -260,
+                "params": {
+                    "prompt": "Solo percussion only, no melody, no synths: thunderous taiko war drums, industrial metal hits and anvils, rapid syncopated tom rolls, sharp rim shots, stomps and claps, virtuoso drum solo with changing patterns and fills every two bars, dry and close, tense and aggressive, building in speed and intensity to a huge final roll, cinematic trailer percussion",
+                    "model": "ACE-Step 1.5 XL Turbo · 4B · songs with lyrics, 8 steps (GPU)",
+                    "count": 4,
+                    "seconds": 38,
+                    "seed": 100,
+                    "bpm": 100,
+                    "key": "E minor",
+                    "lyrics": "[percussion solo - sparse]\n\n[percussion solo - faster, fills]\n\n[percussion solo - explosive roll]",
+                    "language": "en",
+                    "steps": 0,
+                    "guidance": 0,
+                    "negative": "melody, synth, vocals, soft",
+                    "device": "CPU",
+                    "quant": "None (full precision)",
+                    "stream_live": true,
+                    "token": ""
+                },
+                "title": "1 · Opening: solo percussion"
+            },
+            {
+                "id": "main",
+                "type": "ws-text-to-music",
+                "x": -420,
+                "y": 0,
+                "params": {
+                    "prompt": "Extremely aggressive bass music, 100 BPM, savage distorted growl bass with call and response, screaming synth lead riff, pounding kick, cracking snare, frantic breakbeat switch ups every four bars, glitch fills, drum breaks, half time and double time changes, dirty industrial electro rock energy, distorted guitars, never repetitive, raw power, loud festival master, instrumental",
+                    "model": "ACE-Step 1.5 XL Turbo · 4B · songs with lyrics, 8 steps (GPU)",
+                    "count": 5,
+                    "seconds": 64,
+                    "seed": 200,
+                    "bpm": 100,
+                    "key": "E minor",
+                    "lyrics": "[drop - savage bass]\n\n[instrumental - synth riff]\n\n[breakbeat switch]\n\n[drop - heavier, double time]\n\n[drum break]\n\n[drop - brutal]",
+                    "language": "en",
+                    "steps": 0,
+                    "guidance": 0,
+                    "negative": "monotone, repetitive, soft, ambient, vocals",
+                    "device": "CPU",
+                    "quant": "None (full precision)",
+                    "stream_live": true,
+                    "token": ""
+                },
+                "title": "2 · The dance: aggressive, always changing"
+            },
+            {
+                "id": "finale",
+                "type": "ws-text-to-music",
+                "x": -420,
+                "y": 260,
+                "params": {
+                    "prompt": "Colossal epic finale, 100 BPM, hybrid orchestral and electronic anthem, soaring brass fanfare and huge choir, unforgettable triumphant melody, massive distorted bass and thunderous drums, racing strings, euphoric key lift, keeps growing to an enormous climax and one gigantic final hit, goosebumps, loud cinematic festival master, instrumental",
+                    "model": "ACE-Step 1.5 XL Turbo · 4B · songs with lyrics, 8 steps (GPU)",
+                    "count": 5,
+                    "seconds": 56,
+                    "seed": 300,
+                    "bpm": 100,
+                    "key": "E minor",
+                    "lyrics": "[explosive anthem - brass and choir]\n\n[instrumental - bigger, racing strings]\n\n[climax - everything]\n\n[final hit]",
+                    "language": "en",
+                    "steps": 0,
+                    "guidance": 0,
+                    "negative": "monotone, soft, slow, sad, vocals",
+                    "device": "CPU",
+                    "quant": "None (full precision)",
+                    "stream_live": true,
+                    "token": ""
+                },
+                "title": "3 · Finale: midnight"
+            },
+            {
+                "id": "takes1",
+                "type": "ws-music-takes-listen-rate-download",
+                "x": 200,
+                "y": -260,
+                "params": {
+                    "autoplay": false,
+                    "volume": 80
+                },
+                "title": "Opening: listen and rate"
+            },
+            {
+                "id": "takes2",
+                "type": "ws-music-takes-listen-rate-download",
+                "x": 200,
+                "y": 0,
+                "params": {
+                    "autoplay": false,
+                    "volume": 80
+                },
+                "title": "The dance: listen and rate"
+            },
+            {
+                "id": "takes3",
+                "type": "ws-music-takes-listen-rate-download",
+                "x": 200,
+                "y": 260,
+                "params": {
+                    "autoplay": false,
+                    "volume": 80
+                },
+                "title": "Finale: listen and rate"
+            },
+            {
+                "id": "mixfiles",
+                "type": "project-assets",
+                "x": -420,
+                "y": 520,
+                "params": {
+                    "files": "music/*.py"
+                },
+                "title": "How the takes are mixed"
+            },
+            {
+                "id": "mix",
+                "type": "ws-atlas-ny27-soundtrack",
+                "x": 200,
+                "y": 520,
+                "params": [],
+                "title": "4 · The soundtrack of the show",
+                "keep": {
+                    "folder": "music",
+                    "ports": [
+                        "music"
+                    ]
+                }
+            }
+        ],
+        "edges": [
+            {
+                "id": "drums.music>takes1.music",
+                "from": {
+                    "node": "drums",
+                    "port": "music"
+                },
+                "to": {
+                    "node": "takes1",
+                    "port": "music"
+                }
+            },
+            {
+                "id": "drums.mp3>takes1.mp3",
+                "from": {
+                    "node": "drums",
+                    "port": "mp3"
+                },
+                "to": {
+                    "node": "takes1",
+                    "port": "mp3"
+                }
+            },
+            {
+                "id": "drums.table>takes1.table",
+                "from": {
+                    "node": "drums",
+                    "port": "table"
+                },
+                "to": {
+                    "node": "takes1",
+                    "port": "table"
+                }
+            },
+            {
+                "id": "drums.telemetry>takes1.live",
+                "from": {
+                    "node": "drums",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "takes1",
+                    "port": "live"
+                }
+            },
+            {
+                "id": "main.music>takes2.music",
+                "from": {
+                    "node": "main",
+                    "port": "music"
+                },
+                "to": {
+                    "node": "takes2",
+                    "port": "music"
+                }
+            },
+            {
+                "id": "main.mp3>takes2.mp3",
+                "from": {
+                    "node": "main",
+                    "port": "mp3"
+                },
+                "to": {
+                    "node": "takes2",
+                    "port": "mp3"
+                }
+            },
+            {
+                "id": "main.table>takes2.table",
+                "from": {
+                    "node": "main",
+                    "port": "table"
+                },
+                "to": {
+                    "node": "takes2",
+                    "port": "table"
+                }
+            },
+            {
+                "id": "main.telemetry>takes2.live",
+                "from": {
+                    "node": "main",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "takes2",
+                    "port": "live"
+                }
+            },
+            {
+                "id": "finale.music>takes3.music",
+                "from": {
+                    "node": "finale",
+                    "port": "music"
+                },
+                "to": {
+                    "node": "takes3",
+                    "port": "music"
+                }
+            },
+            {
+                "id": "finale.mp3>takes3.mp3",
+                "from": {
+                    "node": "finale",
+                    "port": "mp3"
+                },
+                "to": {
+                    "node": "takes3",
+                    "port": "mp3"
+                }
+            },
+            {
+                "id": "finale.table>takes3.table",
+                "from": {
+                    "node": "finale",
+                    "port": "table"
+                },
+                "to": {
+                    "node": "takes3",
+                    "port": "table"
+                }
+            },
+            {
+                "id": "finale.telemetry>takes3.live",
+                "from": {
+                    "node": "finale",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "takes3",
+                    "port": "live"
+                }
+            },
+            {
+                "id": "mixfiles.files>mix.files",
+                "from": {
+                    "node": "mixfiles",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "mix",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "drums.mp3>mix.takes",
+                "from": {
+                    "node": "drums",
+                    "port": "mp3"
+                },
+                "to": {
+                    "node": "mix",
+                    "port": "takes"
+                }
+            },
+            {
+                "id": "main.mp3>mix.takes",
+                "from": {
+                    "node": "main",
+                    "port": "mp3"
+                },
+                "to": {
+                    "node": "mix",
+                    "port": "takes"
+                }
+            },
+            {
+                "id": "finale.mp3>mix.takes",
+                "from": {
+                    "node": "finale",
+                    "port": "mp3"
+                },
+                "to": {
+                    "node": "mix",
+                    "port": "takes"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": {
+                "takes1": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 6,
+                    "h": 7
+                },
+                "takes2": {
+                    "x": 6,
+                    "y": 0,
+                    "w": 6,
+                    "h": 36
+                },
+                "takes3": {
+                    "x": 0,
+                    "y": 7,
+                    "w": 6,
+                    "h": 26
+                }
+            }
+        }
+    }
+}

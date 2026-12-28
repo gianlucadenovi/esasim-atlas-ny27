@@ -1,0 +1,482 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 324
+    },
+    "name": "Lab · Music: choose the style (six auditions)",
+    "description": "Six very different styles for the show, 50 seconds each, composed with the best-quality open model. Listen, rate, choose; the winner becomes the full soundtrack.",
+    "published_version": 1,
+    "updated": "2026-12-28 19:20:03",
+    "graph": {
+        "nodes": [
+            {
+                "id": "a",
+                "type": "ws-text-to-music",
+                "x": -420,
+                "y": 0,
+                "params": {
+                    "prompt": "Explosive big beat electronic rock, crunchy live breakbeat drums, fat distorted guitar and bass riff in unison, scratchy filter sweeps, sirens, cocky swagger, instantly catchy riff, punchy modern mix, high energy, instrumental",
+                    "model": "ACE-Step 1.5 XL SFT · 4B · best quality, 50 steps (GPU)",
+                    "count": 1,
+                    "seconds": 50,
+                    "seed": 2027,
+                    "bpm": 100,
+                    "key": "E minor",
+                    "lyrics": "[intro - solo drums]\n\n[drop - guitar and bass riff]\n\n[breakdown - filtered riff]\n\n[drop - bigger, full drums]",
+                    "language": "en",
+                    "device": "CPU",
+                    "quant": "None (full precision)",
+                    "stream_live": true,
+                    "token": ""
+                },
+                "title": "A · Big beat: guitars and breaks"
+            },
+            {
+                "id": "va",
+                "type": "ws-music-takes-listen-rate-download",
+                "x": 200,
+                "y": 0,
+                "params": {
+                    "autoplay": false,
+                    "volume": 80
+                },
+                "title": "A: listen and rate"
+            },
+            {
+                "id": "b",
+                "type": "ws-text-to-music",
+                "x": -420,
+                "y": 240,
+                "params": {
+                    "prompt": "Hard moombahton club banger, massive brass horn stabs hook, heavy dembow drums, deep punchy 808 bass, tribal percussion fills, vocal chops, festival energy, irresistible dance groove, clean loud modern production, instrumental",
+                    "model": "ACE-Step 1.5 XL SFT · 4B · best quality, 50 steps (GPU)",
+                    "count": 1,
+                    "seconds": 50,
+                    "seed": 2028,
+                    "bpm": 100,
+                    "key": "G minor",
+                    "lyrics": "[intro - tribal percussion]\n\n[build up]\n\n[drop - horn hook]\n\n[percussion break]\n\n[drop - bigger]",
+                    "language": "en",
+                    "device": "CPU",
+                    "quant": "None (full precision)",
+                    "stream_live": true,
+                    "token": ""
+                },
+                "title": "B · Moombahton: horns and heavy drums"
+            },
+            {
+                "id": "vb",
+                "type": "ws-music-takes-listen-rate-download",
+                "x": 200,
+                "y": 240,
+                "params": {
+                    "autoplay": false,
+                    "volume": 80
+                },
+                "title": "B: listen and rate"
+            },
+            {
+                "id": "c",
+                "type": "ws-text-to-music",
+                "x": -420,
+                "y": 480,
+                "params": {
+                    "prompt": "Electro pop rock stadium anthem, powerful female lead vocal, crowd chants, stomping drums and claps, distorted synth bass, bright synth hook, huge catchy chorus, triumphant, polished radio production",
+                    "model": "ACE-Step 1.5 XL SFT · 4B · best quality, 50 steps (GPU)",
+                    "count": 1,
+                    "seconds": 50,
+                    "seed": 2029,
+                    "bpm": 100,
+                    "key": "E minor",
+                    "lyrics": "[intro - drums and chant]\nHey! Hey! Hey! Hey!\n\n[verse]\nLast shift, lights low, wheels on the floor\nSomething in the concrete is asking for more\nWalls start to tremble, the ceiling lets go\nNobody told me the night had a glow\n\n[chorus]\nPress it, press it, light up the sky\nRed on the button and up we fly\nPress it, press it, one more time\nTen thousand sparks and the city is mine\n\n[drop - instrumental]",
+                    "language": "en",
+                    "device": "CPU",
+                    "quant": "None (full precision)",
+                    "stream_live": true,
+                    "token": ""
+                },
+                "title": "C · Stadium anthem, sung"
+            },
+            {
+                "id": "vc",
+                "type": "ws-music-takes-listen-rate-download",
+                "x": 200,
+                "y": 480,
+                "params": {
+                    "autoplay": false,
+                    "volume": 80
+                },
+                "title": "C: listen and rate"
+            },
+            {
+                "id": "d",
+                "type": "ws-text-to-music",
+                "x": -420,
+                "y": 720,
+                "params": {
+                    "prompt": "Hard hitting stadium hip hop, thunderous marching band drumline, bold brass fanfare hook, booming 808 bass, confident male rap, crowd chants, swagger, cinematic, loud modern production",
+                    "model": "ACE-Step 1.5 XL SFT · 4B · best quality, 50 steps (GPU)",
+                    "count": 1,
+                    "seconds": 50,
+                    "seed": 2030,
+                    "bpm": 100,
+                    "key": "C minor",
+                    "lyrics": "[intro - marching drums, crowd chant]\nHey! Oh! Hey! Oh!\n\n[verse - rap]\nRolling through the warehouse, midnight clock\nMetal in the rhythm and it will not stop\nCount it down, five, four, three on the dot\nPush the red button, give it all that we got\n\n[chorus - crowd]\nWe light it up, up, up\nWe light it up, up, up\n\n[outro - brass and drums]",
+                    "language": "en",
+                    "device": "CPU",
+                    "quant": "None (full precision)",
+                    "stream_live": true,
+                    "token": ""
+                },
+                "title": "D · Marching drums and rap"
+            },
+            {
+                "id": "vd",
+                "type": "ws-music-takes-listen-rate-download",
+                "x": 200,
+                "y": 720,
+                "params": {
+                    "autoplay": false,
+                    "volume": 80
+                },
+                "title": "D: listen and rate"
+            },
+            {
+                "id": "e",
+                "type": "ws-text-to-music",
+                "x": -420,
+                "y": 960,
+                "params": {
+                    "prompt": "Heavy neuro glitch hop, funky talking bass growls, crisp snappy drums, robotic sound design, slapping groove, playful aggressive lead hook, sharp stops and fills, detailed high end production, instrumental",
+                    "model": "ACE-Step 1.5 XL SFT · 4B · best quality, 50 steps (GPU)",
+                    "count": 1,
+                    "seconds": 50,
+                    "seed": 2031,
+                    "bpm": 100,
+                    "key": "E minor",
+                    "lyrics": "[intro - glitchy percussion]\n\n[drop - growl bass groove]\n\n[switch up - funky]\n\n[drop - heavier]",
+                    "language": "en",
+                    "device": "CPU",
+                    "quant": "None (full precision)",
+                    "stream_live": true,
+                    "token": ""
+                },
+                "title": "E · Glitch hop: the bass talks"
+            },
+            {
+                "id": "ve",
+                "type": "ws-music-takes-listen-rate-download",
+                "x": 200,
+                "y": 960,
+                "params": {
+                    "autoplay": false,
+                    "volume": 80
+                },
+                "title": "E: listen and rate"
+            },
+            {
+                "id": "f",
+                "type": "ws-text-to-music",
+                "x": -420,
+                "y": 1200,
+                "params": {
+                    "prompt": "Modern electro funk, slap bass, tight live drums, punchy brass section hook, talkbox and synth stabs, handclaps, infectious dance floor groove, joyful and bold, high end production, instrumental",
+                    "model": "ACE-Step 1.5 XL SFT · 4B · best quality, 50 steps (GPU)",
+                    "count": 1,
+                    "seconds": 50,
+                    "seed": 2032,
+                    "bpm": 100,
+                    "key": "D minor",
+                    "lyrics": "[intro - drum solo]\n\n[main groove - brass hook]\n\n[bass and drums break]\n\n[big finale - full brass]",
+                    "language": "en",
+                    "device": "CPU",
+                    "quant": "None (full precision)",
+                    "stream_live": true,
+                    "token": ""
+                },
+                "title": "F · Funk with a brass section"
+            },
+            {
+                "id": "vf",
+                "type": "ws-music-takes-listen-rate-download",
+                "x": 200,
+                "y": 1200,
+                "params": {
+                    "autoplay": false,
+                    "volume": 80
+                },
+                "title": "F: listen and rate"
+            }
+        ],
+        "edges": [
+            {
+                "id": "a.music>va.music",
+                "from": {
+                    "node": "a",
+                    "port": "music"
+                },
+                "to": {
+                    "node": "va",
+                    "port": "music"
+                }
+            },
+            {
+                "id": "a.mp3>va.mp3",
+                "from": {
+                    "node": "a",
+                    "port": "mp3"
+                },
+                "to": {
+                    "node": "va",
+                    "port": "mp3"
+                }
+            },
+            {
+                "id": "a.table>va.table",
+                "from": {
+                    "node": "a",
+                    "port": "table"
+                },
+                "to": {
+                    "node": "va",
+                    "port": "table"
+                }
+            },
+            {
+                "id": "a.telemetry>va.live",
+                "from": {
+                    "node": "a",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "va",
+                    "port": "live"
+                }
+            },
+            {
+                "id": "b.music>vb.music",
+                "from": {
+                    "node": "b",
+                    "port": "music"
+                },
+                "to": {
+                    "node": "vb",
+                    "port": "music"
+                }
+            },
+            {
+                "id": "b.mp3>vb.mp3",
+                "from": {
+                    "node": "b",
+                    "port": "mp3"
+                },
+                "to": {
+                    "node": "vb",
+                    "port": "mp3"
+                }
+            },
+            {
+                "id": "b.table>vb.table",
+                "from": {
+                    "node": "b",
+                    "port": "table"
+                },
+                "to": {
+                    "node": "vb",
+                    "port": "table"
+                }
+            },
+            {
+                "id": "b.telemetry>vb.live",
+                "from": {
+                    "node": "b",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "vb",
+                    "port": "live"
+                }
+            },
+            {
+                "id": "c.music>vc.music",
+                "from": {
+                    "node": "c",
+                    "port": "music"
+                },
+                "to": {
+                    "node": "vc",
+                    "port": "music"
+                }
+            },
+            {
+                "id": "c.mp3>vc.mp3",
+                "from": {
+                    "node": "c",
+                    "port": "mp3"
+                },
+                "to": {
+                    "node": "vc",
+                    "port": "mp3"
+                }
+            },
+            {
+                "id": "c.table>vc.table",
+                "from": {
+                    "node": "c",
+                    "port": "table"
+                },
+                "to": {
+                    "node": "vc",
+                    "port": "table"
+                }
+            },
+            {
+                "id": "c.telemetry>vc.live",
+                "from": {
+                    "node": "c",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "vc",
+                    "port": "live"
+                }
+            },
+            {
+                "id": "d.music>vd.music",
+                "from": {
+                    "node": "d",
+                    "port": "music"
+                },
+                "to": {
+                    "node": "vd",
+                    "port": "music"
+                }
+            },
+            {
+                "id": "d.mp3>vd.mp3",
+                "from": {
+                    "node": "d",
+                    "port": "mp3"
+                },
+                "to": {
+                    "node": "vd",
+                    "port": "mp3"
+                }
+            },
+            {
+                "id": "d.table>vd.table",
+                "from": {
+                    "node": "d",
+                    "port": "table"
+                },
+                "to": {
+                    "node": "vd",
+                    "port": "table"
+                }
+            },
+            {
+                "id": "d.telemetry>vd.live",
+                "from": {
+                    "node": "d",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "vd",
+                    "port": "live"
+                }
+            },
+            {
+                "id": "e.music>ve.music",
+                "from": {
+                    "node": "e",
+                    "port": "music"
+                },
+                "to": {
+                    "node": "ve",
+                    "port": "music"
+                }
+            },
+            {
+                "id": "e.mp3>ve.mp3",
+                "from": {
+                    "node": "e",
+                    "port": "mp3"
+                },
+                "to": {
+                    "node": "ve",
+                    "port": "mp3"
+                }
+            },
+            {
+                "id": "e.table>ve.table",
+                "from": {
+                    "node": "e",
+                    "port": "table"
+                },
+                "to": {
+                    "node": "ve",
+                    "port": "table"
+                }
+            },
+            {
+                "id": "e.telemetry>ve.live",
+                "from": {
+                    "node": "e",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "ve",
+                    "port": "live"
+                }
+            },
+            {
+                "id": "f.music>vf.music",
+                "from": {
+                    "node": "f",
+                    "port": "music"
+                },
+                "to": {
+                    "node": "vf",
+                    "port": "music"
+                }
+            },
+            {
+                "id": "f.mp3>vf.mp3",
+                "from": {
+                    "node": "f",
+                    "port": "mp3"
+                },
+                "to": {
+                    "node": "vf",
+                    "port": "mp3"
+                }
+            },
+            {
+                "id": "f.table>vf.table",
+                "from": {
+                    "node": "f",
+                    "port": "table"
+                },
+                "to": {
+                    "node": "vf",
+                    "port": "table"
+                }
+            },
+            {
+                "id": "f.telemetry>vf.live",
+                "from": {
+                    "node": "f",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "vf",
+                    "port": "live"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}

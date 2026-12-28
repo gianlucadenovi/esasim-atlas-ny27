@@ -1,0 +1,133 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 321
+    },
+    "name": "6 · THE FILM: rendered like cinema",
+    "description": "The show, filmed with a path tracer: real materials, light, motion blur, titles and music. A tribute to the work of Boston Dynamics.",
+    "published_version": 1,
+    "updated": "2026-12-28 18:16:34",
+    "graph": {
+        "nodes": [
+            {
+                "id": "files",
+                "type": "project-assets",
+                "x": -460,
+                "y": 0,
+                "params": {
+                    "files": "lib/*.py, atlas_wheels_477440330.xml, motions/*.json"
+                },
+                "title": "Atlas, movements and library"
+            },
+            {
+                "id": "set",
+                "type": "project-assets",
+                "x": -460,
+                "y": 260,
+                "params": {
+                    "files": "film/*.py, atlas_wheels_477440330.robot.json"
+                },
+                "title": "The set, the materials and the cameras"
+            },
+            {
+                "id": "perform",
+                "type": "ws-atlas-ny27-perform",
+                "x": -60,
+                "y": 0,
+                "params": {
+                    "what": "Rehearsal of the set (no physics, no policy)",
+                    "seed": 2027,
+                    "backend": "CPU"
+                },
+                "title": "Atlas performs"
+            },
+            {
+                "id": "film",
+                "type": "ws-atlas-ny27-film",
+                "x": 340,
+                "y": 120,
+                "params": {
+                    "quality": "Good (1920 x 1080)",
+                    "from_s": 10,
+                    "to_s": 120,
+                    "every": 240,
+                    "samples": 0,
+                    "backend": "NVIDIA"
+                },
+                "title": "The film"
+            },
+            {
+                "id": "look",
+                "type": "image-view",
+                "x": 760,
+                "y": 120,
+                "params": {
+                    "size": "large",
+                    "live": "on top"
+                },
+                "title": "The frames, as they are rendered"
+            }
+        ],
+        "edges": [
+            {
+                "id": "files.files>perform.files",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "perform",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "perform.results>film.show",
+                "from": {
+                    "node": "perform",
+                    "port": "results"
+                },
+                "to": {
+                    "node": "film",
+                    "port": "show"
+                }
+            },
+            {
+                "id": "set.files>film.files",
+                "from": {
+                    "node": "set",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "film",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "film.pictures>look.images",
+                "from": {
+                    "node": "film",
+                    "port": "pictures"
+                },
+                "to": {
+                    "node": "look",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "film.telemetry>look.images",
+                "from": {
+                    "node": "film",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "look",
+                    "port": "images"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}

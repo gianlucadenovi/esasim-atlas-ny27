@@ -1,0 +1,168 @@
+{
+ "format": "esasim.component/1",
+ "id": "actuator-boston-dynamics-atlas-small--neck",
+ "role": "actuator",
+ "kind": "motor",
+ "make": "Boston Dynamics / Hyundai Mobis",
+ "product": "Atlas body actuator, small size",
+ "name": "Neck (yaw, pitch)",
+ "module": "cmp_actuator_boston_dynamics_atlas_small__neck",
+ "summary": "The smaller of the two body actuators of Atlas (ankles, arms, neck; the wheels of its rolling version): 160 N·m peak, 65 N·m continuous, derived; heat, delay.",
+ "gives": [
+  "winding_temp_c",
+  "housing_temp_c",
+  "derate",
+  "tripped"
+ ],
+ "needs": [
+  "joint_tau"
+ ],
+ "settings": {
+  "peak_torque_nm": {
+   "value": 160,
+   "unit": "N·m",
+   "source": {
+    "kind": "derived",
+    "ref": "Boston Dynamics Atlas spec sheet, 12/23/2025 (atlas-spec-sheet.pdf)",
+    "note": "the 50 kg instant payload held at the forearms loads shoulder and elbow with 100-107 N·m, the ankles with 98; +50 % to move"
+   },
+   "label": "Peak torque"
+  },
+  "continuous_torque_nm": {
+   "value": 65,
+   "unit": "N·m",
+   "source": {
+    "kind": "derived",
+    "ref": "Boston Dynamics Atlas spec sheet, 12/23/2025 (atlas-spec-sheet.pdf)",
+    "note": "the 30 kg sustained payload loads shoulder and elbow with 63-65 N·m"
+   },
+   "label": "Continuous torque"
+  },
+  "max_speed_rad_s": {
+   "value": 25,
+   "unit": "rad/s",
+   "source": {
+    "kind": "assumed",
+    "note": "not published; 240 rpm; on the wheels, 3 m/s"
+   },
+   "label": "Full torque up to"
+  },
+  "speed_margin": {
+   "value": 1.2,
+   "unit": "× that speed",
+   "source": {
+    "kind": "assumed",
+    "note": "the envelope falls in a line between the two"
+   },
+   "label": "Torque gone at"
+  },
+  "gear_ratio": {
+   "value": 16,
+   "unit": "",
+   "source": {
+    "kind": "assumed",
+    "note": "not published; low, as Boston Dynamics calls every actuator backdrivable"
+   },
+   "label": "Gear ratio"
+  },
+  "rotor_inertia_kgm2": {
+   "value": 0.06,
+   "unit": "kg·m² at the joint",
+   "source": {
+    "kind": "assumed",
+    "note": "as the MJCF's joint armature"
+   },
+   "label": "Reflected rotor inertia"
+  },
+  "friction_nm": {
+   "value": 0.8,
+   "unit": "N·m",
+   "source": {
+    "kind": "assumed",
+    "note": "as the MJCF's frictionloss"
+   },
+   "label": "Friction"
+  },
+  "damping_nms": {
+   "value": 0.8,
+   "unit": "N·m·s/rad",
+   "source": {
+    "kind": "assumed",
+    "note": "as the MJCF's joint damping"
+   },
+   "label": "Damping"
+  },
+  "command_delay_ms": {
+   "value": 2,
+   "unit": "ms",
+   "source": {
+    "kind": "assumed"
+   },
+   "label": "Command delay"
+  },
+  "command_delay_jitter_ms": {
+   "value": 2,
+   "unit": "ms",
+   "source": {
+    "kind": "assumed"
+   },
+   "label": "Delay jitter"
+  },
+  "strength_spread_pct": {
+   "value": 10,
+   "unit": "%",
+   "source": {
+    "kind": "assumed",
+    "note": "unit-to-unit"
+   },
+   "label": "Strength spread"
+  },
+  "ambient_c": {
+   "value": 25,
+   "unit": "°C",
+   "source": {
+    "kind": "assumed",
+    "note": "the robot works from -20 to 40 °C (spec sheet)"
+   },
+   "label": "Ambient"
+  },
+  "rated_rise_k": {
+   "value": 60,
+   "unit": "K",
+   "source": {
+    "kind": "assumed"
+   },
+   "label": "Winding rise at continuous torque"
+  },
+  "winding_time_constant_s": {
+   "value": 40,
+   "unit": "s",
+   "source": {
+    "kind": "assumed"
+   },
+   "label": "Winding time constant"
+  },
+  "housing_time_constant_s": {
+   "value": 900,
+   "unit": "s",
+   "source": {
+    "kind": "assumed"
+   },
+   "label": "Housing time constant"
+  },
+  "protect_c": {
+   "value": 130,
+   "unit": "°C",
+   "source": {
+    "kind": "assumed",
+    "note": "not published"
+   },
+   "label": "Over-temperature protection"
+  }
+ },
+ "block": {
+  "id": "ws-actuator-boston-dynamics-atlas-small",
+  "version": 1,
+  "part": "neck"
+ }
+}

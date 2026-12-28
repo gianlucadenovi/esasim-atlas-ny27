@@ -1,0 +1,99 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 316
+    },
+    "name": "2 · TEST the basics: levels and traps",
+    "description": "The trained policy stands, rolls, walks, skates, crosses two courses, then faces traps, bad conditions and moving ground at rising levels. No training.",
+    "published_version": 0,
+    "updated": "2026-12-28 17:10:11",
+    "graph": {
+        "nodes": [
+            {
+                "id": "files",
+                "type": "project-assets",
+                "x": -420,
+                "y": 0,
+                "params": {
+                    "files": "lib/*.py, atlas_wheels_477440330.xml, *_413536033.prop.json"
+                },
+                "title": "Atlas, courses and library"
+            },
+            {
+                "id": "policy",
+                "type": "project-assets",
+                "x": -420,
+                "y": 200,
+                "params": {
+                    "files": "policies/basics/*.pt"
+                },
+                "title": "What it learned in flow 1"
+            },
+            {
+                "id": "test",
+                "type": "ws-atlas-ny27-test",
+                "x": 0,
+                "y": 60,
+                "params": {
+                    "which": "Best in training",
+                    "backend": "NVIDIA"
+                },
+                "title": "Skills, courses, traps, moving ground"
+            },
+            {
+                "id": "dash",
+                "type": "ws-atlas-ny27-dashboard",
+                "x": 460,
+                "y": 60,
+                "params": [],
+                "title": "Atlas takes its exam"
+            }
+        ],
+        "edges": [
+            {
+                "id": "files.files>test.files",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "test",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "policy.files>test.policy",
+                "from": {
+                    "node": "policy",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "test",
+                    "port": "policy"
+                }
+            },
+            {
+                "id": "test.results>dash.results",
+                "from": {
+                    "node": "test",
+                    "port": "results"
+                },
+                "to": {
+                    "node": "dash",
+                    "port": "results"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": {
+                "dash": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 6,
+                    "h": 7
+                }
+            }
+        }
+    }
+}

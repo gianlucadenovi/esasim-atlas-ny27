@@ -1,0 +1,76 @@
+{
+    "id": "ws-music-takes-listen-rate-download",
+    "version": "1",
+    "name": "Music takes · listen, rate, download",
+    "category": "Visualizers",
+    "icon": "waveform",
+    "side": "frontend",
+    "customizable": true,
+    "summary": "Every take of every run as a track list (newest first): play with waveform and cursor, details, rename, 1-5 stars, MP3/WAV download, delete or clear",
+    "help": "Takes stay in the list across runs (newest run first, each row tagged with its run) until you delete them (bin icon, or the Delete key) or press Clear twice. Deleting only removes the take from this list: the files stay in the run's results. The (i) icon shows the prompt and the settings of the take (model, length, tempo, key, seed, device, quantization, time to make) with Copy prompt; the pencil (or a double-click on the name) renames it, and downloads use that name. Play shows a spinner while the audio loads; a click during loading plays it as soon as it is ready.",
+    "inputs": [
+        {
+            "id": "music",
+            "label": "Music",
+            "type": "files",
+            "many": true,
+            "formats": [
+                "wav",
+                "flac",
+                "ogg"
+            ]
+        },
+        {
+            "id": "mp3",
+            "label": "MP3",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "mp3"
+            ]
+        },
+        {
+            "id": "table",
+            "label": "Takes table",
+            "type": "table",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "csv"
+            ]
+        },
+        {
+            "id": "live",
+            "label": "Live takes",
+            "type": "stream",
+            "many": true,
+            "optional": true
+        }
+    ],
+    "outputs": [],
+    "params": [
+        {
+            "key": "autoplay",
+            "label": "Autoplay",
+            "type": "bool",
+            "default": false
+        },
+        {
+            "key": "volume",
+            "label": "Volume",
+            "type": "number",
+            "default": 80,
+            "min": 0,
+            "max": 100
+        }
+    ],
+    "view": {
+        "w": 6,
+        "h": 7,
+        "resize": "both"
+    },
+    "esasim": {
+        "version": 15
+    }
+}

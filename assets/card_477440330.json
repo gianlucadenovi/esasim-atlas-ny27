@@ -1,0 +1,281 @@
+{
+  "format": "esasim.policy-card/1",
+  "task": {
+    "name": "atlas_wheels-drive",
+    "description": "Drive: follow a commanded forward speed and turn rate on flat ground, and stop when told to.",
+    "digest": "c6206ec142bc"
+  },
+  "robot": {
+    "file": "atlas_wheels_477440330.xml",
+    "base": "pelvis",
+    "floating_base": true,
+    "mass_kg": 90.0
+  },
+  "control": {
+    "rate_hz": 50.0,
+    "action_type": "joint_position",
+    "action_scale": 0.5,
+    "action_clip": 5.0,
+    "joints": [
+      "waist_yaw",
+      "waist_pitch",
+      "neck_yaw",
+      "neck_pitch",
+      "l_shoulder_pitch",
+      "l_shoulder_roll",
+      "l_shoulder_yaw",
+      "l_elbow",
+      "l_wrist_yaw",
+      "l_wrist_pitch",
+      "l_wrist_roll",
+      "l_thumb_yaw",
+      "l_thumb_flex",
+      "l_index_mcp",
+      "l_index_pip",
+      "l_middle_mcp",
+      "l_middle_pip",
+      "r_shoulder_pitch",
+      "r_shoulder_roll",
+      "r_shoulder_yaw",
+      "r_elbow",
+      "r_wrist_yaw",
+      "r_wrist_pitch",
+      "r_wrist_roll",
+      "r_thumb_yaw",
+      "r_thumb_flex",
+      "r_index_mcp",
+      "r_index_pip",
+      "r_middle_mcp",
+      "r_middle_pip",
+      "l_hip_pitch",
+      "l_hip_roll",
+      "l_hip_yaw",
+      "l_knee",
+      "l_wheel",
+      "r_hip_pitch",
+      "r_hip_roll",
+      "r_hip_yaw",
+      "r_knee",
+      "r_wheel"
+    ],
+    "default_pose": [
+      0.0,
+      0.1,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.0,
+      0.7,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.0,
+      0.7,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.4904,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.4904,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "target": "default_pose + action \u00d7 action_scale: joint position targets, which each motor follows by its PD gains (actuators: kp, kv), within its torque-speed limit"
+  },
+  "inputs": {
+    "size": 132,
+    "layout": [
+      {
+        "term": "base_lin_vel",
+        "size": 3,
+        "noise": 0.1
+      },
+      {
+        "term": "base_ang_vel",
+        "size": 3,
+        "scale": 0.25
+      },
+      {
+        "term": "projected_gravity",
+        "size": 3
+      },
+      {
+        "term": "velocity_command",
+        "size": 3
+      },
+      {
+        "term": "joint_pos",
+        "size": 40,
+        "per": "joint"
+      },
+      {
+        "term": "joint_vel",
+        "size": 40,
+        "scale": 0.05,
+        "per": "joint"
+      },
+      {
+        "term": "last_action",
+        "size": 40,
+        "per": "joint"
+      }
+    ],
+    "normalization": "built into the ONNX network"
+  },
+  "outputs": {
+    "size": 40,
+    "meaning": "one action per joint, in the order of control.joints"
+  },
+  "actuators": [
+    {
+      "group": "waist",
+      "motor": "actuator-boston-dynamics-atlas-large--waist",
+      "name": "Atlas actuator (actuator-boston-dynamics-atlas-large--waist)",
+      "digest": "0756eefc7d",
+      "kp": 2500.0,
+      "kv": 100.0,
+      "peak_nm": 360.0,
+      "source": "component"
+    },
+    {
+      "group": "neck",
+      "motor": "actuator-boston-dynamics-atlas-small--neck",
+      "name": "Atlas actuator (actuator-boston-dynamics-atlas-small--neck)",
+      "digest": "fd345b8ca0",
+      "kp": 1200.0,
+      "kv": 40.0,
+      "peak_nm": 160.0,
+      "source": "component"
+    },
+    {
+      "group": "shoulders",
+      "motor": "actuator-boston-dynamics-atlas-small--shoulders",
+      "name": "Atlas actuator (actuator-boston-dynamics-atlas-small--shoulders)",
+      "digest": "e9c8e503b2",
+      "kp": 1200.0,
+      "kv": 40.0,
+      "peak_nm": 160.0,
+      "source": "component"
+    },
+    {
+      "group": "elbows",
+      "motor": "actuator-boston-dynamics-atlas-small--elbows",
+      "name": "Atlas actuator (actuator-boston-dynamics-atlas-small--elbows)",
+      "digest": "ac5edef13e",
+      "kp": 1200.0,
+      "kv": 40.0,
+      "peak_nm": 160.0,
+      "source": "component"
+    },
+    {
+      "group": "wrists",
+      "motor": "actuator-boston-dynamics-atlas-small--wrists",
+      "name": "Atlas actuator (actuator-boston-dynamics-atlas-small--wrists)",
+      "digest": "6ea5934d2c",
+      "kp": 1200.0,
+      "kv": 40.0,
+      "peak_nm": 160.0,
+      "source": "component"
+    },
+    {
+      "group": "hands",
+      "motor": "actuator-boston-dynamics-atlas-hand",
+      "name": "Atlas actuator (actuator-boston-dynamics-atlas-hand)",
+      "digest": "c25f8154e4",
+      "kp": 20.0,
+      "kv": 0.4,
+      "peak_nm": 6.0,
+      "source": "component"
+    },
+    {
+      "group": "hips_pitch",
+      "motor": "actuator-boston-dynamics-atlas-large--hips-pitch",
+      "name": "Atlas actuator (actuator-boston-dynamics-atlas-large--hips-pitch)",
+      "digest": "0019c72a85",
+      "kp": 2500.0,
+      "kv": 100.0,
+      "peak_nm": 360.0,
+      "source": "component"
+    },
+    {
+      "group": "hips_roll",
+      "motor": "actuator-boston-dynamics-atlas-large--hips-roll",
+      "name": "Atlas actuator (actuator-boston-dynamics-atlas-large--hips-roll)",
+      "digest": "da28e63884",
+      "kp": 2500.0,
+      "kv": 100.0,
+      "peak_nm": 360.0,
+      "source": "component"
+    },
+    {
+      "group": "hips_yaw",
+      "motor": "actuator-boston-dynamics-atlas-large--hips-yaw",
+      "name": "Atlas actuator (actuator-boston-dynamics-atlas-large--hips-yaw)",
+      "digest": "beca066aa1",
+      "kp": 2500.0,
+      "kv": 100.0,
+      "peak_nm": 360.0,
+      "source": "component"
+    },
+    {
+      "group": "knees",
+      "motor": "actuator-boston-dynamics-atlas-large--knees",
+      "name": "Atlas actuator (actuator-boston-dynamics-atlas-large--knees)",
+      "digest": "a50ef1898d",
+      "kp": 2500.0,
+      "kv": 100.0,
+      "peak_nm": 360.0,
+      "source": "component"
+    },
+    {
+      "group": "wheels",
+      "motor": "actuator-boston-dynamics-atlas-small--wheels",
+      "name": "Atlas actuator (actuator-boston-dynamics-atlas-small--wheels)",
+      "digest": "f983715b5d",
+      "kp": null,
+      "kv": 8.0,
+      "peak_nm": 160.0,
+      "source": "component"
+    }
+  ],
+  "scores": {
+    "score": null,
+    "success_pct": null,
+    "help_pct": null,
+    "measured_on": "untrained: no scores"
+  },
+  "training": {
+    "task_digest": "c6206ec142bc",
+    "device": "2 CPU cores \u00b7 physics: MuJoCo (CPU) \u00b7 learner: cpu",
+    "robots": 0,
+    "steps_m": 0.0,
+    "minutes": 0.0,
+    "iterations": 0,
+    "algorithm": "PPO",
+    "seed": 1,
+    "stopped": "untrained (blank policy)"
+  },
+  "made": "2026-12-28 09:07 UTC",
+  "generator": "EsaSim Robot Lab",
+  "blank": true
+}

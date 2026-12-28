@@ -1,0 +1,49 @@
+{
+    "id": "ws-atlas-ny27-fetch-safety-copy",
+    "version": "1",
+    "name": "Atlas NY27 · Fetch safety copy",
+    "category": "Robotics",
+    "icon": "code",
+    "side": "backend",
+    "customizable": true,
+    "summary": "Takes the policy a training keeps on this machine every ten minutes, while the training goes on.",
+    "help": "",
+    "inputs": [],
+    "outputs": [
+        {
+            "id": "policy",
+            "label": "Policy",
+            "type": "files",
+            "formats": [
+                "pt"
+            ]
+        }
+    ],
+    "params": [
+        {
+            "key": "tag",
+            "label": "Which training",
+            "type": "select",
+            "default": "basics",
+            "options": [
+                "basics",
+                "dance"
+            ]
+        },
+        {
+            "key": "whole",
+            "label": "Also what it needs to go on training",
+            "type": "bool",
+            "default": false
+        }
+    ],
+    "hardware": [
+        "cpu"
+    ],
+    "packages": [
+        "torch"
+    ],
+    "esasim": {
+        "version": 1
+    }
+}

@@ -1,0 +1,38 @@
+{
+    "id": "ws-atlas-ny27-dashboard",
+    "version": "1",
+    "name": "Atlas NY27 · Dashboard",
+    "category": "Robotics",
+    "icon": "dashboard",
+    "side": "frontend",
+    "customizable": true,
+    "summary": "Atlas on wheels in 3D while it learns or is tested, with what its head measures and how well it is doing.",
+    "help": "Wire a Telemetry block (channels race, clip, course, dance) to Live, and the learning curve or the results of a test to Results. The dots are the ground as the head's depth camera and lidar measure it: green where it can roll, yellow when it sees a step.",
+    "inputs": [
+        {
+            "id": "live",
+            "label": "Live",
+            "type": "stream",
+            "optional": true,
+            "help": "The figures and recordings sent while it learns"
+        },
+        {
+            "id": "results",
+            "label": "Results",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "help": "The learning curve, or the results of a test"
+        }
+    ],
+    "outputs": [],
+    "params": [],
+    "view": {
+        "w": 6,
+        "h": 7,
+        "resize": "both"
+    },
+    "esasim": {
+        "version": 5
+    }
+}

@@ -1,0 +1,32 @@
+{
+ "format": "esasim.robot-lab/1",
+ "id": "atlas_wheels",
+ "title": "Boston Dynamics Atlas on wheels",
+ "kind": "wheel-legged",
+ "model": "atlas_wheels_477440330.xml",
+ "profile": "atlas_wheels_477440330.profile.json",
+ "floating": true,
+ "mass_kg": 90.0,
+ "joints": 40,
+ "origin": "lab/Atlas wheels.glb",
+ "notes": [
+  "base: free-floating pelvis, balancing on two wheels",
+  "mesh by EloiStree (Beerware, AI-generated), reworked: colours, thumbs, waist, batteries, wheels, about two thirds fewer triangles",
+  "90 kg (published); split over the links by their actuators and size: assumed",
+  "parts: Boston Dynamics Atlas on wheels robot block (IMU, encoders, battery, cameras, touch, three actuator types)"
+ ],
+ "curriculum": [
+  {
+   "scenario": "atlas_wheels-drive",
+   "until": {
+    "score": 85
+   }
+  },
+  {
+   "scenario": "atlas_wheels-navigate",
+   "until": {
+    "score": 85
+   }
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+    "id": "ws-atlas-ny27-soundtrack",
+    "version": "1",
+    "name": "Atlas NY27 · Soundtrack",
+    "category": "Robotics",
+    "icon": "waveform",
+    "side": "backend",
+    "customizable": true,
+    "summary": "Mixes the composed takes on the show's clock and adds the sounds of the story: the blast, the button, the countdown, the fireworks.",
+    "help": "Wire music/*.py to Files and the composed takes (MP3) to Takes. Which take plays when is the PLAN at the top of music/sound_show.py.",
+    "inputs": [
+        {
+            "id": "files",
+            "label": "Files",
+            "type": "files",
+            "many": true,
+            "help": "music/*.py"
+        },
+        {
+            "id": "takes",
+            "label": "Takes",
+            "type": "files",
+            "many": true,
+            "help": "The composed takes, MP3"
+        }
+    ],
+    "outputs": [
+        {
+            "id": "music",
+            "label": "The soundtrack",
+            "type": "files",
+            "formats": [
+                "mp3"
+            ]
+        }
+    ],
+    "params": [],
+    "hardware": [
+        "cpu"
+    ],
+    "packages": [
+        "numpy",
+        "scipy",
+        "imageio-ffmpeg"
+    ],
+    "esasim": {
+        "version": 1
+    }
+}

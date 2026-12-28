@@ -1,0 +1,109 @@
+{
+ "format": "esasim.component/1",
+ "id": "encoders-boston-dynamics-atlas",
+ "role": "sensor",
+ "kind": "joint_encoders",
+ "make": "Boston Dynamics",
+ "product": "Atlas joint encoders",
+ "name": "Joint encoders",
+ "module": "cmp_encoders_boston_dynamics_atlas",
+ "summary": "The joint positions and speeds of Atlas (30 body joints, its hands, its wheels) as the robot reports them; resolution, rate and latency assumed.",
+ "gives": [
+  "joint_pos",
+  "joint_vel"
+ ],
+ "needs": [
+  "joint_pos",
+  "joint_vel"
+ ],
+ "settings": {
+  "encoder_bits": {
+   "value": 14,
+   "unit": "bit",
+   "source": {
+    "kind": "assumed",
+    "note": "not published; typical of joint drives of this size"
+   },
+   "label": "Encoder resolution per turn"
+  },
+  "link_side": {
+   "value": 0,
+   "unit": "",
+   "source": {
+    "kind": "assumed",
+    "note": "not published"
+   },
+   "label": "On the link (1) or the rotor (0)"
+  },
+  "gear_ratio": {
+   "value": 16,
+   "unit": "",
+   "source": {
+    "kind": "assumed",
+    "note": "as the actuators; the robot block passes one per joint"
+   },
+   "label": "Gear ratio (when the robot gives none)"
+  },
+  "driver_loop_hz": {
+   "value": 2000,
+   "unit": "Hz",
+   "source": {
+    "kind": "assumed"
+   },
+   "label": "Measurement loop"
+  },
+  "velocity_filter_hz": {
+   "value": 80,
+   "unit": "Hz",
+   "source": {
+    "kind": "assumed"
+   },
+   "label": "Speed filter"
+  },
+  "speed_counts_per_rev": {
+   "value": 0,
+   "unit": "",
+   "source": {
+    "kind": "derived",
+    "note": "0: speeds reported as numbers, not in steps"
+   },
+   "label": "Speed steps per turn"
+  },
+  "zero_offset_deg": {
+   "value": 0.1,
+   "unit": "deg",
+   "source": {
+    "kind": "assumed",
+    "note": "after joint calibration"
+   },
+   "label": "Zero offset (spread)"
+  },
+  "output_rate_hz": {
+   "value": 500,
+   "unit": "Hz",
+   "source": {
+    "kind": "assumed"
+   },
+   "label": "Output rate"
+  },
+  "latency_ms": {
+   "value": 2,
+   "unit": "ms",
+   "source": {
+    "kind": "assumed"
+   },
+   "label": "Latency"
+  }
+ },
+ "block": {
+  "id": "ws-encoders-boston-dynamics-atlas",
+  "version": 1,
+  "part": "encoders"
+ },
+ "training": {
+  "extra_noise": {
+   "joint_pos": 0.005,
+   "joint_vel": 0.25
+  }
+ }
+}

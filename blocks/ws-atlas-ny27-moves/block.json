@@ -1,0 +1,34 @@
+{
+    "id": "ws-atlas-ny27-moves",
+    "version": "1",
+    "name": "Atlas NY27 · Moves",
+    "category": "Robotics",
+    "icon": "list",
+    "side": "frontend",
+    "customizable": true,
+    "summary": "Look at the captured movements on Atlas's body, put together a dance, and test it in simulation.",
+    "help": "Wire the result of Atlas NY27 · Perform (its node must have the id test) to Tested dance. The movements come from the project's assets, motions/.",
+    "inputs": [
+        {
+            "id": "results",
+            "label": "Tested dance",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "help": "moves.json.gz from Atlas NY27 · Perform"
+        }
+    ],
+    "outputs": [],
+    "params": [],
+    "view": {
+        "w": 6,
+        "h": 7,
+        "resize": "both"
+    },
+    "permissions": [
+        "run"
+    ],
+    "esasim": {
+        "version": 1
+    }
+}

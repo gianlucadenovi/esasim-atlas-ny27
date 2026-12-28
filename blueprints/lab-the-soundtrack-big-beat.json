@@ -1,0 +1,270 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 326
+    },
+    "name": "Lab · The soundtrack: big beat",
+    "description": "The chosen style (sample A): a drum solo to open, the finale, and one take of the whole show, all with the same model, key and tempo.",
+    "published_version": 1,
+    "updated": "2026-12-28 20:30:13",
+    "graph": {
+        "nodes": [
+            {
+                "id": "finale",
+                "type": "ws-text-to-music",
+                "x": -420,
+                "y": 260,
+                "params": {
+                    "prompt": "Explosive big beat electronic rock finale, crunchy live breakbeat drums at full power, fat distorted guitar and bass riff in unison, soaring lead guitar melody, crowd energy, cocky swagger, instantly catchy riff, huge triumphant ending with one last big hit, punchy modern mix, maximum energy, instrumental",
+                    "model": "ACE-Step 1.5 XL SFT · 4B · best quality, 50 steps (GPU)",
+                    "count": 2,
+                    "seconds": 48,
+                    "seed": 2027,
+                    "bpm": 100,
+                    "key": "E minor",
+                    "lyrics": "[drop - guitar and bass riff, full power]\n\n[lead guitar melody over the riff]\n\n[final drop - bigger, double energy]\n\n[last big hit]",
+                    "language": "en",
+                    "device": "CPU",
+                    "quant": "None (full precision)",
+                    "stream_live": true,
+                    "token": ""
+                },
+                "title": "Finale: midnight"
+            },
+            {
+                "id": "intro",
+                "type": "ws-text-to-music",
+                "x": -420,
+                "y": 0,
+                "params": {
+                    "prompt": "Explosive big beat live drum solo, crunchy breakbeat drum kit alone, no guitar, no bass, no melody, tight funky grooves, tom rolls, cymbal chokes, cocky swagger, building in speed and power to a huge fill, punchy modern mix, high energy, instrumental",
+                    "model": "ACE-Step 1.5 XL SFT · 4B · best quality, 50 steps (GPU)",
+                    "count": 2,
+                    "seconds": 32,
+                    "seed": 2027,
+                    "bpm": 100,
+                    "key": "E minor",
+                    "lyrics": "[solo drums - tight groove]\n\n[solo drums - faster, tom fills]\n\n[solo drums - explosive build up]",
+                    "language": "en",
+                    "device": "CPU",
+                    "quant": "None (full precision)",
+                    "stream_live": true,
+                    "token": ""
+                },
+                "title": "Opening: drum solo"
+            },
+            {
+                "id": "full",
+                "type": "ws-text-to-music",
+                "x": -420,
+                "y": 520,
+                "params": {
+                    "prompt": "Explosive big beat electronic rock, crunchy live breakbeat drums, fat distorted guitar and bass riff in unison, scratchy filter sweeps, sirens, cocky swagger, instantly catchy riff, punchy modern mix, high energy, instrumental",
+                    "model": "ACE-Step 1.5 XL SFT · 4B · best quality, 50 steps (GPU)",
+                    "count": 1,
+                    "seconds": 126,
+                    "seed": 2027,
+                    "bpm": 100,
+                    "key": "E minor",
+                    "lyrics": "[intro - solo drums]\n\n[solo drums - building]\n\n[drop - guitar and bass riff]\n\n[funky bass and drums groove]\n\n[riff - lead guitar melody]\n\n[half time - heavy riff]\n\n[breakdown - filtered riff, tension]\n\n[final drop - bigger, full drums]\n\n[lead guitar melody over the riff]\n\n[last big hit]",
+                    "language": "en",
+                    "device": "CPU",
+                    "quant": "None (full precision)",
+                    "stream_live": true,
+                    "token": ""
+                },
+                "title": "The whole show in one take"
+            },
+            {
+                "id": "v1",
+                "type": "ws-music-takes-listen-rate-download",
+                "x": 200,
+                "y": 0,
+                "params": {
+                    "autoplay": false,
+                    "volume": 80
+                },
+                "title": "Opening: listen and rate"
+            },
+            {
+                "id": "v2",
+                "type": "ws-music-takes-listen-rate-download",
+                "x": 200,
+                "y": 260,
+                "params": {
+                    "autoplay": false,
+                    "volume": 80
+                },
+                "title": "Finale: listen and rate"
+            },
+            {
+                "id": "v3",
+                "type": "ws-music-takes-listen-rate-download",
+                "x": 200,
+                "y": 520,
+                "params": {
+                    "autoplay": false,
+                    "volume": 80
+                },
+                "title": "The whole show: listen and rate"
+            }
+        ],
+        "edges": [
+            {
+                "id": "intro.music>v1.music",
+                "from": {
+                    "node": "intro",
+                    "port": "music"
+                },
+                "to": {
+                    "node": "v1",
+                    "port": "music"
+                }
+            },
+            {
+                "id": "intro.mp3>v1.mp3",
+                "from": {
+                    "node": "intro",
+                    "port": "mp3"
+                },
+                "to": {
+                    "node": "v1",
+                    "port": "mp3"
+                }
+            },
+            {
+                "id": "intro.table>v1.table",
+                "from": {
+                    "node": "intro",
+                    "port": "table"
+                },
+                "to": {
+                    "node": "v1",
+                    "port": "table"
+                }
+            },
+            {
+                "id": "intro.telemetry>v1.live",
+                "from": {
+                    "node": "intro",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v1",
+                    "port": "live"
+                }
+            },
+            {
+                "id": "finale.music>v2.music",
+                "from": {
+                    "node": "finale",
+                    "port": "music"
+                },
+                "to": {
+                    "node": "v2",
+                    "port": "music"
+                }
+            },
+            {
+                "id": "finale.mp3>v2.mp3",
+                "from": {
+                    "node": "finale",
+                    "port": "mp3"
+                },
+                "to": {
+                    "node": "v2",
+                    "port": "mp3"
+                }
+            },
+            {
+                "id": "finale.table>v2.table",
+                "from": {
+                    "node": "finale",
+                    "port": "table"
+                },
+                "to": {
+                    "node": "v2",
+                    "port": "table"
+                }
+            },
+            {
+                "id": "finale.telemetry>v2.live",
+                "from": {
+                    "node": "finale",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v2",
+                    "port": "live"
+                }
+            },
+            {
+                "id": "full.music>v3.music",
+                "from": {
+                    "node": "full",
+                    "port": "music"
+                },
+                "to": {
+                    "node": "v3",
+                    "port": "music"
+                }
+            },
+            {
+                "id": "full.mp3>v3.mp3",
+                "from": {
+                    "node": "full",
+                    "port": "mp3"
+                },
+                "to": {
+                    "node": "v3",
+                    "port": "mp3"
+                }
+            },
+            {
+                "id": "full.table>v3.table",
+                "from": {
+                    "node": "full",
+                    "port": "table"
+                },
+                "to": {
+                    "node": "v3",
+                    "port": "table"
+                }
+            },
+            {
+                "id": "full.telemetry>v3.live",
+                "from": {
+                    "node": "full",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v3",
+                    "port": "live"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": {
+                "v1": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 6,
+                    "h": 7
+                },
+                "v2": {
+                    "x": 6,
+                    "y": 0,
+                    "w": 6,
+                    "h": 7
+                },
+                "v3": {
+                    "x": 0,
+                    "y": 7,
+                    "w": 6,
+                    "h": 7
+                }
+            }
+        }
+    }
+}

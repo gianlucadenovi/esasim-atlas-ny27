@@ -1,0 +1,31 @@
+{
+    "id": "ws-atlas-ny27-stage",
+    "version": "1",
+    "name": "Atlas NY27 · Stage",
+    "category": "Robotics",
+    "icon": "sparkles",
+    "side": "frontend",
+    "customizable": true,
+    "summary": "The New Year show in 3D: a warehouse patrol, the warehouse blows away, a dance on a skyscraper's roof, the red button, fireworks.",
+    "help": "Wire the result of Atlas NY27 · Perform to The performance. The music is the project's asset music/show.mp3; without it the show plays silently.",
+    "inputs": [
+        {
+            "id": "results",
+            "label": "The performance",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "help": "show.json.gz from Atlas NY27 · Perform"
+        }
+    ],
+    "outputs": [],
+    "params": [],
+    "view": {
+        "w": 6,
+        "h": 7,
+        "resize": "both"
+    },
+    "esasim": {
+        "version": 1
+    }
+}

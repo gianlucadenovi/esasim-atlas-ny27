@@ -1,0 +1,36 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 325
+    },
+    "name": "Lab · Fetch a training's safety copy",
+    "description": "Takes the policy that a training keeps on its machine every ten minutes, to look at it while the training goes on.",
+    "published_version": 2,
+    "updated": "2026-12-28 19:50:58",
+    "graph": {
+        "nodes": [
+            {
+                "id": "copy",
+                "type": "ws-atlas-ny27-fetch-safety-copy",
+                "x": 0,
+                "y": 0,
+                "params": {
+                    "tag": "basics",
+                    "whole": false
+                },
+                "title": "The latest safety copy",
+                "keep": {
+                    "folder": "policies/basics",
+                    "ports": [
+                        "policy"
+                    ]
+                }
+            }
+        ],
+        "edges": [],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}

@@ -1,0 +1,204 @@
+{
+ "format": "esasim.component/1",
+ "id": "imu-bosch-bmi088",
+ "role": "sensor",
+ "kind": "imu",
+ "make": "Bosch Sensortec",
+ "product": "BMI088",
+ "name": "IMU (pelvis)",
+ "module": "cmp_imu_bosch_bmi088",
+ "summary": "6-axis IMU (gyro + accelerometer) with the robot's attitude filter: angular speed and tilt as the firmware reports them.",
+ "gives": [
+  "base_ang_vel",
+  "projected_gravity",
+  "gyro",
+  "accel",
+  "quat"
+ ],
+ "needs": [
+  "base_ang_vel_b",
+  "base_lin_vel_w",
+  "base_quat"
+ ],
+ "settings": {
+  "gyro_range": {
+   "value": 2000,
+   "unit": "deg/s",
+   "source": {
+    "kind": "datasheet",
+    "ref": "bosch-sensortec.com · BMI088 product page",
+    "note": "widest range; 16.4 LSB/(deg/s)"
+   },
+   "label": "Gyro range"
+  },
+  "accel_range": {
+   "value": 24,
+   "unit": "g",
+   "source": {
+    "kind": "datasheet",
+    "ref": "bosch-sensortec.com · BMI088 product page",
+    "note": "widest range; 1365 LSB/g"
+   },
+   "label": "Accelerometer range"
+  },
+  "gyro_noise_density": {
+   "value": 0.014,
+   "unit": "deg/s/√Hz",
+   "source": {
+    "kind": "datasheet",
+    "ref": "bosch-sensortec.com · BMI088 product page"
+   },
+   "label": "Gyro noise density"
+  },
+  "accel_noise_density": {
+   "value": 175,
+   "unit": "µg/√Hz",
+   "source": {
+    "kind": "datasheet",
+    "ref": "bosch-sensortec.com · BMI088 product page",
+    "note": "230 µg/√Hz in the older flyer"
+   },
+   "label": "Accelerometer noise density"
+  },
+  "gyro_zero_offset": {
+   "value": 1,
+   "unit": "deg/s",
+   "source": {
+    "kind": "datasheet",
+    "ref": "bosch-sensortec.com · BMI088 product page",
+    "note": "typical over lifetime: the spread between units"
+   },
+   "label": "Gyro zero offset"
+  },
+  "accel_zero_offset": {
+   "value": 20,
+   "unit": "mg",
+   "source": {
+    "kind": "datasheet",
+    "ref": "bosch-sensortec.com · BMI088 product page",
+    "note": "typical over lifetime"
+   },
+   "label": "Accelerometer zero offset"
+  },
+  "gyro_bias_instability": {
+   "value": 2,
+   "unit": "deg/h",
+   "source": {
+    "kind": "datasheet",
+    "ref": "Bosch BMI088 product flyer BST-BMI088-FL000",
+    "note": "'less than 2 °/h'"
+   },
+   "label": "Gyro bias instability"
+  },
+  "accel_bias_instability": {
+   "value": 30,
+   "unit": "µg",
+   "source": {
+    "kind": "measured",
+    "ref": "Bosch Sensortec community: BMI088 bias instability (1-sigma typical)"
+   },
+   "label": "Accelerometer bias instability"
+  },
+  "bias_averaging_s": {
+   "value": 100,
+   "unit": "s",
+   "source": {
+    "kind": "assumed",
+    "note": "where the bias instability is quoted (Allan minimum); not given"
+   },
+   "label": "Bias averaging time"
+  },
+  "gyro_sensitivity_error_pct": {
+   "value": 1,
+   "unit": "%",
+   "source": {
+    "kind": "assumed",
+    "note": "after calibration"
+   },
+   "label": "Gyro scale error"
+  },
+  "accel_sensitivity_error_pct": {
+   "value": 0.5,
+   "unit": "%",
+   "source": {
+    "kind": "assumed"
+   },
+   "label": "Accelerometer scale error"
+  },
+  "cross_axis_deg": {
+   "value": 0.5,
+   "unit": "deg",
+   "source": {
+    "kind": "datasheet",
+    "ref": "BMI088 datasheet BST-BMI088-DS001",
+    "note": "alignment error, typical",
+    "page": 9
+   },
+   "label": "Axis misalignment"
+  },
+  "bandwidth_hz": {
+   "value": 116,
+   "unit": "Hz",
+   "source": {
+    "kind": "assumed",
+    "note": "the robot's choice among 8 to 685 Hz"
+   },
+   "label": "Filter bandwidth"
+  },
+  "output_rate_hz": {
+   "value": 500,
+   "unit": "Hz",
+   "source": {
+    "kind": "assumed",
+    "note": "the Go2's low-level state rate"
+   },
+   "label": "Output rate"
+  },
+  "latency_ms": {
+   "value": 1,
+   "unit": "ms",
+   "source": {
+    "kind": "assumed"
+   },
+   "label": "Latency"
+  },
+  "mount_pos": {
+   "value": "0, 0, 0",
+   "unit": "m",
+   "source": {
+    "kind": "datasheet",
+    "ref": "Unitree go2_description URDF (unitree_ros)",
+    "note": "imu_joint origin"
+   },
+   "label": "Mount position (base frame)"
+  },
+  "filter_kp": {
+   "value": 1,
+   "unit": "1/s",
+   "source": {
+    "kind": "assumed",
+    "note": "Mahony filter"
+   },
+   "label": "Attitude filter Kp"
+  },
+  "filter_ki": {
+   "value": 0.02,
+   "unit": "1/s²",
+   "source": {
+    "kind": "assumed"
+   },
+   "label": "Attitude filter Ki"
+  }
+ },
+ "block": {
+  "id": "ws-imu-bosch-bmi088",
+  "version": 3,
+  "part": "imu"
+ },
+ "training": {
+  "extra_noise": {
+   "base_ang_vel": 0.1,
+   "projected_gravity": 0.03
+  }
+ }
+}

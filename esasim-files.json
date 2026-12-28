@@ -1,0 +1,2083 @@
+{
+    "esasim": {
+        "kind": "files",
+        "version": 1
+    },
+    "release": null,
+    "datasets": [],
+    "assets": [
+        {
+            "path": "LICENSE_477440330",
+            "size": 1231,
+            "sha256": "b8cdc1bb64668573388cc09eebbaf508482834ae3bc66a9ea119f97a380c0d56",
+            "zip": "assets/LICENSE_477440330",
+            "in": "repo"
+        },
+        {
+            "path": "README-2_477440330.md",
+            "size": 1291,
+            "sha256": "81e29da61185b7061e53beab7a2135e11d7b232362b350da56510dec794c8449",
+            "zip": "assets/README-2_477440330.md",
+            "in": "repo"
+        },
+        {
+            "path": "README_477440330.md",
+            "size": 6370,
+            "sha256": "0fd1268b0898423ae71b7cfb16a43bd7a0f4642e28d523d9aae616f706bd483d",
+            "zip": "assets/README_477440330.md",
+            "in": "repo"
+        },
+        {
+            "path": "actuator-boston-dynamics-atlas-hand.component_477440330.json",
+            "size": 3415,
+            "sha256": "aae5052d943133eb11ef1e15f4519c17daa46395d267e329d0c3147f93b55c21",
+            "zip": "assets/actuator-boston-dynamics-atlas-hand.component_477440330.json",
+            "in": "repo"
+        },
+        {
+            "path": "actuator-boston-dynamics-atlas-large-hips-pitch.component_477440330.json",
+            "size": 3780,
+            "sha256": "924eb5f83d8fb5bc234bd07a2c9755ad38feb8c94a9cf96b861e1bdd53f6a718",
+            "zip": "assets/actuator-boston-dynamics-atlas-large-hips-pitch.component_477440330.json",
+            "in": "repo"
+        },
+        {
+            "path": "actuator-boston-dynamics-atlas-large-hips-roll.component_477440330.json",
+            "size": 3776,
+            "sha256": "2d2dca0a679ffcac93aa7b5ecc32a05787a1d8dd034a9789a98ec9c56ad663af",
+            "zip": "assets/actuator-boston-dynamics-atlas-large-hips-roll.component_477440330.json",
+            "in": "repo"
+        },
+        {
+            "path": "actuator-boston-dynamics-atlas-large-hips-yaw.component_477440330.json",
+            "size": 3772,
+            "sha256": "00f381026bf4776734123a088243b2c5424d3224d763c98f440534dd91f0ee96",
+            "zip": "assets/actuator-boston-dynamics-atlas-large-hips-yaw.component_477440330.json",
+            "in": "repo"
+        },
+        {
+            "path": "actuator-boston-dynamics-atlas-large-knees.component_477440330.json",
+            "size": 3760,
+            "sha256": "2c2b607fb92b9a1fed11c971960b4d99014198bebb2b95f9a605420debe8fac3",
+            "zip": "assets/actuator-boston-dynamics-atlas-large-knees.component_477440330.json",
+            "in": "repo"
+        },
+        {
+            "path": "actuator-boston-dynamics-atlas-large-waist.component_477440330.json",
+            "size": 3773,
+            "sha256": "57043a1fad50853fdd7b72b62ad941df2fc6b689f3bc4bcf90df1be59bf9b50e",
+            "zip": "assets/actuator-boston-dynamics-atlas-large-waist.component_477440330.json",
+            "in": "repo"
+        },
+        {
+            "path": "actuator-boston-dynamics-atlas-small-elbows.component_477440330.json",
+            "size": 3767,
+            "sha256": "6df2569026206d44fc853939e2004ad0de43bf05184d708bacaa5ffb649788a9",
+            "zip": "assets/actuator-boston-dynamics-atlas-small-elbows.component_477440330.json",
+            "in": "repo"
+        },
+        {
+            "path": "actuator-boston-dynamics-atlas-small-neck.component_477440330.json",
+            "size": 3772,
+            "sha256": "57fd6ce90e5d27b4d74c11403a9763065d11d3adc73c4ab8d132fa61c69a704a",
+            "zip": "assets/actuator-boston-dynamics-atlas-small-neck.component_477440330.json",
+            "in": "repo"
+        },
+        {
+            "path": "actuator-boston-dynamics-atlas-small-shoulders.component_477440330.json",
+            "size": 3798,
+            "sha256": "1885ae1903ec8479a8da2a60eb32f27f4fa6e96dcf0ce0262439d0cd5952bbfd",
+            "zip": "assets/actuator-boston-dynamics-atlas-small-shoulders.component_477440330.json",
+            "in": "repo"
+        },
+        {
+            "path": "actuator-boston-dynamics-atlas-small-wheels.component_477440330.json",
+            "size": 3789,
+            "sha256": "aea84686fb6ed397ea48c83bff7084af1bdd6e18faeafdcb3982ae01ca872e0b",
+            "zip": "assets/actuator-boston-dynamics-atlas-small-wheels.component_477440330.json",
+            "in": "repo"
+        },
+        {
+            "path": "actuator-boston-dynamics-atlas-small-wrists.component_477440330.json",
+            "size": 3786,
+            "sha256": "c37ad961a10cc2ce942ea7aab19d749e6883ceae75d4551f76583ca3ae730223",
+            "zip": "assets/actuator-boston-dynamics-atlas-small-wrists.component_477440330.json",
+            "in": "repo"
+        },
+        {
+            "path": "armchair_413536033.glb",
+            "size": 4016,
+            "sha256": "eb58eaab0947d01d40bc1a063ace2704c1935efb4b9019b53178f382d32655b5",
+            "zip": "assets/armchair_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "armchair_413536033.prop.json",
+            "size": 2224,
+            "sha256": "bfc4ebe008640e1d7cb1b376c736eea5aec6f227a8efd9adddc695765e6cd955",
+            "zip": "assets/armchair_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels-blank_477440330.card.json",
+            "size": 6656,
+            "sha256": "294d62cc07cabb4ffc1256d9914e0598dc092ab12dc2f14a0615b8a99cbd0d5f",
+            "zip": "assets/atlas_wheels-blank_477440330.card.json",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels-blank_477440330.policy.pt",
+            "size": 1897981,
+            "sha256": "2931ca27ded082972b1b73d60dd0ca5bd39df9fcda9f7b21abc4741268a1acfd",
+            "zip": "assets/atlas_wheels-blank_477440330.policy.pt",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels-drive_477440330.scene.json",
+            "size": 1151,
+            "sha256": "bd26933d50f5a9347996e7b0a11e3555a47b0a7b13779b93a90129ff26f7e634",
+            "zip": "assets/atlas_wheels-drive_477440330.scene.json",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels-drive_477440330.task.json",
+            "size": 2402,
+            "sha256": "6cb6e177a3fd9b4ce2576d2acdd772b5373e25d35cd99f3b1be0ad9947859a8a",
+            "zip": "assets/atlas_wheels-drive_477440330.task.json",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels-navigate_477440330.scene.json",
+            "size": 1292,
+            "sha256": "70b52321613bbbb551efdd50b09c2aed96411a8ddc11dbb1ceff2b201414f0f1",
+            "zip": "assets/atlas_wheels-navigate_477440330.scene.json",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels-navigate_477440330.task.json",
+            "size": 3654,
+            "sha256": "2400d4e655a076e75d46045383807878cd7f487f8e868031f57de6a0215adec3",
+            "zip": "assets/atlas_wheels-navigate_477440330.task.json",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels.lab_477440330.json",
+            "size": 899,
+            "sha256": "feecda71c9b304cfd6af246ccf4b1664aa5eed0c5e9a684cd3f75c275865af1f",
+            "zip": "assets/atlas_wheels.lab_477440330.json",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels.parts_477440330.json",
+            "size": 2083,
+            "sha256": "8e563236f400846f6205e7c0afbdcc49369dc85887f542779231a19d1559ff06",
+            "zip": "assets/atlas_wheels.parts_477440330.json",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels_477440330.preview.glb",
+            "size": 4205908,
+            "sha256": "819c71a50b3c96a54fedefdef59ea877cd544250ab25f2e8a3e9e153cebbc857",
+            "zip": "assets/atlas_wheels_477440330.preview.glb",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels_477440330.profile.json",
+            "size": 8158,
+            "sha256": "8bf1d11db77bade59e233eba107cbc9eb1b26007a3538fe2a8b304e88f6c46e1",
+            "zip": "assets/atlas_wheels_477440330.profile.json",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels_477440330.robot.json",
+            "size": 4231318,
+            "sha256": "c84f82dc145f63b2391c69639753acf633961ce2ba66c591ee73dca2f9a13e4e",
+            "zip": "assets/atlas_wheels_477440330.robot.json",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels_477440330.xml",
+            "size": 56400,
+            "sha256": "30b80aea53a9ba822643981d850dbb430458057b9b310510d55bc19064fa4f5e",
+            "zip": "assets/atlas_wheels_477440330.xml",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__battery_lower__black_477440330.obj",
+            "size": 126331,
+            "sha256": "af04a5372d16e487cd6c2ecd3e4e86fc9e24ce2e241a585ec4a7f9f59a69c1b3",
+            "zip": "assets/atlas_wheels__battery_lower__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__battery_lower__blue_477440330.obj",
+            "size": 61728,
+            "sha256": "c949198b422851f3ba1f2ca3892bbafafd4842884bf3f0bd00ccb078224535cd",
+            "zip": "assets/atlas_wheels__battery_lower__blue_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__battery_lower__led_477440330.obj",
+            "size": 14378,
+            "sha256": "195a831732f8078bc113a9bc06f578097c759e89fadb70d1526341b51ba6d11a",
+            "zip": "assets/atlas_wheels__battery_lower__led_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__battery_upper__black_477440330.obj",
+            "size": 126331,
+            "sha256": "3641df2ba9b24df0aca63e6d9117c06eb41d4eba8f5eb557311180c35178b8b5",
+            "zip": "assets/atlas_wheels__battery_upper__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__battery_upper__blue_477440330.obj",
+            "size": 61728,
+            "sha256": "95469716879b8547861c8340a46834cb96c9132fc9beeeef2bcdec3290dc4644",
+            "zip": "assets/atlas_wheels__battery_upper__blue_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__battery_upper__led_477440330.obj",
+            "size": 14378,
+            "sha256": "178b003e882bce2c220e35a28516d6cee974b41dff076534d108fa4c57e19e54",
+            "zip": "assets/atlas_wheels__battery_upper__led_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__head__black_477440330.obj",
+            "size": 458738,
+            "sha256": "3fa39f8ebdb150039913e014cbf3c227ad8a24c2af3c910c8eaa247b3b7578e2",
+            "zip": "assets/atlas_wheels__head__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__head__blue_477440330.obj",
+            "size": 135676,
+            "sha256": "eff92302d658e16859469521194b0762129708e6fe94093e234a3cdeb4d94fcc",
+            "zip": "assets/atlas_wheels__head__blue_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__head__collision_477440330.stl",
+            "size": 14984,
+            "sha256": "fe31af70f14384d058b42531421b57fa76b05e0340abc08fa18b41a4cae0de4d",
+            "zip": "assets/atlas_wheels__head__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__head__glow_477440330.obj",
+            "size": 172849,
+            "sha256": "c5adb7369744a5c2550a7a09d76ca02266742e719a7afa36b9aa33da15ccdfab",
+            "zip": "assets/atlas_wheels__head__glow_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_forearm__black_477440330.obj",
+            "size": 72121,
+            "sha256": "0f3c98aec87ce3938097bb31924f0f59a2b23b07043a5b9ecbd04e94bf6a12ce",
+            "zip": "assets/atlas_wheels__l_forearm__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_forearm__collision_477440330.stl",
+            "size": 11184,
+            "sha256": "660dc09db61d558cd59ce780dfec2a746f2ca72b063257fcefd0a207d818882e",
+            "zip": "assets/atlas_wheels__l_forearm__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_hand__black_477440330.obj",
+            "size": 193321,
+            "sha256": "02982d09e40dc5d076718b37e1ef6cabfdb782b441fcac1f63f0b06cd820932e",
+            "zip": "assets/atlas_wheels__l_hand__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_hand__blue_477440330.obj",
+            "size": 144108,
+            "sha256": "6250e600fba73344c4eefe33774de9baf3511ecf408bd2edc389ded0e0cdbee9",
+            "zip": "assets/atlas_wheels__l_hand__blue_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_hand__collision_477440330.stl",
+            "size": 9284,
+            "sha256": "11b36ac86aab452817a3d7507a8444afb1917991d1b453cfa5bcb78b26ff1ddd",
+            "zip": "assets/atlas_wheels__l_hand__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_hip__black_477440330.obj",
+            "size": 98812,
+            "sha256": "c162ff7342e4925aab178da197c8f36419e338fc943794f1099c3298f8feff84",
+            "zip": "assets/atlas_wheels__l_hip__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_hip__collision_477440330.stl",
+            "size": 10084,
+            "sha256": "7b395fbe5f68f804833a3a826aada9c81ad5a0301cd094429d0a28a5cb9b2259",
+            "zip": "assets/atlas_wheels__l_hip__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_hip_yoke__black_477440330.obj",
+            "size": 89054,
+            "sha256": "d5372207cfe829288dc6792e8a7c9740153427c4daa43a7c6767d4fcbc766204",
+            "zip": "assets/atlas_wheels__l_hip_yoke__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_hip_yoke__blue_477440330.obj",
+            "size": 23165,
+            "sha256": "996c2f569086a1ce54b5df28e67afdacc4a81994d441d659f0014433c013b47d",
+            "zip": "assets/atlas_wheels__l_hip_yoke__blue_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_hip_yoke__collision_477440330.stl",
+            "size": 11584,
+            "sha256": "716e085d67e28193530b98b7971f9da9eee06a35fd806b3d67d777b93836c5b2",
+            "zip": "assets/atlas_wheels__l_hip_yoke__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_index_distal__black_477440330.obj",
+            "size": 44752,
+            "sha256": "1b8bc14f2d0563cf61ec70ade159a6e888736a118c881d5a0cdd0e786b28bf7a",
+            "zip": "assets/atlas_wheels__l_index_distal__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_index_distal__collision_477440330.stl",
+            "size": 7484,
+            "sha256": "6b691f2816d3075956937fd6afe5e376e18b13d116b444d9dcf79da0fd94ee29",
+            "zip": "assets/atlas_wheels__l_index_distal__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_index_proximal__black_477440330.obj",
+            "size": 38450,
+            "sha256": "321803a6cd3527d3426a8faef2e3529bf57e6624645c1a07054fa9c2c0d8e2a2",
+            "zip": "assets/atlas_wheels__l_index_proximal__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_index_proximal__collision_477440330.stl",
+            "size": 4284,
+            "sha256": "d8a88651fdcdc36ec03d49470fe59592a5b3a8c9b943e70dffbe19b2d3125672",
+            "zip": "assets/atlas_wheels__l_index_proximal__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_middle_distal__black_477440330.obj",
+            "size": 36411,
+            "sha256": "37c151f3dc1650dc623b673a181554e67aa4306d40a4930ba4f15eed1cb9831a",
+            "zip": "assets/atlas_wheels__l_middle_distal__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_middle_distal__collision_477440330.stl",
+            "size": 8884,
+            "sha256": "58b723d7ed26ca6c9bb1c0d8eb989f4dc7ac29c0253f802b2584d80a1c74de61",
+            "zip": "assets/atlas_wheels__l_middle_distal__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_middle_proximal__black_477440330.obj",
+            "size": 31657,
+            "sha256": "2fcc37b27997f737f86d58943a2496264550790bb7eecfc703edc0fa3c0bc94c",
+            "zip": "assets/atlas_wheels__l_middle_proximal__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_middle_proximal__collision_477440330.stl",
+            "size": 6084,
+            "sha256": "1b7b32429fa760f5dfa4aa6197d8c7f357320486c8b726951a6567facf9acea3",
+            "zip": "assets/atlas_wheels__l_middle_proximal__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_shin__black_477440330.obj",
+            "size": 248072,
+            "sha256": "addc08f7f9d48c72aa6770f4310dd1a902180e3106fbad5c846f5a791b0a8238",
+            "zip": "assets/atlas_wheels__l_shin__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_shin__collision_477440330.stl",
+            "size": 14184,
+            "sha256": "72b1f90b145ce2dea808914de97d1e49f4f2ac1b616f584b2b3c88439c9bc37e",
+            "zip": "assets/atlas_wheels__l_shin__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_shoulder__black_477440330.obj",
+            "size": 139923,
+            "sha256": "593a4f2fa108f781b14b71cf61c679dbf74f9d4ef35d24162bd1e6bbe5a3b2c7",
+            "zip": "assets/atlas_wheels__l_shoulder__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_shoulder__collision_477440330.stl",
+            "size": 8684,
+            "sha256": "5f706d9946dd714260e674561abdce105bcc0f88e571adbf3a21fc8b230803e4",
+            "zip": "assets/atlas_wheels__l_shoulder__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_shoulder_yoke__black_477440330.obj",
+            "size": 115695,
+            "sha256": "fa7392cc115a65d1710cbb7b18a564c94d412dbe8f975f07b735c1364ac351a0",
+            "zip": "assets/atlas_wheels__l_shoulder_yoke__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_shoulder_yoke__blue_477440330.obj",
+            "size": 41304,
+            "sha256": "3c0781e53a3ada522ba66d2dbe38f17d3f56ca89d1f7df4c85a061d0df420077",
+            "zip": "assets/atlas_wheels__l_shoulder_yoke__blue_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_shoulder_yoke__collision_477440330.stl",
+            "size": 11684,
+            "sha256": "e97e5897baa395813a2dd7cf504770d3b4ca4a0de7b8f2c511aaad9950a6434c",
+            "zip": "assets/atlas_wheels__l_shoulder_yoke__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_thigh__black_477440330.obj",
+            "size": 106375,
+            "sha256": "c1a45584bc66c78ec4b3b11c524117cd8ac4ce98d31df6abc4eff337a3b2b521",
+            "zip": "assets/atlas_wheels__l_thigh__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_thigh__blue_477440330.obj",
+            "size": 181164,
+            "sha256": "8ad1a1d9ef49a03dc112b579971972a153b217e93fc2bd2ea44eda42157279af",
+            "zip": "assets/atlas_wheels__l_thigh__blue_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_thigh__collision_477440330.stl",
+            "size": 12184,
+            "sha256": "b257f18a9e6a9463fee0fabc674032337384c112166b763b1162b1e7459f610a",
+            "zip": "assets/atlas_wheels__l_thigh__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_thumb_base__black_477440330.obj",
+            "size": 61181,
+            "sha256": "43e916426744e768e77c9afcb11cb92435eae88283969b2c0d8ca241185bf27a",
+            "zip": "assets/atlas_wheels__l_thumb_base__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_thumb_base__collision_477440330.stl",
+            "size": 9584,
+            "sha256": "067dce8e6fd18ac015329952e83948e909754254f1418a04ebaab96dba31933f",
+            "zip": "assets/atlas_wheels__l_thumb_base__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_thumb_tip__black_477440330.obj",
+            "size": 89570,
+            "sha256": "e0e8181510ac25248eb06243a4a7e932f5bc21092832260cab6f72536f7e1d56",
+            "zip": "assets/atlas_wheels__l_thumb_tip__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_thumb_tip__collision_477440330.stl",
+            "size": 13384,
+            "sha256": "40f50d4f3ae006bc9ad3769db2f486f568722fc569d5cd328d814c8bb4fbadad",
+            "zip": "assets/atlas_wheels__l_thumb_tip__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_upper_arm__black_477440330.obj",
+            "size": 80742,
+            "sha256": "b345b7ea889493ef630439cb03758c0c89176106f081f4e55fddd9d2db0d0f55",
+            "zip": "assets/atlas_wheels__l_upper_arm__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_upper_arm__blue_477440330.obj",
+            "size": 120744,
+            "sha256": "ef0a3d0e0bef29431e4e882d45044aca46fd3d3c5eacfd5b804e6b1d9ca4d0b6",
+            "zip": "assets/atlas_wheels__l_upper_arm__blue_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_upper_arm__collision_477440330.stl",
+            "size": 10484,
+            "sha256": "4c1dc224cfaee8c6516e318c769c03c271e62f11db1392da37f416e96c39165f",
+            "zip": "assets/atlas_wheels__l_upper_arm__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_wheel__black_477440330.obj",
+            "size": 120278,
+            "sha256": "da1b7158644cebfd64badde30aec60ab06b714aa1f7d7fba9805b8a01bcba8b0",
+            "zip": "assets/atlas_wheels__l_wheel__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_wheel__silver_477440330.obj",
+            "size": 225961,
+            "sha256": "941f99021b13740a13b78e3e216fe2e1681878ec827974b746417a522f00fa13",
+            "zip": "assets/atlas_wheels__l_wheel__silver_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_wheel__tire_477440330.obj",
+            "size": 587792,
+            "sha256": "9ab3d01d8db338f1921cddfcc9d6c8d80e88def776cc7d8ef888a7ae053543ef",
+            "zip": "assets/atlas_wheels__l_wheel__tire_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_wrist__black_477440330.obj",
+            "size": 61484,
+            "sha256": "ea62384026807f617ed612291e8d794e5fd848a7e91d6d86f0be96f55bcf2cce",
+            "zip": "assets/atlas_wheels__l_wrist__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_wrist_housing__black_477440330.obj",
+            "size": 333625,
+            "sha256": "162fde2e77c6b28e8e5a801415e747207f00ddc9a31d509b29768238427c815c",
+            "zip": "assets/atlas_wheels__l_wrist_housing__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__l_wrist_housing__collision_477440330.stl",
+            "size": 12584,
+            "sha256": "0c22083569aa0dfe9ef54af81fc73518dad6075da51ef94adeb7decb9b072b7d",
+            "zip": "assets/atlas_wheels__l_wrist_housing__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__neck__black_477440330.obj",
+            "size": 37388,
+            "sha256": "132f7c0bf41ef70dbfff80bc9ce2ba833a04192956d33e64439dd6c9e696d2f5",
+            "zip": "assets/atlas_wheels__neck__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__pelvis__black_477440330.obj",
+            "size": 599142,
+            "sha256": "e90fdb7df2a79d2596e1067c555a8b088fb810623601766bfe8ce35c7b2ff41f",
+            "zip": "assets/atlas_wheels__pelvis__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__pelvis__collision_477440330.stl",
+            "size": 12184,
+            "sha256": "63d69e82f1e466ee1d68d6104c31e50a6591ff14302bb272e6f82cf50bcb8ec7",
+            "zip": "assets/atlas_wheels__pelvis__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_forearm__black_477440330.obj",
+            "size": 73446,
+            "sha256": "e80ecc2da2d055841fc628df443c82f5057c72e2f82677eebfeed69f99d2a90c",
+            "zip": "assets/atlas_wheels__r_forearm__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_forearm__collision_477440330.stl",
+            "size": 10684,
+            "sha256": "115da1734fd2be86a4c120f134266a455373474e9fe9e5a65d21d7e02bbc95ea",
+            "zip": "assets/atlas_wheels__r_forearm__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_hand__black_477440330.obj",
+            "size": 201543,
+            "sha256": "9a28c06900af2b5052d7f0c0e4a2f78bf2f8223ba60f46e0c1b3b3a933533a95",
+            "zip": "assets/atlas_wheels__r_hand__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_hand__blue_477440330.obj",
+            "size": 143337,
+            "sha256": "10c8bde8674c1aba9dd10b2dc4685cdab81816ad753e20349574f49b162317b0",
+            "zip": "assets/atlas_wheels__r_hand__blue_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_hand__collision_477440330.stl",
+            "size": 9084,
+            "sha256": "b27f5b88d4be136c6ef5ba1d517e3d3b79d3f244fd7038920433de2141fc240f",
+            "zip": "assets/atlas_wheels__r_hand__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_hip__black_477440330.obj",
+            "size": 99426,
+            "sha256": "21a85718790caf404692db85aaa32076d80e8d237b47a6890792f978aa6ec257",
+            "zip": "assets/atlas_wheels__r_hip__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_hip__collision_477440330.stl",
+            "size": 10284,
+            "sha256": "2916865f2765312eb0e6db2217f9b7593f7fbfa93038dcfb13cc3057fdcefa04",
+            "zip": "assets/atlas_wheels__r_hip__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_hip_yoke__black_477440330.obj",
+            "size": 85328,
+            "sha256": "53a7c1f4ff58a0bf60de6d0081f3547d9be86d9a6db2871505c9f538161fae48",
+            "zip": "assets/atlas_wheels__r_hip_yoke__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_hip_yoke__blue_477440330.obj",
+            "size": 22517,
+            "sha256": "a308737ff9e8531f942db519e09c5c59830b3585755fcc00adec2c02f36f7352",
+            "zip": "assets/atlas_wheels__r_hip_yoke__blue_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_hip_yoke__collision_477440330.stl",
+            "size": 11784,
+            "sha256": "d8d71ed0ed425034308d841701194b3c03a22e5132f688b2b06418594588d03d",
+            "zip": "assets/atlas_wheels__r_hip_yoke__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_index_distal__black_477440330.obj",
+            "size": 38547,
+            "sha256": "41ceb89de5ef6d8b6eb92fa5f8d00e68779894f33d30e31f152e5a923024ebd0",
+            "zip": "assets/atlas_wheels__r_index_distal__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_index_distal__collision_477440330.stl",
+            "size": 8184,
+            "sha256": "53741aa87ff518e7f49cc11bbd90628ed23d89fc6b38f27a1f2703f8cbd24838",
+            "zip": "assets/atlas_wheels__r_index_distal__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_index_proximal__black_477440330.obj",
+            "size": 23225,
+            "sha256": "942ad00e42aa7a631eaad38f5bd4f815087b9dce6fa4c8232ed634f71475ba00",
+            "zip": "assets/atlas_wheels__r_index_proximal__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_index_proximal__collision_477440330.stl",
+            "size": 4884,
+            "sha256": "cb9e207d1cf815a2d75b7e51a0686db518ff8995c42c0ff4ef687b99a6335be8",
+            "zip": "assets/atlas_wheels__r_index_proximal__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_middle_distal__black_477440330.obj",
+            "size": 42848,
+            "sha256": "e81225b34e89ccdc3ec4dfc5628aa82402e5a587056253d4cb1bca5597c7dc3b",
+            "zip": "assets/atlas_wheels__r_middle_distal__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_middle_distal__collision_477440330.stl",
+            "size": 8284,
+            "sha256": "ed07086a0b5b53d0c0f20089cbc07df8036db6d8256a2ffe011101825c709bd4",
+            "zip": "assets/atlas_wheels__r_middle_distal__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_middle_proximal__black_477440330.obj",
+            "size": 33534,
+            "sha256": "c43d1620819ad6698112274882b9fb6330cb2e79fb564f3302f6a0c672a463bf",
+            "zip": "assets/atlas_wheels__r_middle_proximal__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_middle_proximal__collision_477440330.stl",
+            "size": 6384,
+            "sha256": "a1e41f5c0296441959ceea7e367f4509fb2958ea3ff39860784b5e78064fb163",
+            "zip": "assets/atlas_wheels__r_middle_proximal__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_shin__black_477440330.obj",
+            "size": 250959,
+            "sha256": "00608940d01ad473005d20a060699caa619bd456909cc3d107f9b6f418b32a9f",
+            "zip": "assets/atlas_wheels__r_shin__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_shin__collision_477440330.stl",
+            "size": 13384,
+            "sha256": "ecafaf749cec749900243790f0cbfd782582fbd4d21558a490129b0d536ab591",
+            "zip": "assets/atlas_wheels__r_shin__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_shoulder__black_477440330.obj",
+            "size": 137567,
+            "sha256": "92a2ae073acc79a7297d4cb7ee466513a9f742ec3c01b7cae82814a859c30c8f",
+            "zip": "assets/atlas_wheels__r_shoulder__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_shoulder__collision_477440330.stl",
+            "size": 8684,
+            "sha256": "5c5bff4688e0d962daf6900323664a9e618030ee8eff898fdc08b8648e4b9d71",
+            "zip": "assets/atlas_wheels__r_shoulder__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_shoulder_yoke__black_477440330.obj",
+            "size": 111105,
+            "sha256": "76da57292604edc7dc08f03592728ecbebf93bdc276998a2d430900167f4d553",
+            "zip": "assets/atlas_wheels__r_shoulder_yoke__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_shoulder_yoke__blue_477440330.obj",
+            "size": 42921,
+            "sha256": "d2c74736046acc284cbb64bd6e23716308dd54c7744bde0ada3bff7ab1879211",
+            "zip": "assets/atlas_wheels__r_shoulder_yoke__blue_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_shoulder_yoke__collision_477440330.stl",
+            "size": 11584,
+            "sha256": "7f5592148ec506d12e74ab708d0cf96f6b48c53d1319b66c2088807a432bcc3d",
+            "zip": "assets/atlas_wheels__r_shoulder_yoke__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_thigh__black_477440330.obj",
+            "size": 96711,
+            "sha256": "3b14b097002ff19fe36299fd4f2f934e80113d40305a085cd9901d2f9ddc2480",
+            "zip": "assets/atlas_wheels__r_thigh__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_thigh__blue_477440330.obj",
+            "size": 177534,
+            "sha256": "8366853a76529cbfa3784e5f993bd03b906ae2a4722bf73cb1d7477d97548aeb",
+            "zip": "assets/atlas_wheels__r_thigh__blue_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_thigh__collision_477440330.stl",
+            "size": 12084,
+            "sha256": "f2f0c1f278fd1fe63fffae4ad2d05f8443cb3933c70ea9740ead12af4bafb06f",
+            "zip": "assets/atlas_wheels__r_thigh__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_thumb_base__black_477440330.obj",
+            "size": 60799,
+            "sha256": "45672056b8a928570b45bb36d6fd59fafd4aa55da645c3da3a2801f37e20a232",
+            "zip": "assets/atlas_wheels__r_thumb_base__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_thumb_base__collision_477440330.stl",
+            "size": 9584,
+            "sha256": "3f82d1ff708700c36c52edfce639f8a6c6aa2a66f9ecab131b11290ee391ce4b",
+            "zip": "assets/atlas_wheels__r_thumb_base__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_thumb_tip__black_477440330.obj",
+            "size": 89122,
+            "sha256": "5e4703df38b0bd866126fb6d561ab256c112ab240cebd2886c5c15f53972f375",
+            "zip": "assets/atlas_wheels__r_thumb_tip__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_thumb_tip__collision_477440330.stl",
+            "size": 13384,
+            "sha256": "554085bbb1ef08e2f645d9eacdd2afd5c44bfc7c718fef5bddc4fb0e15b13c89",
+            "zip": "assets/atlas_wheels__r_thumb_tip__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_upper_arm__black_477440330.obj",
+            "size": 84834,
+            "sha256": "6d39f1429556cfb715bcacc786596a760300c9e7d71cd4061bf79cc15af4cd47",
+            "zip": "assets/atlas_wheels__r_upper_arm__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_upper_arm__blue_477440330.obj",
+            "size": 128023,
+            "sha256": "975a8a8545b0472fdc372691e0274104ff0f3f695773a2a167ddab7adcb3b376",
+            "zip": "assets/atlas_wheels__r_upper_arm__blue_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_upper_arm__collision_477440330.stl",
+            "size": 10584,
+            "sha256": "8d545d51bc197880cbd219033530bb15247f2124266e3c0cb1a2397bc5edd8ec",
+            "zip": "assets/atlas_wheels__r_upper_arm__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_wheel__black_477440330.obj",
+            "size": 119686,
+            "sha256": "568b7333875185cb01d669c7c4a66adb678314a1d59895df99d8d3c13de789a0",
+            "zip": "assets/atlas_wheels__r_wheel__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_wheel__silver_477440330.obj",
+            "size": 223655,
+            "sha256": "ecd5ed3fa4db0af4cf2fc68cc5206007cbce15e284d69389ce5fb85a46ebcb41",
+            "zip": "assets/atlas_wheels__r_wheel__silver_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_wheel__tire_477440330.obj",
+            "size": 581400,
+            "sha256": "531ba87eb28eb9aad6121a9dcf505f08ada2bff3df296f0f510e1b658df656ad",
+            "zip": "assets/atlas_wheels__r_wheel__tire_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_wrist__black_477440330.obj",
+            "size": 64126,
+            "sha256": "cc063b10616a26224a5c8d6ad13c370cb00aaca8a5be9d34c44a211aa3de916a",
+            "zip": "assets/atlas_wheels__r_wrist__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_wrist_housing__black_477440330.obj",
+            "size": 338439,
+            "sha256": "56960540bf0bc86755f2d7d9a1edc9e1a6c14bdbba3b0e529359cecccf5029db",
+            "zip": "assets/atlas_wheels__r_wrist_housing__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__r_wrist_housing__collision_477440330.stl",
+            "size": 12884,
+            "sha256": "489798e2dcc1838c3c5dc444ba92fe259e137fb129d3da70c6c0bd55ca63364a",
+            "zip": "assets/atlas_wheels__r_wrist_housing__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__torso__black_477440330.obj",
+            "size": 1220410,
+            "sha256": "00b8f2b1c4dff97f88ed3a8c0f25b4c726cd71e297eae61056658ce22edbcf86",
+            "zip": "assets/atlas_wheels__torso__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__torso__blue_477440330.obj",
+            "size": 26209,
+            "sha256": "e53abc55a9bb11a6d2242c4c9f11cd0939ea15c2b408afad5404575d4eb0c886",
+            "zip": "assets/atlas_wheels__torso__blue_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__torso__collision_477440330.stl",
+            "size": 13484,
+            "sha256": "026a08c6be267f0d0b2c3f0f57e793950756971a62c2c38aad3714eac75a4ca8",
+            "zip": "assets/atlas_wheels__torso__collision_477440330.stl",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels__waist__black_477440330.obj",
+            "size": 106791,
+            "sha256": "17526b85bd6065c3cd4579db408dd9fe2aa038352f38a409036925af85ec1c98",
+            "zip": "assets/atlas_wheels__waist__black_477440330.obj",
+            "in": "repo"
+        },
+        {
+            "path": "atlas_wheels_scene_477440330.xml",
+            "size": 668,
+            "sha256": "ce734d616e0aaea8d00a3815d3220f5d6f1dfe9e2aca04e06186f91d2da1fc9b",
+            "zip": "assets/atlas_wheels_scene_477440330.xml",
+            "in": "repo"
+        },
+        {
+            "path": "balance-beam_413536033.glb",
+            "size": 4832,
+            "sha256": "7d7505c54f69b1f649e743dbe1481957cebc91ebeb2e0a5958c52b8fea6bff8a",
+            "zip": "assets/balance-beam_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "balance-beam_413536033.prop.json",
+            "size": 2255,
+            "sha256": "5bbf2d8531a44d60e961aa9aebab0893ce8f92c8e1b0cd8858d33c175d746ce2",
+            "zip": "assets/balance-beam_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "barrel-drum_413536033.glb",
+            "size": 19476,
+            "sha256": "a2969e659c609b5edbe8f51c49d387ac174a256ccf70148fba8f71ed6a9be90d",
+            "zip": "assets/barrel-drum_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "barrel-drum_413536033.prop.json",
+            "size": 1363,
+            "sha256": "f0d7790431d3a10f9878b662e8cd9faa0773e3f6ea4790caafe11c65f8896759",
+            "zip": "assets/barrel-drum_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "battery-boston-dynamics-atlas.component_477440330.json",
+            "size": 2654,
+            "sha256": "ec92b6c65ebb31dbba34f2d5ce9064b44ce93f6ade8ac253450753b7108ae3f5",
+            "zip": "assets/battery-boston-dynamics-atlas.component_477440330.json",
+            "in": "repo"
+        },
+        {
+            "path": "bench-park_413536033.glb",
+            "size": 4168,
+            "sha256": "033f53bdc8355453bb86336a86a770f8393e28963945449c1f2662d1ef991c43",
+            "zip": "assets/bench-park_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "bench-park_413536033.prop.json",
+            "size": 1952,
+            "sha256": "2c05106bcdf549e1200aa3f0876824bee162a5a0e4344e4b93f4020a4870bfe0",
+            "zip": "assets/bench-park_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "block-obstacle-30-cm_413536033.glb",
+            "size": 1860,
+            "sha256": "3edb9981985f8d0b032013f569f8b34d18055e2c6596830d324dca13508e2fdb",
+            "zip": "assets/block-obstacle-30-cm_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "block-obstacle-30-cm_413536033.prop.json",
+            "size": 1412,
+            "sha256": "27b17eb1e4cdd61d4cb3b56e08de0fa09fc21e48430b139e6437509315742c76",
+            "zip": "assets/block-obstacle-30-cm_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "bollard_413536033.glb",
+            "size": 11336,
+            "sha256": "4cbf963484235505cff0dbfe264daf2da14b7ab42c97720a879ecea7eb6801fb",
+            "zip": "assets/bollard_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "bollard_413536033.prop.json",
+            "size": 1335,
+            "sha256": "62ac680a0f190f9124b8432dbbe4d843d7f891cbfbce176c063ed344ed5fea2b",
+            "zip": "assets/bollard_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "box-cardboard-30_413536033.glb",
+            "size": 3464,
+            "sha256": "a07e1f094efa333242356c7e5705b941063322bc5ca75db47dbdfc87ac1aef65",
+            "zip": "assets/box-cardboard-30_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "box-cardboard-30_413536033.prop.json",
+            "size": 1377,
+            "sha256": "1c1a77903ac404ca926df914f7364f1638b8eae0d128ba4417e648fed16b1ad5",
+            "zip": "assets/box-cardboard-30_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "box-cardboard-50_413536033.glb",
+            "size": 3408,
+            "sha256": "1b5f31bb467e4e805db8b1eff6db98a0891c97387563d233b07e8480f82f64ef",
+            "zip": "assets/box-cardboard-50_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "box-cardboard-50_413536033.prop.json",
+            "size": 1386,
+            "sha256": "f93974ee64b12ad9110cb8515de20a20c32d3362fa9c2d817e4ed74ae67fe97e",
+            "zip": "assets/box-cardboard-50_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "bucket_413536033.glb",
+            "size": 11612,
+            "sha256": "6dcb6baa7eb368643342cbdad3ea32fd0f080f25b98badec34f92ba4c7edee0c",
+            "zip": "assets/bucket_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "bucket_413536033.prop.json",
+            "size": 1651,
+            "sha256": "de26e28596e8dceedd42dab9fe8cd8fcf57298e61458110ed6773cd66f6fcc9c",
+            "zip": "assets/bucket_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "cabinet-drawers_413536033.glb",
+            "size": 9400,
+            "sha256": "9211c11e5c0c361680016d91099e98698ebd9eeb8caa32146e377e66d4cf45ef",
+            "zip": "assets/cabinet-drawers_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "cabinet-drawers_413536033.prop.json",
+            "size": 1388,
+            "sha256": "70a3b8b4d34b1ab94167623ab43a031acad88fabae30050447962ee4fa68c874",
+            "zip": "assets/cabinet-drawers_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "card_477440330.json",
+            "size": 6656,
+            "sha256": "294d62cc07cabb4ffc1256d9914e0598dc092ab12dc2f14a0615b8a99cbd0d5f",
+            "zip": "assets/card_477440330.json",
+            "in": "repo"
+        },
+        {
+            "path": "chair-office_413536033.glb",
+            "size": 35980,
+            "sha256": "e1cc0f8aba6d0a22ec4fd8eb5de5f7316324b62d1d78a80b87eb3e1b9c3989ee",
+            "zip": "assets/chair-office_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "chair-office_413536033.prop.json",
+            "size": 5163,
+            "sha256": "bff123499d6df291f9e2a129b571c8e03df82794e8ebf101c8e92ff032d7c677",
+            "zip": "assets/chair-office_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "chair-wood_413536033.glb",
+            "size": 6876,
+            "sha256": "7caa1ad35bcb22e0454bb2cc18b3e371622ed18d032e70df6b492886cdceb18b",
+            "zip": "assets/chair-wood_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "chair-wood_413536033.prop.json",
+            "size": 3415,
+            "sha256": "fb6fb4a6565c7dfd1345ad639ece32ebc1fba44a799d1b1ec338015208cb8807",
+            "zip": "assets/chair-wood_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "cinder-blocks-row_413536033.glb",
+            "size": 4744,
+            "sha256": "4b7c9a1d95acf58cf338c9430358732f1abd2b17b89334e07804e9105c6248fe",
+            "zip": "assets/cinder-blocks-row_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "cinder-blocks-row_413536033.prop.json",
+            "size": 2738,
+            "sha256": "dd6629dd489dab7df38ecd8cfcd3cadf0fadfb8fe9c0688a116a7e39d5aeec0e",
+            "zip": "assets/cinder-blocks-row_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_actuator_boston_dynamics_atlas_hand_477440330.py",
+            "size": 4202,
+            "sha256": "44a1f85e154e945de1c41a7cfd6a4b7fc31dd2255175e1ae879bab4a50312a24",
+            "zip": "assets/cmp_actuator_boston_dynamics_atlas_hand_477440330.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_actuator_boston_dynamics_atlas_large__hips_pitch_477440330.py",
+            "size": 4202,
+            "sha256": "44a1f85e154e945de1c41a7cfd6a4b7fc31dd2255175e1ae879bab4a50312a24",
+            "zip": "assets/cmp_actuator_boston_dynamics_atlas_large__hips_pitch_477440330.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_actuator_boston_dynamics_atlas_large__hips_roll_477440330.py",
+            "size": 4202,
+            "sha256": "44a1f85e154e945de1c41a7cfd6a4b7fc31dd2255175e1ae879bab4a50312a24",
+            "zip": "assets/cmp_actuator_boston_dynamics_atlas_large__hips_roll_477440330.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_actuator_boston_dynamics_atlas_large__hips_yaw_477440330.py",
+            "size": 4202,
+            "sha256": "44a1f85e154e945de1c41a7cfd6a4b7fc31dd2255175e1ae879bab4a50312a24",
+            "zip": "assets/cmp_actuator_boston_dynamics_atlas_large__hips_yaw_477440330.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_actuator_boston_dynamics_atlas_large__knees_477440330.py",
+            "size": 4202,
+            "sha256": "44a1f85e154e945de1c41a7cfd6a4b7fc31dd2255175e1ae879bab4a50312a24",
+            "zip": "assets/cmp_actuator_boston_dynamics_atlas_large__knees_477440330.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_actuator_boston_dynamics_atlas_large__waist_477440330.py",
+            "size": 4202,
+            "sha256": "44a1f85e154e945de1c41a7cfd6a4b7fc31dd2255175e1ae879bab4a50312a24",
+            "zip": "assets/cmp_actuator_boston_dynamics_atlas_large__waist_477440330.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_actuator_boston_dynamics_atlas_small__elbows_477440330.py",
+            "size": 4202,
+            "sha256": "44a1f85e154e945de1c41a7cfd6a4b7fc31dd2255175e1ae879bab4a50312a24",
+            "zip": "assets/cmp_actuator_boston_dynamics_atlas_small__elbows_477440330.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_actuator_boston_dynamics_atlas_small__neck_477440330.py",
+            "size": 4202,
+            "sha256": "44a1f85e154e945de1c41a7cfd6a4b7fc31dd2255175e1ae879bab4a50312a24",
+            "zip": "assets/cmp_actuator_boston_dynamics_atlas_small__neck_477440330.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_actuator_boston_dynamics_atlas_small__shoulders_477440330.py",
+            "size": 4202,
+            "sha256": "44a1f85e154e945de1c41a7cfd6a4b7fc31dd2255175e1ae879bab4a50312a24",
+            "zip": "assets/cmp_actuator_boston_dynamics_atlas_small__shoulders_477440330.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_actuator_boston_dynamics_atlas_small__wheels_477440330.py",
+            "size": 4202,
+            "sha256": "44a1f85e154e945de1c41a7cfd6a4b7fc31dd2255175e1ae879bab4a50312a24",
+            "zip": "assets/cmp_actuator_boston_dynamics_atlas_small__wheels_477440330.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_actuator_boston_dynamics_atlas_small__wrists_477440330.py",
+            "size": 4202,
+            "sha256": "44a1f85e154e945de1c41a7cfd6a4b7fc31dd2255175e1ae879bab4a50312a24",
+            "zip": "assets/cmp_actuator_boston_dynamics_atlas_small__wrists_477440330.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_battery_boston_dynamics_atlas_477440330.py",
+            "size": 3285,
+            "sha256": "87a3a4208ac0213db73e3ff3296bcdcab4d14a02939b072a97117ebdbec3c2e7",
+            "zip": "assets/cmp_battery_boston_dynamics_atlas_477440330.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_encoders_boston_dynamics_atlas_477440330.py",
+            "size": 3401,
+            "sha256": "c4ec61bbd5e53af0e613523eb10210f46945833fb6bdd9b941d106f3ec1a5fd5",
+            "zip": "assets/cmp_encoders_boston_dynamics_atlas_477440330.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_imu_bosch_bmi088_477440330.py",
+            "size": 9827,
+            "sha256": "ea830d9926dcb40d49da63442718198533139b5c84084efe687fa96c0cd35c03",
+            "zip": "assets/cmp_imu_bosch_bmi088_477440330.py",
+            "in": "repo"
+        },
+        {
+            "path": "cover_477440330.webp",
+            "size": 22736,
+            "sha256": "d1fde1c856ed39832f0b34a5bf7aa738abfac69fd7bd68058ca6905074b50f95",
+            "zip": "assets/cover_477440330.webp",
+            "in": "repo"
+        },
+        {
+            "path": "crate-plastic_413536033.glb",
+            "size": 4748,
+            "sha256": "8b3db3287b168e08c19c53ed886adccc91d4cd1798eac34bb6e845edb1420fcc",
+            "zip": "assets/crate-plastic_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "crate-plastic_413536033.prop.json",
+            "size": 2545,
+            "sha256": "96373d3e766c2a4600fa5312e852f90edb1ff0cc334b089617253c78a5a5260a",
+            "zip": "assets/crate-plastic_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "desk-office_413536033.glb",
+            "size": 7948,
+            "sha256": "5c93b576cd92b2bd8085fe85cc17c1dba0477de9db132b4917f67fa2e89688e3",
+            "zip": "assets/desk-office_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "desk-office_413536033.prop.json",
+            "size": 2270,
+            "sha256": "5b1c801f807bce314f86c613586f3e81660b292837ff622b0ac453d0ec751c9c",
+            "zip": "assets/desk-office_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "door-frame-open_413536033.glb",
+            "size": 10472,
+            "sha256": "619add0fd18aefcf7da1c2a0526300945e2e75e980e94223b3ef2121c7e660be",
+            "zip": "assets/door-frame-open_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "door-frame-open_413536033.prop.json",
+            "size": 2386,
+            "sha256": "6234d12a1dceb6e8ca653513a6fdcd033b0fb68750f788c37fd60187a4592352",
+            "zip": "assets/door-frame-open_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "doorway-threshold_413536033.glb",
+            "size": 4892,
+            "sha256": "d166642761f1611fe109ee620944f4f5ed138578b217095b6f085d050e904cbf",
+            "zip": "assets/doorway-threshold_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "doorway-threshold_413536033.prop.json",
+            "size": 2333,
+            "sha256": "a1831de5e9aa096b2928fa4ffc6a273bd6412dfc1caa12bcf635de0d8615db2e",
+            "zip": "assets/doorway-threshold_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "drive.template_477440330.json",
+            "size": 2772,
+            "sha256": "10f818c9b2255aba6f1efdac548813f01bdf66aa578f00cc4a2169f5bc712a15",
+            "zip": "assets/drive.template_477440330.json",
+            "in": "repo"
+        },
+        {
+            "path": "encoders-boston-dynamics-atlas.component_477440330.json",
+            "size": 2216,
+            "sha256": "80864803f55005781d3cf0c2da282953045e8b497cafdae8205b6c80a8851880",
+            "zip": "assets/encoders-boston-dynamics-atlas.component_477440330.json",
+            "in": "repo"
+        },
+        {
+            "path": "film/film.py",
+            "size": 23945,
+            "sha256": "f2b267bcb118e4398e53e28a5de376d2ee5b0b848e9ecf9d6c7aeb91fcce11f0",
+            "zip": "assets/film/film.py",
+            "in": "repo"
+        },
+        {
+            "path": "film/film_base.py",
+            "size": 23344,
+            "sha256": "b0f51d5047aeadab79c9d613bd558dec0269fdd5d9aca00f509c90402d484838",
+            "zip": "assets/film/film_base.py",
+            "in": "repo"
+        },
+        {
+            "path": "film/film_city.py",
+            "size": 21088,
+            "sha256": "f365592e2c156faa4c17f46ca013e1d9a87f0b28a2555be2070f20607598b22e",
+            "zip": "assets/film/film_city.py",
+            "in": "repo"
+        },
+        {
+            "path": "film/film_cut.py",
+            "size": 5426,
+            "sha256": "6d13f7facac267931995878f76e52b5af82fc2b61ed304da6f18416815dbc10b",
+            "zip": "assets/film/film_cut.py",
+            "in": "repo"
+        },
+        {
+            "path": "film/film_house.py",
+            "size": 21245,
+            "sha256": "eb03bdb2016db0b59410ec413af9fb7aa7dcbd251341651897889ae0bbbeb236",
+            "zip": "assets/film/film_house.py",
+            "in": "repo"
+        },
+        {
+            "path": "film/film_roof.py",
+            "size": 12932,
+            "sha256": "192e06b3489de5945321cedb6a7912fb473b05386e5eba18d8731bc319e6d87a",
+            "zip": "assets/film/film_roof.py",
+            "in": "repo"
+        },
+        {
+            "path": "film/sky.py",
+            "size": 4099,
+            "sha256": "df5c4ca1b5fdffc64bf9f507b6dac19a3f403abe7c0eb7cc01c38a6b8e99b7c6",
+            "zip": "assets/film/sky.py",
+            "in": "repo"
+        },
+        {
+            "path": "film/tex.py",
+            "size": 20390,
+            "sha256": "346deb9a68bf37b67cf3749890c3a199605e2d12ef004d37d7c930d7910f6d5a",
+            "zip": "assets/film/tex.py",
+            "in": "repo"
+        },
+        {
+            "path": "gap-two-platforms_413536033.glb",
+            "size": 2560,
+            "sha256": "33cf6f68be9e44a927eef734150208a1e5e5d8ecd85bb3d64f3aac1a423272d7",
+            "zip": "assets/gap-two-platforms_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "gap-two-platforms_413536033.prop.json",
+            "size": 1697,
+            "sha256": "2abea1120ea95ffbfa0c5d073936c634345bb905a96abf80527cdc81fbbfe438",
+            "zip": "assets/gap-two-platforms_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "hurdle-10-cm_413536033.glb",
+            "size": 9508,
+            "sha256": "89ef09801420c4ec980e2eef0271eaa2cf269bd73aaf6178b5e46069bdd00a01",
+            "zip": "assets/hurdle-10-cm_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "hurdle-10-cm_413536033.prop.json",
+            "size": 2641,
+            "sha256": "e8f0e16b1cffd1015e320aabf6c84e06eccab0a0f60ebe41474bfaf817b19322",
+            "zip": "assets/hurdle-10-cm_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "hurdle-25-cm_413536033.glb",
+            "size": 9492,
+            "sha256": "da7dc6666d52d52591c0d05bdc73b6d7e331c726e0b71819d0d1173320672fbc",
+            "zip": "assets/hurdle-25-cm_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "hurdle-25-cm_413536033.prop.json",
+            "size": 2653,
+            "sha256": "cff54e9e82551a681a8de586e484bd66ba54a0cfeb1d23390584102b12be074b",
+            "zip": "assets/hurdle-25-cm_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "imu-bosch-bmi088.component_477440330.json",
+            "size": 4426,
+            "sha256": "ab0f7f8268531aafdd9236ed5cd8bc7f82a740d135931ebd0ac2b88b45f5ad17",
+            "zip": "assets/imu-bosch-bmi088.component_477440330.json",
+            "in": "repo"
+        },
+        {
+            "path": "jersey-barrier_413536033.glb",
+            "size": 3252,
+            "sha256": "ec297c685d83ce8d217bd4ba0ffe32a98995bc73a5586d13570c13f6e75bd6ca",
+            "zip": "assets/jersey-barrier_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "jersey-barrier_413536033.prop.json",
+            "size": 1973,
+            "sha256": "5053d91c445f56662f28be154038d92e52b00203db481cb998e4034190d9f078",
+            "zip": "assets/jersey-barrier_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "kerb-15-cm_413536033.glb",
+            "size": 1828,
+            "sha256": "2528ff1e3a3388e38bcf1ec006e4f0fc7e25c7ef11e27f5c8854b5543c495979",
+            "zip": "assets/kerb-15-cm_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "kerb-15-cm_413536033.prop.json",
+            "size": 1379,
+            "sha256": "f80eeb7f5aab763dbe77f584088460a85db8ac34028ac69587ed588ffaba756e",
+            "zip": "assets/kerb-15-cm_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "ladder-stairs-wood_413536033.glb",
+            "size": 8568,
+            "sha256": "b3cd5f4dc4ddda3b426732b5a5494a6449fd6435d05033200f9bc566ce52a4a0",
+            "zip": "assets/ladder-stairs-wood_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "ladder-stairs-wood_413536033.prop.json",
+            "size": 3856,
+            "sha256": "ffdec715ccda92ac6a5cc311ca6fbef67b6e2a4eabda3275b121a81412d79ba1",
+            "zip": "assets/ladder-stairs-wood_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "lib/atlas_body.py",
+            "size": 17167,
+            "sha256": "362f8a463d150663d2c3ec963987aaa7cf9668dffaeb0c8b8e778c895a02c017",
+            "zip": "assets/lib/atlas_body.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/atlas_course.py",
+            "size": 26424,
+            "sha256": "9640025edae220c872330453ad1b49fbb5403e72d3d60ed420d5729d12080063",
+            "zip": "assets/lib/atlas_course.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/atlas_dance.py",
+            "size": 47727,
+            "sha256": "a4069b309e8bd92a68f20c7aef6b5f6b6bbb9212563ff158b316170e087aaa82",
+            "zip": "assets/lib/atlas_dance.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/atlas_learn.py",
+            "size": 27092,
+            "sha256": "5cee9f7906175439625243b12c17bdab8f99f9adc180789e74eb281314055602",
+            "zip": "assets/lib/atlas_learn.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/atlas_motion.py",
+            "size": 7617,
+            "sha256": "60cff89ae0f41707f34afc10b96edb5c7ad498d637365efad4a5e7f7d717ba8f",
+            "zip": "assets/lib/atlas_motion.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/atlas_run.py",
+            "size": 6837,
+            "sha256": "163f0b1215d0dc2541d46d3b26adf02ce1d6826d4dadcd883ac432655c6df715",
+            "zip": "assets/lib/atlas_run.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/atlas_tests.py",
+            "size": 30219,
+            "sha256": "78cdbcf2f6cd79c468de3247a9a53c2140ac41bc3e58ab3b19d0a1f89bae2b4b",
+            "zip": "assets/lib/atlas_tests.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_actuator.py",
+            "size": 13456,
+            "sha256": "1750e135e16cae09306a2b093b7f5b37a62e938fab56fb382e23e4f6e7ecbef2",
+            "zip": "assets/lib/rl_actuator.py",
+            "in": "repo"
+        },
+        {
+            "path": "lib/rl_sim.py",
+            "size": 13179,
+            "sha256": "9a208b83c55fcfeed184dc7e6c4a8f8cb8d4d1716d4db894c2e10c910e6c790e",
+            "zip": "assets/lib/rl_sim.py",
+            "in": "repo"
+        },
+        {
+            "path": "low-beam-duck_413536033.glb",
+            "size": 4176,
+            "sha256": "f3d00d1b337b218610572acd15cbaf96274ba8964b91de0ecb6fda4d331e1ce6",
+            "zip": "assets/low-beam-duck_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "low-beam-duck_413536033.prop.json",
+            "size": 2000,
+            "sha256": "944756f0a4220217c6fc0a1a1c157144a3dc36db71447bdeff8dc232df7bc56b",
+            "zip": "assets/low-beam-duck_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "motions/made.json",
+            "size": 19049,
+            "sha256": "68725c0f1dce8e977b3f2ce81c0c51817a6b950b8d922d3ad85d4bb097fbb263",
+            "zip": "assets/motions/made.json",
+            "in": "repo"
+        },
+        {
+            "path": "motions/moves-1.json",
+            "size": 59748,
+            "sha256": "fe73765cd6b186095e0398e77a7425abbaa1453633afb71210878879f8a29592",
+            "zip": "assets/motions/moves-1.json",
+            "in": "repo"
+        },
+        {
+            "path": "motions/moves-2.json",
+            "size": 45950,
+            "sha256": "988528946e634f345501fd666bfdb2d9adfd4e111aa82e2ecd2e8c274274bf01",
+            "zip": "assets/motions/moves-2.json",
+            "in": "repo"
+        },
+        {
+            "path": "motions/moves-3.json",
+            "size": 47922,
+            "sha256": "eff825afe48310865c1097cf99315873355ad3afea6a73f45465adfee00aa086",
+            "zip": "assets/motions/moves-3.json",
+            "in": "repo"
+        },
+        {
+            "path": "motions/moves-4.json",
+            "size": 23952,
+            "sha256": "7c703bdbd076b2dd7277dde4192c5dbac9300b6346929ced36195989b2c91d76",
+            "zip": "assets/motions/moves-4.json",
+            "in": "repo"
+        },
+        {
+            "path": "music/show.mp3",
+            "size": 3260751,
+            "sha256": "97ffb195de7f4f4463446b8f265a64c342bd9f0b16700ecf41faf6af3775a399",
+            "zip": "assets/music/show.mp3",
+            "in": "repo"
+        },
+        {
+            "path": "music/sound_mix.py",
+            "size": 5694,
+            "sha256": "520e34f731c8dc3b6ec88773e50ac022e2de8a58965861acd1db9dec1d3919c2",
+            "zip": "assets/music/sound_mix.py",
+            "in": "repo"
+        },
+        {
+            "path": "music/sound_show.py",
+            "size": 4587,
+            "sha256": "d9dd18eb1a5bda9d89674c2020a913c8d8e56ff1d04b51899ac015d8cebe769c",
+            "zip": "assets/music/sound_show.py",
+            "in": "repo"
+        },
+        {
+            "path": "narrow-corridor_413536033.glb",
+            "size": 2504,
+            "sha256": "4ea1b9f8e63806a3044d27537981960b03303a45022fa691d600e9abef1de8d3",
+            "zip": "assets/narrow-corridor_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "narrow-corridor_413536033.prop.json",
+            "size": 1715,
+            "sha256": "65d9dedcac968797e9cc2928da3ab38fc897ea4ec306192737313e9d461614bd",
+            "zip": "assets/narrow-corridor_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "navigate.template_477440330.json",
+            "size": 4108,
+            "sha256": "1533c29968f0edd9ddda55c6d27633f5c44656ac30913dd39c599e640ad0ce8e",
+            "zip": "assets/navigate.template_477440330.json",
+            "in": "repo"
+        },
+        {
+            "path": "pallet-euro_413536033.glb",
+            "size": 6880,
+            "sha256": "0abd38ebb219b8561e81e5acb4673cea07b3296792edf046dd44c77e8517b48b",
+            "zip": "assets/pallet-euro_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "pallet-euro_413536033.prop.json",
+            "size": 3377,
+            "sha256": "0fa73ff94d7605cfd19f9418b23017ebb283a3d139ccfa4e78b10b6154d333ec",
+            "zip": "assets/pallet-euro_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "pipe-on-floor_413536033.glb",
+            "size": 9552,
+            "sha256": "3a01cb7b669623c4ca369364b25854511924a25f0f7cc17dbea69c116dc1fee6",
+            "zip": "assets/pipe-on-floor_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "pipe-on-floor_413536033.prop.json",
+            "size": 2595,
+            "sha256": "758109f7f150cdd47b56089418f70b849303ce59fa71b55ac8eaec4233c429cb",
+            "zip": "assets/pipe-on-floor_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "plank-bridge_413536033.glb",
+            "size": 4120,
+            "sha256": "3bb0d23bd8e594c5dde040494df6c12f75f521654b9e6abd601fcd055eb4eff8",
+            "zip": "assets/plank-bridge_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "plank-bridge_413536033.prop.json",
+            "size": 1990,
+            "sha256": "dd9c80046acfdbf6a9b7154222d537d7e4537c57dc0642b0cc92e1760281bc98",
+            "zip": "assets/plank-bridge_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "platform-low-2x2_413536033.glb",
+            "size": 1756,
+            "sha256": "a996e61883445ea636c3d6b91281ad8f07596877f5d20c314c1a4db71fee71ba",
+            "zip": "assets/platform-low-2x2_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "platform-low-2x2_413536033.prop.json",
+            "size": 1433,
+            "sha256": "4dba8f88bdb235bd14c88414d7f06d7b311cd98c86661436cf86ed6810b2cda6",
+            "zip": "assets/platform-low-2x2_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/basics/atlas_basics.pt",
+            "size": 1926057,
+            "sha256": "2dc26bfadb472c31b61c9a0c4e5a2144c53a64fd41f40c3bd2d6c2ec64939cec",
+            "zip": "assets/policies/basics/atlas_basics.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policy_477440330.onnx",
+            "size": 952585,
+            "sha256": "2a8710f1612e8edbe09e8b2de97ab1be460024efd0ca1ab0465dc130743cbc86",
+            "zip": "assets/policy_477440330.onnx",
+            "in": "repo"
+        },
+        {
+            "path": "policy_477440330.pt",
+            "size": 1897981,
+            "sha256": "2931ca27ded082972b1b73d60dd0ca5bd39df9fcda9f7b21abc4741268a1acfd",
+            "zip": "assets/policy_477440330.pt",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-10-deg_413536033.glb",
+            "size": 2376,
+            "sha256": "772258212aaab6d408ada4395031d7445f0cdf184938af4f09036f396b1f6099",
+            "zip": "assets/ramp-10-deg_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-10-deg_413536033.prop.json",
+            "size": 1757,
+            "sha256": "2d0d9fe916ec25e78ce1a31f9598565f8132647ecdf2eafd363bee427e99aade",
+            "zip": "assets/ramp-10-deg_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-20-deg_413536033.glb",
+            "size": 2376,
+            "sha256": "1486cbafa17246d9bac7ff06c2ec2ba8a8b83137b1d939016a43e392ced3808a",
+            "zip": "assets/ramp-20-deg_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-20-deg_413536033.prop.json",
+            "size": 1756,
+            "sha256": "3a8310dc9b6de0697ffa0f0c0e6002e5d6db34c7ed681e57ee8b98d893b9c608",
+            "zip": "assets/ramp-20-deg_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-bridge-up-flat-down_413536033.glb",
+            "size": 2900,
+            "sha256": "13aecd9394710a5fdf71892567e194db1694f97d8610706f7f247ba1794e1742",
+            "zip": "assets/ramp-bridge-up-flat-down_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-bridge-up-flat-down_413536033.prop.json",
+            "size": 2118,
+            "sha256": "b934619c8c6541b899a6e2dd4df7c435285ce4ebb6d0c129a00032560ae2b201",
+            "zip": "assets/ramp-bridge-up-flat-down_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-loading-steel_413536033.glb",
+            "size": 3144,
+            "sha256": "e5e99343ddc46696e54e8b86e489e3d2d043f2d326eca2b605ebc1b8e7f080fb",
+            "zip": "assets/ramp-loading-steel_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-loading-steel_413536033.prop.json",
+            "size": 1499,
+            "sha256": "2e9a150560b6c1801930814512344f1d19f269f58bd9983c212eb4a5d9b7259c",
+            "zip": "assets/ramp-loading-steel_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-side-slope_413536033.glb",
+            "size": 5444,
+            "sha256": "e1d928601ec1c5a6ac53b049f4b9a1184cdb4924a92ec42e2e54decbe9a1b4f0",
+            "zip": "assets/ramp-side-slope_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-side-slope_413536033.prop.json",
+            "size": 1487,
+            "sha256": "532a7b0a26995546381f4c3ebbbe2536aae1c6b872cf02effeb85eb1fd7d47ce",
+            "zip": "assets/ramp-side-slope_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-wave_413536033.glb",
+            "size": 3820,
+            "sha256": "59b843af0fb40f150b6760b7a7ec5cd237e6bc4ea020f9507bd20e0d0377bd5e",
+            "zip": "assets/ramp-wave_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-wave_413536033.prop.json",
+            "size": 2428,
+            "sha256": "25bf68af62f686d05496c6e3bf93b9be74ee383f89482ad4a5abe721d88e5805",
+            "zip": "assets/ramp-wave_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-with-step-top_413536033.glb",
+            "size": 3096,
+            "sha256": "988ecf9b7267d54dcdef14b6dc901a15c47ced0afbd9c9626dce10f309d6d1fe",
+            "zip": "assets/ramp-with-step-top_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "ramp-with-step-top_413536033.prop.json",
+            "size": 2049,
+            "sha256": "52b6892ba2311155e95e869c584e5090ff95cb8ae9470ee5c62f641d200c8f9f",
+            "zip": "assets/ramp-with-step-top_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "rough-drive.template_477440330.json",
+            "size": 2711,
+            "sha256": "2d2986f8115364f004eaa1e3bea7786ab056f76250587ccafd654d255ff8683e",
+            "zip": "assets/rough-drive.template_477440330.json",
+            "in": "repo"
+        },
+        {
+            "path": "rough-tiles-patch_413536033.glb",
+            "size": 33996,
+            "sha256": "7a180c80825ab49a47efdcbd8ae082a2035866d44b2b1132721e87da3331400a",
+            "zip": "assets/rough-tiles-patch_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "rough-tiles-patch_413536033.prop.json",
+            "size": 20403,
+            "sha256": "697522a2b01e8b80c3dbc92ace980a11b420eec780b15418d67df14843f56d1e",
+            "zip": "assets/rough-tiles-patch_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "shelf-unit_413536033.glb",
+            "size": 7772,
+            "sha256": "ad64a498cce31bd0cb5460682add93615baa66e2502c4dded5e3bc2a2f4d6b29",
+            "zip": "assets/shelf-unit_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "shelf-unit_413536033.prop.json",
+            "size": 3415,
+            "sha256": "cf69c08852c134001e3d2f60fc087db039273fc1e81a82d96f0f21b61ed36277",
+            "zip": "assets/shelf-unit_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "sofa-two-seat_413536033.glb",
+            "size": 4016,
+            "sha256": "78f42cc96867ffe2a9ab7fa6a56962bd5356b7195b83f5e58a55048db1280d6f",
+            "zip": "assets/sofa-two-seat_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "sofa-two-seat_413536033.prop.json",
+            "size": 2275,
+            "sha256": "527509131774d87fdcdf23148cf0ba1fa58b98c442c6800ca9d923290f9bf0cf",
+            "zip": "assets/sofa-two-seat_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "speed-bump_413536033.glb",
+            "size": 11136,
+            "sha256": "4305b21d1526563c0fb3abaf3aca18d9c748a0fad35ffa4d5aa2d78c85abdf45",
+            "zip": "assets/speed-bump_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "speed-bump_413536033.prop.json",
+            "size": 1419,
+            "sha256": "ab474766df16f23597ff72449c46500837036996fc6eb6eef35ff791b4dd5090",
+            "zip": "assets/speed-bump_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-3-steps-concrete_413536033.glb",
+            "size": 3284,
+            "sha256": "3ee5f071fd2c6e4aac5bee23921d0733986bff43d77f008b1196abb55a1bb6be",
+            "zip": "assets/stairs-3-steps-concrete_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-3-steps-concrete_413536033.prop.json",
+            "size": 2021,
+            "sha256": "0f956c9e92f3bdd9f2314b56041d94804f904005d9af30f9b4ea424128240114",
+            "zip": "assets/stairs-3-steps-concrete_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-5-steps-concrete_413536033.glb",
+            "size": 4712,
+            "sha256": "0f3a26d5c9619c677c64dad7f9679d2f6b8431c33c49bc6ffdc015617cba9105",
+            "zip": "assets/stairs-5-steps-concrete_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-5-steps-concrete_413536033.prop.json",
+            "size": 2592,
+            "sha256": "ff62b475b68bbe219d83766f84be00068919ff80f227f3b879a9b7e1a1af467a",
+            "zip": "assets/stairs-5-steps-concrete_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-8-steps-wood-railing_413536033.glb",
+            "size": 16408,
+            "sha256": "cbcecc684e8b49dd6d883ec3030081cee9d6eeea9e10fd1c749a8f16e459a593",
+            "zip": "assets/stairs-8-steps-wood-railing_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-8-steps-wood-railing_413536033.prop.json",
+            "size": 7127,
+            "sha256": "865d08a0cdbd13138177272618c31c81032f1c9f0e83006c17a610e00691095f",
+            "zip": "assets/stairs-8-steps-wood-railing_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-bridge-up-over-down_413536033.glb",
+            "size": 7608,
+            "sha256": "afc49d4d4ca96366cd91d96459b9928bb5d788360294ff141f8fd280fc4d05c7",
+            "zip": "assets/stairs-bridge-up-over-down_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-bridge-up-over-down_413536033.prop.json",
+            "size": 3749,
+            "sha256": "d36f83f721a70bd9b1a6412a63c7142a71aada9ce21134a3360fb44431f5d5f3",
+            "zip": "assets/stairs-bridge-up-over-down_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-l-landing_413536033.glb",
+            "size": 8324,
+            "sha256": "04a6867222a902f6145d6905d4c2e4715b36e4ae0c132b7d3f12da94d7941ea0",
+            "zip": "assets/stairs-l-landing_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-l-landing_413536033.prop.json",
+            "size": 4079,
+            "sha256": "bf34d4f07ed73b110b9287001ce9299233feecce71c6b2efd50705354459bdc4",
+            "zip": "assets/stairs-l-landing_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-open-steel-10-steps_413536033.glb",
+            "size": 10760,
+            "sha256": "4ee3526326234a1a84fa7bb8ed04d6604366c7965a5d7c0d8f736b7b7e0eb903",
+            "zip": "assets/stairs-open-steel-10-steps_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-open-steel-10-steps_413536033.prop.json",
+            "size": 4727,
+            "sha256": "d87a324fec891779b4cda401dcd772953013d8b75480d2f4c60d8072d15b32c5",
+            "zip": "assets/stairs-open-steel-10-steps_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-pyramid-up-down_413536033.glb",
+            "size": 3992,
+            "sha256": "6fa824c0c4096c3177e54be535c7751f35f6063a4d2f691e654197098f45887e",
+            "zip": "assets/stairs-pyramid-up-down_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-pyramid-up-down_413536033.prop.json",
+            "size": 2328,
+            "sha256": "33fda2ab7964267fc12a563bab32553be3be2f155056b7c34450ed71e9dc57c4",
+            "zip": "assets/stairs-pyramid-up-down_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-steep-6-steps_413536033.glb",
+            "size": 10632,
+            "sha256": "e9c58998af2c5f6672ec40f575ee653df33ab1efe9578e9b5fe014921234b345",
+            "zip": "assets/stairs-steep-6-steps_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-steep-6-steps_413536033.prop.json",
+            "size": 2889,
+            "sha256": "cc6ffd0ce9cb4eb0a87b267778962f5c4bcca903d8c56a07a94a6b43fbbb1a51",
+            "zip": "assets/stairs-steep-6-steps_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-wide-shallow_413536033.glb",
+            "size": 4004,
+            "sha256": "54241d5de27d402e7b035eaaee5df8930c3af66db4e0d28f97535ac485c9c15b",
+            "zip": "assets/stairs-wide-shallow_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "stairs-wide-shallow_413536033.prop.json",
+            "size": 2314,
+            "sha256": "b09c9efb416796bb19a5c76b06b8fa4b176475b9fde23cfb48e09c7bb403d153",
+            "zip": "assets/stairs-wide-shallow_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-10-cm_413536033.glb",
+            "size": 1840,
+            "sha256": "88d9bf7b034f61737804bb1a5132f0247da7c62615d39aa936e6d5d63e740f74",
+            "zip": "assets/step-block-10-cm_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-10-cm_413536033.prop.json",
+            "size": 1399,
+            "sha256": "c073283b48f36d7d9225967ced0f8c4978b0f87ac97ad37ed3927311ab8ecbf7",
+            "zip": "assets/step-block-10-cm_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-20-cm_413536033.glb",
+            "size": 1840,
+            "sha256": "78ba988a8fb3a3f794c2db4c9c57163a33b32df061b03851039be0e9612a33cf",
+            "zip": "assets/step-block-20-cm_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-20-cm_413536033.prop.json",
+            "size": 1397,
+            "sha256": "3d5066a4691d0121a1bb3cbb7813724f4f9d5c89cde8e69a81bf82ccfe2d1cdc",
+            "zip": "assets/step-block-20-cm_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-30-cm_413536033.glb",
+            "size": 1840,
+            "sha256": "3f1662070d7d8bb8a834b3cdba08acf0e8b6abcd72169c85b5936a165e15fb3f",
+            "zip": "assets/step-block-30-cm_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-30-cm_413536033.prop.json",
+            "size": 1400,
+            "sha256": "9c2b9f47710316d49cdb3db2e9f743ec87084988943fbc77054e520277dd275e",
+            "zip": "assets/step-block-30-cm_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-5-cm_413536033.glb",
+            "size": 1840,
+            "sha256": "2464f101c75a07e4c853b715ff9d1f9e9588bcfaa8eb8db3680db8be42b9e30a",
+            "zip": "assets/step-block-5-cm_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "step-block-5-cm_413536033.prop.json",
+            "size": 1403,
+            "sha256": "9e2fd7130c81466b74b6e269f1bf1aed0137bed14bbb43e67f76a9c6d0602e0f",
+            "zip": "assets/step-block-5-cm_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "step-stack-two-heights_413536033.glb",
+            "size": 2548,
+            "sha256": "be6fe32663b9dec944210dd8fa6917e8cca010aa842154a70a7c626327d5ee30",
+            "zip": "assets/step-stack-two-heights_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "step-stack-two-heights_413536033.prop.json",
+            "size": 1770,
+            "sha256": "585f470e1905c858405d9408e1b337076a7190f1e2c97c59d362d00bdc6cf7a7",
+            "zip": "assets/step-stack-two-heights_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "stepping-stones-6_413536033.glb",
+            "size": 5448,
+            "sha256": "346c49ed8767e0395b15a256a8779dcf36b04bc7aec674d6625fd791da816d05",
+            "zip": "assets/stepping-stones-6_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "stepping-stones-6_413536033.prop.json",
+            "size": 2866,
+            "sha256": "8c0f06f3e4dbc5bec96f8fb3b31885c334c2e301376f67e3537a36cf0a405b7b",
+            "zip": "assets/stepping-stones-6_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "stool_413536033.glb",
+            "size": 8852,
+            "sha256": "b5594d3671efab4140fe075776d2284a39d1359e4f824d039c752f44988bd7b4",
+            "zip": "assets/stool_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "stool_413536033.prop.json",
+            "size": 2238,
+            "sha256": "c7eae93a6e9a413c9f9e96ae899245ef3bf2225f2367dfa15dcb3a61a32becc5",
+            "zip": "assets/stool_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "table-coffee_413536033.glb",
+            "size": 4704,
+            "sha256": "13351950a6f4f1e5c17fef2145d34cf41d59c686da3df510372a939218eb3602",
+            "zip": "assets/table-coffee_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "table-coffee_413536033.prop.json",
+            "size": 2536,
+            "sha256": "2949e625738da8608d5bed61a306fee9a8283520bf9734037733da8b25a36975",
+            "zip": "assets/table-coffee_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "table-dining_413536033.glb",
+            "size": 4700,
+            "sha256": "446aa59601ae50fae0e7df8d73b7a9339351cee04486c2769202e368d9efc1f5",
+            "zip": "assets/table-dining_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "table-dining_413536033.prop.json",
+            "size": 2538,
+            "sha256": "ad369cd67dd83aa0d9046ebd8dba9e95e3615dc357f391c9879e4dbcd6563416",
+            "zip": "assets/table-dining_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "toolbox_413536033.glb",
+            "size": 4892,
+            "sha256": "0c6172394245ef20d7bc78e0b2347a028b66b657978d88ac9add0075d2915231",
+            "zip": "assets/toolbox_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "toolbox_413536033.prop.json",
+            "size": 2282,
+            "sha256": "c8b8e36f0ee8070183becd70012b70bc54179960f763520773e95ddb922bcb6e",
+            "zip": "assets/toolbox_413536033.prop.json",
+            "in": "repo"
+        },
+        {
+            "path": "traffic-cone_413536033.glb",
+            "size": 21220,
+            "sha256": "22113613acdc0fe472a2fe5409c8bb452ba580e20f00a1760ed47e506f12596d",
+            "zip": "assets/traffic-cone_413536033.glb",
+            "in": "repo"
+        },
+        {
+            "path": "traffic-cone_413536033.prop.json",
+            "size": 2231,
+            "sha256": "6a4a3af5b0c449a218beeb6232eed3077fbd0e8fcb85335146afe5c07c29ad3b",
+            "zip": "assets/traffic-cone_413536033.prop.json",
+            "in": "repo"
+        }
+    ],
+    "saved": "2026-12-28T20:33:01+00:00"
+}

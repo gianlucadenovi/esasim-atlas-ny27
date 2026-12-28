@@ -1,0 +1,247 @@
+{
+ "format": "esasim.robot-template/1",
+ "key": "navigate",
+ "title": "Navigate",
+ "description": "Navigate: get to a goal on the ground, drawn anew for each attempt a few metres away, and stop there.",
+ "task": {
+  "format": "esasim.robot-task/1",
+  "name": "atlas_wheels-navigate",
+  "description": "Navigate: get to a goal on the ground, drawn anew for each attempt a few metres away, and stop there; continues from Drive.",
+  "robot": {
+   "file": "atlas_wheels_477440330.xml"
+  },
+  "scene": {
+   "friction": 1.0,
+   "items": [
+    {
+     "kind": "target",
+     "name": "goal",
+     "position": [
+      2.0,
+      0.0,
+      0.875
+     ],
+     "range": [
+      2.0,
+      2.0,
+      0
+     ],
+     "radius": 0.15
+    }
+   ]
+  },
+  "observations": {
+   "policy": [
+    {
+     "term": "base_lin_vel",
+     "from": "estimator"
+    },
+    {
+     "term": "base_ang_vel",
+     "from": "imu",
+     "scale": 0.25
+    },
+    {
+     "term": "projected_gravity",
+     "from": "imu"
+    },
+    {
+     "term": "joint_pos",
+     "from": "encoders"
+    },
+    {
+     "term": "joint_vel",
+     "from": "encoders",
+     "scale": 0.05
+    },
+    {
+     "term": "last_action",
+     "from": "policy"
+    },
+    {
+     "term": "point_delta",
+     "from": "localization",
+     "params": {
+      "a": "@base",
+      "b": "target:goal"
+     }
+    }
+   ],
+   "critic": [
+    {
+     "term": "base_lin_vel",
+     "from": "estimator"
+    },
+    {
+     "term": "base_ang_vel",
+     "from": "imu",
+     "scale": 0.25
+    },
+    {
+     "term": "projected_gravity",
+     "from": "imu"
+    },
+    {
+     "term": "joint_pos",
+     "from": "encoders"
+    },
+    {
+     "term": "joint_vel",
+     "from": "encoders",
+     "scale": 0.05
+    },
+    {
+     "term": "last_action",
+     "from": "policy"
+    },
+    {
+     "term": "base_height",
+     "from": "ground_truth"
+    },
+    {
+     "term": "feet_contact",
+     "from": "ground_truth",
+     "params": {
+      "bodies": "@feet"
+     }
+    },
+    {
+     "term": "point_delta",
+     "from": "ground_truth",
+     "params": {
+      "a": "@base",
+      "b": "target:goal"
+     }
+    }
+   ]
+  },
+  "conditions": {
+   "tipped": {
+    "term": "tipped_over",
+    "params": {
+     "max_deg": 60
+    }
+   },
+   "there": {
+    "term": "near",
+    "params": {
+     "a": "@base",
+     "b": "target:goal",
+     "within": 0.25
+    }
+   }
+  },
+  "rewards": [
+   {
+    "term": "approach",
+    "name": "toward_goal",
+    "weight": 2.0,
+    "params": {
+     "a": "@base",
+     "b": "target:goal",
+     "std": 1.5
+    }
+   },
+   {
+    "term": "approach",
+    "name": "at_goal",
+    "weight": 2.0,
+    "params": {
+     "a": "@base",
+     "b": "target:goal",
+     "std": 0.2
+    }
+   },
+   {
+    "term": "still",
+    "name": "stop_there",
+    "weight": 1.0,
+    "when": "there"
+   },
+   {
+    "term": "lin_vel_z_l2",
+    "weight": -2.0
+   },
+   {
+    "term": "ang_vel_xy_l2",
+    "weight": -0.05
+   },
+   {
+    "term": "action_rate",
+    "weight": -0.01
+   },
+   {
+    "term": "tilt_l2",
+    "name": "flat_orientation",
+    "weight": -2.0
+   },
+   {
+    "term": "terminated",
+    "weight": -50.0
+   },
+   {
+    "term": "default_pose",
+    "name": "keep_pose",
+    "weight": 0.5,
+    "params": {
+     "sigma": 1.0
+    }
+   },
+   {
+    "term": "joint_limits",
+    "weight": -1.0
+   }
+  ],
+  "terminations": [
+   {
+    "term": "time_out",
+    "seconds": 20
+   },
+   {
+    "term": "condition",
+    "name": "tipped"
+   }
+  ],
+  "events": {
+   "startup": [],
+   "reset": [
+    {
+     "term": "random_yaw"
+    }
+   ],
+   "interval": []
+  },
+  "curriculum_terms": [
+   {
+    "term": "ramp",
+    "params": {
+     "setting": "target:goal.range",
+     "from": [
+      0.5,
+      0.5,
+      0
+     ],
+     "to": [
+      2.0,
+      2.0,
+      0
+     ],
+     "steps": 5,
+     "promote_at": 0.6
+    }
+   }
+  ],
+  "success": {
+   "condition": "there",
+   "hold_s": 1.0
+  },
+  "training": {
+   "preset": "locomotion",
+   "minutes": 30,
+   "learning_rate": 0.001,
+   "schedule": "adaptive",
+   "init_std": 0.8
+  },
+  "credits": "Scenario written by Robot Lab's New robot for Boston Dynamics Atlas on wheels; edit it freely."
+ }
+}

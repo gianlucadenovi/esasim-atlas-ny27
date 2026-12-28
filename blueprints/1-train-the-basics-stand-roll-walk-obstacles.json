@@ -1,0 +1,121 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 313
+    },
+    "name": "1 · TRAIN the basics: stand, roll, walk, obstacles",
+    "description": "Atlas on wheels learns with SuperMimic to stand, roll, walk and cross the G1's obstacle course, with a live view.",
+    "published_version": 3,
+    "updated": "2026-12-28 20:05:41",
+    "graph": {
+        "nodes": [
+            {
+                "id": "files",
+                "type": "project-assets",
+                "x": -420,
+                "y": 0,
+                "params": {
+                    "files": "lib/*.py, atlas_wheels_477440330.xml, *_413536033.prop.json"
+                },
+                "title": "Atlas, course and library"
+            },
+            {
+                "id": "learn",
+                "type": "ws-atlas-ny27-learn",
+                "x": 0,
+                "y": 0,
+                "params": {
+                    "task": "Stand, roll, walk and obstacles",
+                    "minutes": 75,
+                    "seed": 1,
+                    "backend": "NVIDIA"
+                },
+                "title": "Learn the basics",
+                "keep": {
+                    "folder": "policies/basics",
+                    "ports": [
+                        "policy",
+                        "curve"
+                    ]
+                }
+            },
+            {
+                "id": "live",
+                "type": "telemetry",
+                "x": 420,
+                "y": 120,
+                "params": {
+                    "interval": 2,
+                    "channels": "race,clip,course",
+                    "keep": 3000
+                },
+                "title": "Live figures"
+            },
+            {
+                "id": "dash",
+                "type": "ws-atlas-ny27-dashboard",
+                "x": 840,
+                "y": 0,
+                "params": [],
+                "title": "Atlas while it learns"
+            }
+        ],
+        "edges": [
+            {
+                "id": "files.files>learn.files",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "learn",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "learn.telemetry>live.from",
+                "from": {
+                    "node": "learn",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "live",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "live.stream>dash.live",
+                "from": {
+                    "node": "live",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "dash",
+                    "port": "live"
+                }
+            },
+            {
+                "id": "learn.curve>dash.results",
+                "from": {
+                    "node": "learn",
+                    "port": "curve"
+                },
+                "to": {
+                    "node": "dash",
+                    "port": "results"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": {
+                "dash": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 6,
+                    "h": 7
+                }
+            }
+        }
+    }
+}

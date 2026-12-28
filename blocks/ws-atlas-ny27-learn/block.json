@@ -1,0 +1,131 @@
+{
+    "id": "ws-atlas-ny27-learn",
+    "version": "1",
+    "name": "Atlas NY27 · Learn",
+    "category": "Robotics",
+    "icon": "brain",
+    "side": "backend",
+    "customizable": true,
+    "summary": "The Atlas on wheels learns with SuperMimic in MuJoCo: to stand, roll, walk and cross obstacles; to skate on fast tracks with curves; or to copy captured movements while it balances.",
+    "help": "Wire a Project assets block with lib/*.py, the robot's .xml, the objects' .prop.json and (for the movements) motions/*.json to Files. Start from: a policy .pt of this block, to go on training it (the dance starts from the skating). Settings: JSON on top of the defaults (lr, horizon, batch, wm_width, noise ...).",
+    "inputs": [
+        {
+            "id": "files",
+            "label": "Files",
+            "type": "files",
+            "many": true,
+            "help": "lib/*.py, the robot, the objects, the movements"
+        },
+        {
+            "id": "start",
+            "label": "Start from",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "help": "A policy of this block, to go on training it"
+        },
+        {
+            "id": "after",
+            "label": "After",
+            "type": "any",
+            "many": true,
+            "optional": true,
+            "help": "Only an order: this block starts when what is wired here is done"
+        }
+    ],
+    "outputs": [
+        {
+            "id": "policy",
+            "label": "Policy",
+            "type": "files",
+            "formats": [
+                "pt"
+            ],
+            "help": "The best and the last policy, and what it needs to go on training"
+        },
+        {
+            "id": "curve",
+            "label": "Learning curve",
+            "type": "files",
+            "formats": [
+                "json"
+            ],
+            "help": "How it learned"
+        }
+    ],
+    "params": [
+        {
+            "key": "task",
+            "label": "What it learns",
+            "type": "select",
+            "default": "Stand, roll, walk and obstacles",
+            "options": [
+                "Stand, roll, walk and obstacles",
+                "Skate on fast tracks",
+                "Copy the movements"
+            ]
+        },
+        {
+            "key": "minutes",
+            "label": "Minutes of learning",
+            "type": "number",
+            "default": 60,
+            "min": 1,
+            "max": 600
+        },
+        {
+            "key": "robots",
+            "label": "Robots learning at once",
+            "type": "number",
+            "default": 0,
+            "help": "0: 2,048 on a GPU"
+        },
+        {
+            "key": "seed",
+            "label": "Seed",
+            "type": "number",
+            "default": 1
+        },
+        {
+            "key": "backend",
+            "label": "Backend",
+            "type": "select",
+            "default": "NVIDIA",
+            "options": [
+                "NVIDIA",
+                "CPU"
+            ]
+        },
+        {
+            "key": "settings",
+            "label": "Settings of SuperMimic",
+            "type": "textarea",
+            "default": "",
+            "help": "JSON on top of the defaults"
+        }
+    ],
+    "hardware": [
+        "cpu",
+        "nvidia"
+    ],
+    "hardware_by": {
+        "param": "backend",
+        "map": {
+            "CPU": [
+                "cpu"
+            ],
+            "NVIDIA": [
+                "nvidia"
+            ]
+        }
+    },
+    "packages": [
+        "torch",
+        "mujoco>=3.3,<4",
+        "mujoco-warp>=3.5,<4",
+        "warp-lang"
+    ],
+    "esasim": {
+        "version": 2
+    }
+}

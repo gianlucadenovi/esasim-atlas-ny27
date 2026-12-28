@@ -1,0 +1,82 @@
+{
+ "format": "esasim.robot-parts/1",
+ "robot": "atlas_wheels",
+ "from": {
+  "block": "ws-boston-dynamics-atlas-on-wheels",
+  "title": "Boston Dynamics Atlas on wheels (IMU, encoders, battery + 11 motor groups)"
+ },
+ "sensors": {
+  "imu": {
+   "component": "imu-bosch-bmi088",
+   "part": "imu",
+   "name": "IMU (pelvis)"
+  },
+  "encoders": {
+   "component": "encoders-boston-dynamics-atlas",
+   "part": "encoders",
+   "name": "Joint encoders"
+  },
+  "battery": {
+   "component": "battery-boston-dynamics-atlas",
+   "part": "battery",
+   "name": "Battery (two packs in the back)"
+  }
+ },
+ "actuators": {
+  "waist": {
+   "component": "actuator-boston-dynamics-atlas-large--waist",
+   "part": "waist",
+   "name": "Waist (yaw, pitch)"
+  },
+  "neck": {
+   "component": "actuator-boston-dynamics-atlas-small--neck",
+   "part": "neck",
+   "name": "Neck (yaw, pitch)"
+  },
+  "hips_pitch": {
+   "component": "actuator-boston-dynamics-atlas-large--hips-pitch",
+   "part": "hips_pitch",
+   "name": "Hips pitch"
+  },
+  "hips_roll": {
+   "component": "actuator-boston-dynamics-atlas-large--hips-roll",
+   "part": "hips_roll",
+   "name": "Hips roll"
+  },
+  "hips_yaw": {
+   "component": "actuator-boston-dynamics-atlas-large--hips-yaw",
+   "part": "hips_yaw",
+   "name": "Hips yaw"
+  },
+  "knees": {
+   "component": "actuator-boston-dynamics-atlas-large--knees",
+   "part": "knees",
+   "name": "Knees"
+  },
+  "wheels": {
+   "component": "actuator-boston-dynamics-atlas-small--wheels",
+   "part": "wheels",
+   "name": "Wheels (the ankle actuators)"
+  },
+  "shoulders": {
+   "component": "actuator-boston-dynamics-atlas-small--shoulders",
+   "part": "shoulders",
+   "name": "Shoulders (pitch, roll, yaw)"
+  },
+  "elbows": {
+   "component": "actuator-boston-dynamics-atlas-small--elbows",
+   "part": "elbows",
+   "name": "Elbows"
+  },
+  "wrists": {
+   "component": "actuator-boston-dynamics-atlas-small--wrists",
+   "part": "wrists",
+   "name": "Wrists (yaw, pitch, roll)"
+  },
+  "hands": {
+   "component": "actuator-boston-dynamics-atlas-hand",
+   "part": "hands",
+   "name": "Finger joints"
+  }
+ }
+}

@@ -1,0 +1,113 @@
+{
+    "id": "ws-atlas-ny27-perform",
+    "version": "1",
+    "name": "Atlas NY27 · Perform",
+    "category": "Robotics",
+    "icon": "sparkles",
+    "side": "backend",
+    "customizable": true,
+    "summary": "Atlas performs in MuJoCo with the trained policy: the whole New Year show, or any list of moves. 64 attempts; the best of those that stay up is kept.",
+    "help": "Wire the same files as for the dance training to Files and its policy to Policy. Wire the result to Atlas NY27 · Stage (the show), Atlas NY27 · Film, or Atlas NY27 · Moves (a list of moves). A list looks like hiphop3:24, ride:16, skate:16 (name:beats, 100 beats a minute).",
+    "inputs": [
+        {
+            "id": "files",
+            "label": "Files",
+            "type": "files",
+            "many": true,
+            "help": "lib/*.py, the robot, the movements"
+        },
+        {
+            "id": "policy",
+            "label": "Policy",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "help": "The trained dance policy (.pt)"
+        }
+    ],
+    "outputs": [
+        {
+            "id": "results",
+            "label": "The performance",
+            "type": "files",
+            "formats": [
+                "gz"
+            ],
+            "help": "The robot's movement, 50 times a second"
+        }
+    ],
+    "params": [
+        {
+            "key": "what",
+            "label": "What",
+            "type": "select",
+            "default": "The simulated performance",
+            "options": [
+                "The simulated performance",
+                "Rehearsal of the set (no physics, no policy)"
+            ],
+            "help": "The rehearsal moves Atlas along the choreography without simulating it: only to try the set and the cameras"
+        },
+        {
+            "key": "before",
+            "label": "Dance before the button (72 beats)",
+            "type": "text",
+            "default": "",
+            "help": "Empty: hiphop3:24, ride:16, skate:16, hiphop5:16"
+        },
+        {
+            "key": "after",
+            "label": "Dance after midnight (64 beats)",
+            "type": "text",
+            "default": "",
+            "help": "Empty: excited:8, samba:16, spin:8, dancing@6:16, northern@2:8, greeting:8"
+        },
+        {
+            "key": "plan",
+            "label": "Only these moves (no show)",
+            "type": "text",
+            "default": "",
+            "help": "A list of moves to test on its own; empty: the whole show"
+        },
+        {
+            "key": "seed",
+            "label": "Seed",
+            "type": "number",
+            "default": 2027
+        },
+        {
+            "key": "backend",
+            "label": "Backend",
+            "type": "select",
+            "default": "NVIDIA",
+            "options": [
+                "NVIDIA",
+                "CPU"
+            ]
+        }
+    ],
+    "hardware": [
+        "cpu",
+        "nvidia"
+    ],
+    "hardware_by": {
+        "param": "backend",
+        "map": {
+            "CPU": [
+                "cpu"
+            ],
+            "NVIDIA": [
+                "nvidia"
+            ]
+        }
+    },
+    "packages": [
+        "torch",
+        "mujoco>=3.3,<4",
+        "mujoco-warp>=3.5,<4",
+        "warp-lang"
+    ],
+    "esasim": {
+        "version": 3
+    }
+}

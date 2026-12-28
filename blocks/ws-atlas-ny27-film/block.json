@@ -1,0 +1,125 @@
+{
+    "id": "ws-atlas-ny27-film",
+    "version": "1",
+    "name": "Atlas NY27 · Film",
+    "category": "Robotics",
+    "icon": "camera",
+    "side": "backend",
+    "customizable": true,
+    "summary": "Films the recorded performance with Blender's path tracer: real materials, light and motion blur; adds titles and music. Finished frames are kept, so a run that stops goes on where it was.",
+    "help": "Wire film/*.py and the robot's .robot.json to Files, the show recorded by Atlas NY27 · Perform to The performance, and the soundtrack to Music. The first run gets Blender (about 400 MB) into the worker's cache. Try a few seconds first (From, To, One frame every), then the whole film.",
+    "inputs": [
+        {
+            "id": "files",
+            "label": "Files",
+            "type": "files",
+            "many": true,
+            "help": "film/*.py and the robot's .robot.json"
+        },
+        {
+            "id": "show",
+            "label": "The performance",
+            "type": "files",
+            "many": true,
+            "help": "show.json.gz"
+        },
+        {
+            "id": "music",
+            "label": "Music",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "help": "The soundtrack, from the first second of the film"
+        }
+    ],
+    "outputs": [
+        {
+            "id": "film",
+            "label": "The film",
+            "type": "files",
+            "formats": [
+                "mp4"
+            ]
+        },
+        {
+            "id": "pictures",
+            "label": "Pictures",
+            "type": "files",
+            "formats": [
+                "jpg"
+            ]
+        }
+    ],
+    "params": [
+        {
+            "key": "quality",
+            "label": "Quality",
+            "type": "select",
+            "default": "Good (1920 x 1080)",
+            "options": [
+                "Draft (960 x 540)",
+                "Good (1920 x 1080)",
+                "Cinema (1920 x 1080, slow)",
+                "4K (3840 x 2160, very slow)"
+            ]
+        },
+        {
+            "key": "from_s",
+            "label": "From (s)",
+            "type": "number",
+            "default": 0
+        },
+        {
+            "key": "to_s",
+            "label": "To (s), 0: the end",
+            "type": "number",
+            "default": 0
+        },
+        {
+            "key": "every",
+            "label": "One frame every",
+            "type": "number",
+            "default": 1,
+            "min": 1,
+            "max": 300,
+            "help": "1: the film; more: only pictures, for a quick look"
+        },
+        {
+            "key": "samples",
+            "label": "Samples, 0: from the quality",
+            "type": "number",
+            "default": 0
+        },
+        {
+            "key": "backend",
+            "label": "Backend",
+            "type": "select",
+            "default": "NVIDIA",
+            "options": [
+                "NVIDIA",
+                "CPU"
+            ]
+        }
+    ],
+    "hardware": [
+        "cpu",
+        "nvidia"
+    ],
+    "hardware_by": {
+        "param": "backend",
+        "map": {
+            "CPU": [
+                "cpu"
+            ],
+            "NVIDIA": [
+                "nvidia"
+            ]
+        }
+    },
+    "packages": [
+        "pillow"
+    ],
+    "esasim": {
+        "version": 1
+    }
+}

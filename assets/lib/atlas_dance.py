@@ -1,0 +1,919 @@
+"""Atlas NY27 · copying captured movements while balancing on two wheels.
+
+The movements were captured from people (Mixamo) and put onto Atlas's body beforehand (atlas_motion). Here they become
+references: at every moment where the pelvis, joints, hands, head and wheels should be. The policy senses its own body and
+the reference a little ahead; it is paid for following it and for staying up. How to balance is not in the reference (a
+person has feet, Atlas has wheels): that part it must find by itself.
+
+    Moves       the library: clips, cut, mirrored, joined, sped to a beat, carried along a path by the wheels
+    show()      the New Year show: one long sequence of moves on a 100-beats-a-minute clock
+    DanceTask   the task for atlas_learn"""
+import base64
+import collections
+import json
+import math
+import os
+import zlib
+
+import torch
+import torch.nn.functional as F
+
+from atlas_body import ALL, DT, JOINTS, NJ, RW, S, WH, mv, qmul, qyaw, rotmat
+
+BEAT = 0.6                         # 100 beats a minute
+FWD = [1, 6, 15]                   # how far ahead the policy sees the reference, in control steps
+SIGN = [-1.0 if j in ("waist_yaw", "neck_yaw") else 1.0 for j in ALL]
+SWAP = [ALL.index({"l_": "r_", "r_": "l_"}.get(j[:2], j[:2]) + j[2:]) for j in ALL]
+
+
+# ── the library of moves ─────────────────────────────────────────────────────────────────────────────────────────────
+def pack(clips, fps=25):
+    """{name: (pos, quat, q)} at 50 a second -> text"""
+    import numpy as np
+    out = {}
+    for n, (p, u, q) in clips.items():
+        a = torch.cat([p, u, q], 1)[::int(50 / fps)].numpy()
+        k = np.round(a * 2000).astype(np.int32)
+        d = np.diff(np.vstack([np.zeros((1, k.shape[1]), np.int32), k]), axis=0).astype(np.int16)
+        first = k[0].tolist()
+        d[0] = 0
+        out[n] = {"n": len(k), "first": first, "d": base64.b85encode(zlib.compress(d.T.tobytes(), 9)).decode()}
+    return json.dumps({"format": "atlas.moves/1", "fps": fps, "joints": ALL, "clips": out}, separators=(",", ":"))
+
+
+def unpack(files):
+    import numpy as np
+    parts = sorted(f for f in files if os.path.basename(f).startswith("moves-") and f.endswith(".json"))
+    out = {}
+    for f in parts:
+        t = json.load(open(f, encoding="utf-8"))
+        for n, c in t["clips"].items():
+            d = np.frombuffer(zlib.decompress(base64.b85decode(c["d"])), np.int16).reshape(-1, c["n"]).T.astype(np.int64)
+            a = torch.tensor((np.cumsum(d, 0) + np.array(c["first"])) / 2000.0, dtype=torch.float32)
+            out[n] = stretch(M(a[:, :3], F.normalize(a[:, 3:7], dim=-1), a[:, 7:]), t["fps"] / 50.0)
+    return out
+
+
+M = collections.namedtuple("M", "p u q")          # places (T, 3), attitudes (T, 4), joints (T, 28), 50 a second
+
+
+def yaw_of(u):
+    R = rotmat(u)
+    return torch.atan2(R[..., 1, 0], R[..., 0, 0])
+
+
+def stretch(m, speed):
+    """the same move, faster (speed > 1) or slower: cubic between the frames"""
+    T = len(m.p)
+    n = int(round((T - 1) / speed)) + 1
+    t = torch.linspace(0, T - 1, n)
+    i = t.long().clamp(0, T - 2)
+    f = (t - i)[:, None]
+
+    def cub(x):
+        a, b, c, d = x[(i - 1).clamp(min=0)], x[i], x[i + 1], x[(i + 2).clamp(max=T - 1)]
+        return b + 0.5 * f * (c - a + f * (2 * a - 5 * b + 4 * c - d + f * (3 * (b - c) + d - a)))
+    return M(cub(m.p), F.normalize(cub(m.u), dim=-1), cub(m.q))
+
+
+def cut(m, a, b=None):
+    """seconds a to b"""
+    a, b = int(a * 50), None if b is None else int(b * 50)
+    return M(m.p[a:b], m.u[a:b], m.q[a:b])
+
+
+def mirror(m):
+    f = torch.tensor([1.0, -1, 1])
+    return M(m.p * f, m.u * torch.tensor([1.0, -1, 1, -1]), m.q[:, SWAP] * torch.tensor(SIGN))
+
+
+def moved(m, xy, yaw):
+    """the move, starting at xy facing yaw"""
+    y = torch.as_tensor(yaw, dtype=torch.float32) - yaw_of(m.u[:1])[0]
+    R = rotmat(qyaw(y[None]))[0]
+    p = (m.p - m.p[:1] * torch.tensor([1.0, 1, 0])) @ R.T + torch.tensor([xy[0], xy[1], 0.0])
+    return M(p, qmul(qyaw(y[None]).expand(len(p), 4), m.u), m.q)
+
+
+def join(ms, over=0.5):
+    """one after the other, each starting where the last one ends, melting into each other over `over` seconds"""
+    out = ms[0]
+    for m in ms[1:]:
+        k = min(int(over * 50), len(out.p) - 2, len(m.p) - 2)
+        # (the next one starts where the last one is k frames before its end, and faces the same way)
+        m = moved(m, out.p[-k, :2].tolist(), yaw_of(out.u[-k:-k + 1])[0])
+        w = torch.linspace(0, 1, k)[:, None]
+        w = w * w * (3 - 2 * w)
+        ub = m.u[:k] * torch.sign((m.u[:k] * out.u[-k:]).sum(-1, keepdim=True))
+        mid = M(out.p[-k:] * (1 - w) + m.p[:k] * w, F.normalize(out.u[-k:] * (1 - w) + ub * w, dim=-1), out.q[-k:] * (1 - w) + m.q[:k] * w)
+        out = M(*[torch.cat([a[:-k], b, c[k:]]) for a, b, c in zip(out, mid, m)])
+    return out
+
+
+def turned(m, extra):
+    """the same move while it also turns by extra(t) (rad, one per frame): the wheels turn the robot on the spot, its path turns with it"""
+    R = rotmat(qyaw(extra))
+    d = torch.zeros_like(m.p)
+    d[1:, :2] = m.p[1:, :2] - m.p[:-1, :2]
+    d = torch.einsum("nij,nj->ni", R, d)
+    p = torch.cumsum(d, 0) + m.p[:1] * torch.tensor([1.0, 1, 0])
+    p[:, 2] = m.p[:, 2]
+    return M(p, F.normalize(qmul(qyaw(extra), m.u), dim=-1), m.q)
+
+
+def wrap(x):
+    return math.remainder(float(x), 2 * math.pi)
+
+
+def facing(ms, over=0.5, rate=2.2):
+    """joined like join(), every move turning back towards the audience (heading 0) as it begins; ms: (move, heading or None: as it comes)"""
+    out = ms[0][0]
+    for m, want in ms[1:]:
+        if isinstance(want, tuple):          # ride to a place on the floor (backwards if the ride is backwards)
+            k = min(int(over * 50), len(out.p) - 2)
+            to = torch.tensor(want) - out.p[-k, :2]
+            way = m.p[-1, :2] - m.p[0, :2]
+            f = float(to.norm() / way.norm().clamp(min=0.1))
+            m = M(torch.cat([m.p[:, :2] * f, m.p[:, 2:]], 1), m.u, m.q)
+            now = float(yaw_of(out.u[-k:-k + 1])[0])
+            d = wrap(math.atan2(float(to[1]), float(to[0])) - math.atan2(float(way[1]), float(way[0])) - now)
+            t = (torch.arange(len(m.p)) * DT / max(0.7, abs(d) / rate)).clamp(0, 1)
+            m = turned(m, d * t * t * (3 - 2 * t))
+        elif want is not None:
+            y = yaw_of(m.u)
+            y = y[0] + torch.cat([y[:1] * 0, torch.cumsum(torch.remainder(y[1:] - y[:-1] + math.pi, 2 * math.pi) - math.pi, 0)]) - y[0]
+            k = min(int(over * 50), len(out.p) - 2)
+            now = float(yaw_of(out.u[-k:-k + 1])[0])
+            d = wrap(want - float(y.median()) - now)
+            t = torch.arange(len(m.p)) * DT / max(0.7, abs(d) / rate)
+            e = t.clamp(0, 1)
+            m = turned(m, d * e * e * (3 - 2 * e))
+        out = join([out, m], over)
+    return out
+
+
+def hold(q0, seconds, z=None, q=None):
+    n = int(round(seconds * 50))
+    u = torch.tensor([[1.0, 0, 0, 0]]).repeat(n, 1)
+    p = torch.zeros(n, 3)
+    p[:, 2] = z
+    return M(p, u, (q0 if q is None else q).repeat(n, 1))
+
+
+def ride(m, home, z, speed=0.0, turn=0.0, ease=0.5, down=0.0, lean=True):
+    """a move of the upper body while the wheels carry the robot: speed (m/s) and turning (rad/s), eased in and out"""
+    n = len(m.p)
+    t = torch.arange(n) * DT
+    e = (t / ease).clamp(0, 1) * ((t[-1] - t) / ease).clamp(0, 1)
+    e = e * e * (3 - 2 * e)
+    v, w = speed * e, turn * e
+    yaw = torch.cumsum(w, 0) * DT
+    p = torch.stack([torch.cumsum(v * torch.cos(yaw), 0) * DT, torch.cumsum(v * torch.sin(yaw), 0) * DT, z - down * e], -1)
+    q = m.q.clone()
+    legs = [i for i, j in enumerate(ALL) if "hip" in j or "knee" in j or "wheel" in j]
+    q[:, legs] = home[legs]
+    # crouch: thighs and shins of about the same length fold, the wheels stay under the pelvis
+    if down:
+        L1, L2 = 0.332, 0.368
+        h0, k0 = float(home[ALL.index("l_hip_pitch")]), float(home[ALL.index("l_knee")])
+        r = math.sqrt(L1 ** 2 + L2 ** 2 + 2 * L1 * L2 * math.cos(k0))
+        rr = (r - down * e).clamp(0.3, 0.69)
+        k = torch.acos(((rr ** 2 - L1 ** 2 - L2 ** 2) / (2 * L1 * L2)).clamp(-1, 1))
+        off = lambda kn: torch.atan2(L2 * torch.sin(kn), L1 + L2 * torch.cos(kn))          # noqa: E731   (the leg's line against the thigh)
+        dh = off(k) - off(torch.tensor(k0))
+        for s in "lr":
+            q[:, ALL.index(s + "_knee")] = k
+            q[:, ALL.index(s + "_hip_pitch")] = h0 + dh
+    R = rotmat(m.u)
+    pitch = torch.asin((-R[:, 2, 0]).clamp(-1, 1)) * 0.0
+    u = qyaw(yaw)
+    if lean:                                  # into the curve
+        roll = -(v * w / 9.81).clamp(-0.2, 0.2) * 0.0
+        u = qmul(u, torch.stack([torch.cos(roll / 2), torch.sin(roll / 2), torch.sin(pitch / 2), torch.zeros_like(roll)], -1))
+    return M(p, F.normalize(u, dim=-1), q)
+
+
+def skate(home, z, beats, speed=1.0, turn=0.0, stand=0.0):
+    """skating: the legs take turns, two beats a stride, while the wheels carry the robot; the arms swing against them"""
+    n = int(round((beats * BEAT + OVER) * 50))
+    t = torch.arange(n) * DT
+    e = (t / 0.8).clamp(0, 1) * ((t[-1] - t) / 0.8).clamp(0, 1)
+    e = e * e * (3 - 2 * e)
+    ph = math.pi * t / BEAT                                       # one leg a beat
+    q = home.repeat(n, 1)
+    J = ALL.index
+    for s, k in (("l", 1.0), ("r", -1.0)):
+        up = (k * torch.sin(ph)).clamp(min=0) * e                 # this leg in the air
+        q[:, J(s + "_knee")] += 0.75 * up
+        q[:, J(s + "_hip_pitch")] += 0.42 * up
+        q[:, J(s + "_hip_roll")] += 0.10 * up + 0.08 * e          # a little apart
+        a = -k * torch.sin(ph) * e
+        q[:, J(s + "_shoulder_pitch")] += 0.75 * a
+        q[:, J(s + "_shoulder_roll")] += 0.18 * e
+        q[:, J(s + "_elbow")] += 0.5 * e
+    q[:, J("waist_yaw")] += 0.22 * torch.sin(ph) * e
+    q[:, J("waist_pitch")] += 0.10 * e
+    v, w = speed * e, turn * e
+    yaw = torch.cumsum(w, 0) * DT
+    side = 0.05 * torch.sin(ph - 0.3) * e * -1.0                   # the body over the leg that stands
+    x, y = torch.cumsum(v * torch.cos(yaw), 0) * DT, torch.cumsum(v * torch.sin(yaw), 0) * DT
+    p = torch.stack([x - side * torch.sin(yaw), y + side * torch.cos(yaw), z - 0.02 * e], -1)
+    return M(p, qyaw(yaw), q)
+
+
+OVER = 0.4                                                        # one section melts into the next, s
+
+
+def bars(m, b):
+    """cut to a whole number of beats, and the bit that melts into the next section: so each one starts on its beat"""
+    return M(*[x[:int(round((b * BEAT + OVER) * 50))] for x in m])
+
+
+def carve(home, z, legs, start=0.0, down=0.03, still=0.0):
+    """rolling like a skater: legs = [(seconds, speed m/s, turning rad/s, look: (head yaw, head pitch, waist yaw))]; it leans into its
+    turns as much as they ask for (tan = v w / g), the inner leg shorter than the outer one, the arms out to the side"""
+    n = int(round(sum(l[0] for l in legs) * 50))
+    t = torch.arange(n) * DT
+    edges = [0.0]
+    for l in legs:
+        edges.append(edges[-1] + l[0])
+    keys = torch.zeros(n, 5)
+    for i, l in enumerate(legs):
+        keys[(t >= edges[i] - 1e-6) & (t < edges[i + 1] - 1e-6)] = torch.tensor([l[1], l[2], *l[3]], dtype=torch.float32)
+
+    def soft(x, k):                                               # no corners
+        w = torch.hann_window(2 * k + 1, periodic=False)
+        w = w / w.sum()
+        y = torch.cat([x[:1].repeat(k, 1), x, x[-1:].repeat(k, 1)]).T[:, None]
+        return F.conv1d(y, w[None, None])[:, 0].T
+    v, w = soft(keys[:, :1], 45)[:, 0], soft(keys[:, 1:2], 30)[:, 0]
+    look = soft(keys[:, 2:], 28)
+    e = (t / 0.8).clamp(0, 1) * ((t[-1] - t) / 0.8).clamp(0, 1)
+    e = e * e * (3 - 2 * e)
+    v, w = v * (e if start == 0 else ((t[-1] - t) / 0.8).clamp(0, 1)), w * e
+    J = ALL.index
+    q = home.repeat(n, 1)
+    phi = -torch.atan(v * w / 9.81)                               # leaning left (< 0) in a left turn
+    L1, L2, hip = 0.332, 0.368, 0.145
+    h0, k0 = float(home[J("l_hip_pitch")]), float(home[J("l_knee")])
+    r0 = math.sqrt(L1 ** 2 + L2 ** 2 + 2 * L1 * L2 * math.cos(k0))
+    off = lambda kn: torch.atan2(L2 * torch.sin(kn), L1 + L2 * torch.cos(kn))          # noqa: E731
+    d = down * e
+    for s, y in (("l", hip), ("r", -hip)):
+        rr = (r0 - d + y * torch.tan(phi)).clamp(0.3, 0.69)
+        k = torch.acos(((rr ** 2 - L1 ** 2 - L2 ** 2) / (2 * L1 * L2)).clamp(-1, 1))
+        q[:, J(s + "_knee")] = k
+        q[:, J(s + "_hip_pitch")] = h0 + off(k) - off(torch.tensor(k0))
+        out = -phi if s == "r" else phi                           # the outer arm reaches out
+        q[:, J(s + "_shoulder_roll")] += 0.16 * (v.abs() / 1.5).clamp(0, 1) + 1.3 * out.clamp(-0.1, 0.4)
+        q[:, J(s + "_elbow")] += 0.25 * (v.abs() / 1.5).clamp(0, 1)
+        q[:, J(s + "_shoulder_pitch")] += 0.10 * torch.sin(2 * math.pi * t / 2.4 + (0 if s == "l" else math.pi)) * (v.abs() / 1.5).clamp(0, 1)
+    q[:, J("neck_yaw")] += look[:, 0] + 0.35 * w
+    q[:, J("neck_pitch")] += look[:, 1]
+    q[:, J("waist_yaw")] += look[:, 2] + 0.12 * w
+    yaw = torch.cumsum(w, 0) * DT
+    x, y = torch.cumsum(v * torch.cos(yaw), 0) * DT, torch.cumsum(v * torch.sin(yaw), 0) * DT
+    h = z - d
+    side = -h * torch.sin(phi)                                    # the wheels keep to the path, the body leans inside it
+    p = torch.stack([x - side * torch.sin(yaw), y + side * torch.cos(yaw), h * torch.cos(phi)], -1)
+    roll = torch.stack([torch.cos(phi / 2), torch.sin(phi / 2), phi * 0, phi * 0], -1)
+    return M(p, F.normalize(qmul(qyaw(yaw), roll), dim=-1), q)
+
+
+def travel(m, v, w, home, z):
+    """the same move while it also travels: v (m/s along the way it faces) and w (rad/s), one per frame. It leans into the curves, as much as they ask for"""
+    n = len(m.p)
+    y0 = yaw_of(m.u)
+    y0 = y0[0] + torch.cat([y0[:1] * 0, torch.cumsum(torch.remainder(y0[1:] - y0[:-1] + math.pi, 2 * math.pi) - math.pi, 0)])
+    add = torch.cumsum(w, 0) * DT
+    yaw = y0 + add
+    # a wheel goes only where it points: while the move spins the body around, the way slows down, so that no curve asks for more than the tyres hold (3 m/s2)
+    wt = smooth(torch.gradient(yaw, spacing=DT)[0], 8)
+    v = smooth(v * (3.0 / (v * wt).abs().clamp(min=3.0)) / (1 + (wt.abs() - 2.2).clamp(min=0)), 8)
+    d = torch.zeros(n, 3)
+    d[1:, :2] = m.p[1:, :2] - m.p[:-1, :2]
+    d = torch.einsum("nij,nj->ni", rotmat(qyaw(add)), d)[:, :2] + (v * DT)[:, None] * torch.stack([torch.cos(yaw), torch.sin(yaw)], -1)
+    phi = -smooth(torch.atan(v * wt / 9.81), 8)
+    J = ALL.index
+    q = m.q.clone()
+    L1, L2, hip = 0.332, 0.368, 0.145
+    off = lambda kn: torch.atan2(L2 * torch.sin(kn), L1 + L2 * torch.cos(kn))          # noqa: E731
+    for s, y in (("l", hip), ("r", -hip)):                        # the inner leg shorter, the outer one longer
+        k0 = q[:, J(s + "_knee")].clone()
+        r0 = torch.sqrt(L1 ** 2 + L2 ** 2 + 2 * L1 * L2 * torch.cos(k0))
+        rr = (r0 - 0.02 * (phi.abs() / 0.1).clamp(0, 1) + y * torch.tan(phi)).clamp(0.3, 0.69)
+        k = torch.acos(((rr ** 2 - L1 ** 2 - L2 ** 2) / (2 * L1 * L2)).clamp(-1, 1))
+        q[:, J(s + "_knee")] = k
+        q[:, J(s + "_hip_pitch")] += off(k) - off(k0)
+    q[:, J("neck_yaw")] += 0.25 * w.clamp(-1.2, 1.2)
+    h = m.p[:, 2] - 0.02 * (phi.abs() / 0.1).clamp(0, 1)
+    side = -h * torch.sin(phi)
+    p = torch.cumsum(d, 0) + m.p[:1, :2]
+    p = torch.cat([p + side[:, None] * torch.stack([-torch.sin(yaw), torch.cos(yaw)], -1), (h * torch.cos(phi))[:, None]], 1)
+    roll = torch.stack([torch.cos(phi / 2), torch.sin(phi / 2), phi * 0, phi * 0], -1)
+    own = qmul(qyaw(-y0), m.u)                                    # how the move itself tilts the body, seen the way it faces
+    return M(p, F.normalize(qmul(qmul(qyaw(yaw), roll), own), dim=-1), q)
+
+
+def smooth(x, k):
+    """no corners: the mean over 2k + 1 frames, weighted to the middle"""
+    w = torch.hann_window(2 * k + 1, periodic=False)
+    return F.conv1d(torch.cat([x[:1].repeat(k), x, x[-1:].repeat(k)])[None, None], (w / w.sum())[None, None])[0, 0]
+
+
+def path(kind, n):
+    """the ways a move can cross the floor in n frames -> speed, turning. Each begins and ends slowly"""
+    t, T = torch.arange(n) * DT, n * DT
+    e = ((t / 1.0).clamp(0, 1) * ((T - t) / 0.9).clamp(0, 1))
+    e = e * e * (3 - 2 * e)
+    run = float(e.sum()) * DT
+    if kind == "circle":                                          # once around, about 2.6 m wide each way
+        w = 2 * math.pi / run
+        return 2.5 * w * e, w * e
+    if kind == "eight":                                           # a figure eight: once to the left, once to the right
+        w = 4 * math.pi / run
+        way = smooth(torch.where(t < T / 2, 1.0, -1.0), 14)
+        return min(1.9 * w, 2.4) * e, w * e * way
+    if kind == "weave":                                           # facing the audience: forward and back in long S curves
+        P = T / max(1, round(T / 7.2))
+        return 1.5 * torch.sin(2 * math.pi * t / P) * e, 1.0 * torch.cos(4 * math.pi * t / P) * e
+    raise ValueError("There is no path called \"%s\". There are: circle, eight, weave" % kind)
+
+
+def stroke(m, v, amount):
+    """skating strokes on top of a glide: one leg a beat pushes and comes up, the body over the other, the arms swing against them"""
+    n = len(m.p)
+    t = torch.arange(n) * DT
+    ph = math.pi * t / BEAT
+    e = amount
+    q, J = m.q.clone(), ALL.index
+    for s, k in (("l", 1.0), ("r", -1.0)):
+        up = (k * torch.sin(ph)).clamp(min=0) * e
+        q[:, J(s + "_knee")] += 0.75 * up
+        q[:, J(s + "_hip_pitch")] += 0.42 * up
+        q[:, J(s + "_hip_roll")] += 0.10 * up + 0.08 * e
+        q[:, J(s + "_shoulder_pitch")] += -0.80 * k * torch.sin(ph) * e
+        q[:, J(s + "_elbow")] += 0.45 * e
+    q[:, J("waist_yaw")] += 0.22 * torch.sin(ph) * e
+    q[:, J("waist_pitch")] += 0.12 * e
+    side = -0.05 * torch.sin(ph - 0.3) * e
+    yaw = yaw_of(m.u)
+    p = m.p.clone()
+    p[:, 0] -= side * torch.sin(yaw)
+    p[:, 1] += side * torch.cos(yaw)
+    return M(p, m.u, q)
+
+
+def race(home, z, seed, seconds=40.0, top=2.6):
+    """a fast track with curves, drawn at random: straights with skating strokes, long arcs, slaloms, tight turns, now and then backwards or to a stop"""
+    import random
+    r = random.Random(seed)
+    legs, t, way = [], 0.0, 1.0
+    side = r.choice((-1, 1))
+    while t < seconds:
+        kind = r.choice(("straight", "arc", "arc", "slalom", "tight", "stop", "back"))
+        v = r.uniform(0.6, 1.0) * top
+        if kind == "straight":
+            add = [(r.uniform(2.4, 3.6), v, 0.0, 1.0)]
+        elif kind == "arc":
+            rad = r.uniform(2.2, 5.0)
+            side = -side
+            add = [(r.uniform(1.6, 3.4), v, side * min(v / rad, 3.4 / v), r.choice((0.0, 0.0, 0.7)))]
+        elif kind == "slalom":
+            add = [(1.0, 0.85 * v, (1 if i % 2 else -1) * min(1.5, 3.0 / v), 0.0) for i in range(r.choice((4, 6)))]
+        elif kind == "tight":
+            side = -side
+            add = [(r.uniform(1.0, 1.8), 1.2, side * 2.0, 0.0)]
+        elif kind == "stop":
+            add = [(0.9, 0.0, r.choice((-1, 0, 1)) * 2.0, 0.0)]
+        else:
+            add = [(r.uniform(1.6, 2.6), -r.uniform(0.6, 1.3), r.uniform(-0.6, 0.6), 0.0)]
+        legs += add
+        t += sum(a[0] for a in add)
+    n = int(t * 50)
+    T = torch.arange(n) * DT
+    K, a = torch.zeros(n, 3), 0.0
+    for d, v, w, s in legs:
+        K[(T >= a - 1e-6) & (T < a + d - 1e-6)] = torch.tensor([v, w, s])
+        a += d
+    e = (T / 1.0).clamp(0, 1) * ((T[-1] - T) / 1.0).clamp(0, 1)
+    v, w, s = smooth(K[:, 0], 40) * e, smooth(K[:, 1], 24) * e, smooth(K[:, 2], 26) * e * (smooth(K[:, 0], 40) > 0.5)
+    m = hold(home, t + 0.001, z)
+    m = M(m.p[:n], m.u[:n], m.q[:n])
+    J, fast = ALL.index, (v.abs() / 1.6).clamp(0, 1)
+    phi = -torch.atan(v * w / 9.81)
+    for k, sg in (("l", 1.0), ("r", -1.0)):                       # the arms balance: out in the curves, easy on the straights
+        m.q[:, J(k + "_shoulder_roll")] += 0.18 * fast + 1.4 * (sg * phi).clamp(-0.1, 0.4)
+        m.q[:, J(k + "_elbow")] += 0.25 * fast
+    m.q[:, J("waist_yaw")] += 0.12 * w.clamp(-1.5, 1.5)
+    k = float(home[J("l_knee")]) + 0.22 * fast * (1 - s)          # and low when it is fast
+    L1, L2 = 0.332, 0.368
+    off = lambda kn: torch.atan2(L2 * torch.sin(kn), L1 + L2 * torch.cos(kn))          # noqa: E731
+    k0 = torch.tensor(float(home[J("l_knee")]))
+    ext = lambda kn: torch.sqrt(L1 ** 2 + L2 ** 2 + 2 * L1 * L2 * torch.cos(kn))          # noqa: E731
+    for q in "lr":
+        m.q[:, J(q + "_knee")] = k
+        m.q[:, J(q + "_hip_pitch")] += off(k) - off(k0)
+    m.p[:, 2] = z - (ext(k0) - ext(k))
+    return stroke(travel(m, v, w, home, z), v, s)
+
+
+def patrol(home, z):
+    """24 seconds of an ordinary night shift: between the racks in long curves, a stop to look at a shelf, and on"""
+    look = lambda *a: a                                            # noqa: E731
+    return carve(home, z, [(1.2, 0.0, 0.0, look(0.5, 0.0, 0.2)), (1.6, 1.4, 0.0, look(-0.3, 0.0, 0)), (1.2, 2.0, 0.95, look(0, 0.05, 0)), (2.4, 2.1, -0.95, look(0, 0.05, 0)), (1.2, 2.0, 0.95, look(0, 0, 0)),
+                           (1.2, 1.2, 0.0, look(0.5, -0.1, 0.1)), (1.2, 0.5, 0.80, look(0.5, -0.2, 0.2)), (1.4, 0.0, 0.0, look(0.35, -0.35, 0.3)), (1.4, 0.0, 0.0, look(-0.1, 0.25, -0.1)), (1.0, 0.0, 0.0, look(0.3, 0.0, 0.2)),
+                           (1.2, 0.5, -0.80, look(-0.6, 0.0, -0.2)), (1.2, 1.5, -0.90, look(0, 0, 0)), (2.4, 1.9, 0.90, look(0, 0, 0)), (1.2, 1.8, -0.90, look(0, 0, 0)), (1.2, 1.0, 0.0, look(0.4, 0, 0)), (3.4, 0.0, 0.0, look(0, 0.1, 0))])
+
+
+BUTTON_AT = (0.9, -9.1)                                           # where the robot stands for it: at the edge of the helipad, facing out (heading -90 degrees)
+BUTTON = (0.50, -0.26, 0.06)                                      # where the palm meets the button, seen from the pelvis (forward, left, up)
+# the right arm with the palm flat, facing the ground, fingers ahead: on the button, and 15 cm above it (solved on the robot's own geometry; the palm stays within 1 degree
+# of level all the way down)
+ARM = ("waist_pitch", "r_shoulder_pitch", "r_shoulder_roll", "r_shoulder_yaw", "r_elbow", "r_wrist_yaw", "r_wrist_pitch", "r_wrist_roll")
+ON = (0.3022, 0.6813, 0.0079, -0.4940, 0.7986, -1.1974, -0.3130, 0.5681)
+OVER_IT = (0.1561, 0.4701, 0.0930, -0.5238, 1.4382, -1.3636, -0.4660, 0.0138)
+
+
+def reach(home):
+    """the whole body with the palm on the button and above it"""
+    out = {}
+    for name, pose in (("on", ON), ("over", OVER_IT)):
+        out[name] = home.clone()
+        for j, v in zip(ARM, pose):
+            out[name][ALL.index(j)] = v
+    return out
+
+
+def press(home, z, body, beats=8, at=4):
+    """the red button: the right hand opens flat above it, the palm comes straight down on the beat `at`, stays a moment and lets go"""
+    r = reach(home)
+    n = int(round((beats * BEAT + OVER) * 50))
+    t = torch.arange(n) * DT
+    T = at * BEAT
+    keys = [(0.0, home), (T - 1.5, home), (T - 0.60, r["over"]), (T - 0.36, r["over"]), (T, r["on"]), (T + 0.55, r["on"]), (T + 0.95, r["over"]), (T + 1.6, home), (1e3, home)]
+    q = home.repeat(n, 1).clone()
+    for (a, qa), (b, qb) in zip(keys, keys[1:]):
+        i = (t >= a) & (t < b)
+        w = ((t[i] - a) / (b - a)).clamp(0, 1)[:, None]
+        w = w * w if qb is r["on"] and qa is r["over"] else w * w * (3 - 2 * w)
+        q[i] = qa * (1 - w) + qb * w
+    q[:, ALL.index("neck_pitch")] += 0.35 * ((t / 0.8).clamp(0, 1) * ((T + 1.6 - t) / 0.8).clamp(0, 1))
+    p = torch.zeros(n, 3)
+    p[:, 2] = z
+    return M(p, torch.tensor([[1.0, 0, 0, 0]]).repeat(n, 1), q)
+
+
+#         the dance before the button (72 beats) and after midnight (64 beats): name:beats, chosen in the flow "Choose the moves"
+BEFORE = "hiphop3/weave:24, ride:16, skate/eight:16, hiphop5/circle:16"
+AFTER = "excited/weave:8, samba/circle:16, spin:8, skate/eight:16, hiphop4/weave:8, greeting:8"
+TITLES = {"arms": "Arm waves", "dancing": "Freestyle", "excited": "Cheering", "greeting": "Greeting", "hiphop2": "Hip hop with kicks", "hiphop3": "Hip hop", "hiphop4": "Popping", "hiphop5": "Down low",
+          "maraschino": "Maraschino step", "northern": "Northern soul", "rumba": "Rumba", "samba": "Samba", "ride": "Riding the beat", "skate": "Skating", "spin": "Spin", "carve": "Carving"}
+
+
+def section(L, home, z, word, room=None):
+    """one entry of a play list -> (title, move, heading, beats). name[@from second][/path across the floor][:beats]"""
+    name, _, b = word.strip().partition(":")
+    name, _, way = name.partition("/")
+    name, _, a = name.partition("@")
+    mir = name.endswith("-mirror")
+    key = name.replace("-mirror", "")
+    full = lambda b, ease: 2 * math.pi / (b * BEAT + OVER - ease)          # a whole circle in b beats          # noqa: E731
+    a = float(a) if a else 0.0
+    if key in L:
+        have = int(((len(L[key].p) * DT - a) - OVER) / BEAT + 0.12)
+        b = min(int(float(b)) if b else have // 4 * 4 or have, room or 10 ** 6)
+        m, need = cut(L[key], a), b * BEAT + OVER
+        while len(m.p) * DT < need - 0.35:                      # a short move goes round again
+            m = join([m, cut(L[key], a)], OVER)
+        if len(m.p) * DT < need:
+            m = stretch(m, (len(m.p) - 1) * DT / (need + 0.01))
+        m, want = bars(m, b), 0
+    else:
+        b = min(int(float(b)) if b else 16, room or 10 ** 6)
+        n = b * BEAT + OVER
+        if key == "ride":                                         # a full circle, the arms dancing
+            m, want, way = ride(bars(L["arms"], b), home, z, down=0.05), None, way or "circle"
+        elif key == "skate":                                      # and a circle the other way, stepping while it rolls
+            v, w = path(way or "circle", int(round(n * 50)))
+            m, want = race_skate(home, z, v, -w), None
+            way = ""
+        elif key == "spin":
+            m, want = ride(bars(L["excited"], b), home, z, turn=max(1, round(b / 4)) * full(b, 0.6), down=0.10, ease=0.6), None
+        elif key == "carve":
+            k = max(1, round(n / 2.6))
+            m, want = carve(home, z, [(n / k, 1.7, 1.25 if i % 2 else -1.25, (0, 0, 0)) for i in range(k)]), None
+        else:
+            raise ValueError("There is no move called \"%s\". There are: %s" % (key, ", ".join(sorted(list(L) + ["ride", "skate", "spin", "carve"]))))
+    if way:
+        v, w = path(way, len(m.p))
+        v = v * (1.0 if key == "ride" else 0.7)
+        m = travel(m, v, w, home, z)
+        want = None if way == "circle" else want
+    return TITLES.get(key, key), mirror(m) if mir else m, want, b
+
+
+def race_skate(home, z, v, w):
+    """skating strokes along a path"""
+    m = hold(home, len(v) * DT, z)
+    e = (v.abs() / 0.8).clamp(0, 1)
+    m = M(m.p[:len(v)], m.u[:len(v)], m.q[:len(v)])
+    return stroke(travel(m, v, w, home, z), v, e)
+
+
+def playlist(L, home, z, text, total=None):
+    """the moves of a list, joined on the beat: [(title, move, heading, beats)]; with `total` beats it is cut, or goes round again, to fill them"""
+    words = [w for w in text.replace(";", ",").replace("\n", ",").split(",") if w.strip()]
+    if not words:
+        raise ValueError("The list of moves is empty.")
+    out, k, i = [], 0, 0
+    while (i < len(words)) if total is None else k < total:
+        s = section(L, home, z, words[i % len(words)], None if total is None else total - k)
+        out.append(s)
+        k += s[3]
+        i += 1
+    return out
+
+
+def chain(parts):
+    """[(title, move, heading, beats)] -> the whole sequence and its marks"""
+    seq = facing([(m, w) for _, m, w, _ in parts], OVER)
+    marks, k = [], 0
+    for name, _, _, b in parts:
+        marks.append({"title": name, "at": round(k * BEAT, 2), "beats": b})
+        k += b
+    return seq, marks
+
+
+def show(L, home, z, body, before=None, after=None):
+    """the New Year show, 208 beats at 100 a minute: the night shift in the warehouse, the roof, the red button (beat 132), midnight (beat 144)"""
+    still = hold(home, 30, z)
+    walk = patrol(home, z)
+    walk = M(walk.p - torch.cat([walk.p[int(40 * BEAT * 50), :2], torch.zeros(1)]), walk.u, walk.q)          # it ends in the middle of the floor
+    home_ = [("Patrol", walk, 0, 40), ("The beat", bars(L["arms"], 8), 0, 8)]
+    out = -math.pi / 2
+    to = ("To the button", ride(bars(still, 8), home, z, speed=2.1, ease=1.1, down=0.03), BUTTON_AT, 8)             # across the pad to its edge
+    push = ("The red button", press(home, z, body), out, 8)
+    count = ("Countdown", ride(bars(cut(L["arms"], 8.4), 8), home, z, speed=2.1, ease=1.1, down=0.03), (0.4, 0.0), 8)          # and back to the middle while the numbers fall
+    return chain(home_ + playlist(L, home, z, before or BEFORE, 72) + [to, push, count] + playlist(L, home, z, after or AFTER, 64))
+
+
+class Reference:
+    """many moves end to end in one table on the learner's device; a robot holds its row, and where on the floor its move began"""
+
+    def __init__(self, moves, body, dev, weight=None):
+        self.names, self.start, self.len, rows, end = [], [], [], [], []
+        n0 = 0
+        for name, m in moves:
+            T = len(m.p)
+            q = m.q.to(dev)
+            p, u = m.p.to(dev), m.u.to(dev)
+            z = torch.zeros(T, 3, device=dev)
+            yaw = yaw_of(u)
+            y = torch.cat([yaw[:1], yaw[:1] + torch.cumsum(torch.remainder(yaw[1:] - yaw[:-1] + math.pi, 2 * math.pi) - math.pi, 0)])
+            grad = lambda x: torch.gradient(x, spacing=DT, dim=0)[0]          # noqa: E731
+            vel, wz, qd = grad(p), grad(y), grad(q[:, :NJ])
+            s = S(p, u, z, z, q[:, :NJ], q[:, :NJ] * 0)
+            R = rotmat(u)
+            Y = rotmat(qyaw(yaw))
+            loc = lambda x: torch.einsum("nji,nfj->nfi", Y, x - p[:, None])          # noqa: E731   (seen from the pelvis, facing its way)
+            c, rim, _, _ = body.wheels(s, R)
+            up = body.upper(q[:, :NJ])
+            W = lambda x: torch.einsum("nij,nfj->nfi", torch.einsum("nji,njk->nik", Y, R), x)          # noqa: E731
+            pts = torch.cat([W(up["hand"]), W(up["elbow"]), W(up["head"][:, None]), loc(c)], 1)          # 7 points
+            fwd = (tmvY(Y, vel))[:, 0]
+            hip = 0.1449
+            qd[:, WH[0]], qd[:, WH[1]] = (fwd - wz * hip) / RW, (fwd + wz * hip) / RW
+            low = (rim[:, :, 3, 2] - torch.quantile(rim[:, :, 3, 2].min(1).values, 0.2)).clamp(min=0)
+            low = (low - 0.01).clamp(min=0)
+            rows.append(torch.cat([p, y[:, None], tmvY(Y, vel), wz[:, None], -R[:, 2, :], q, qd, pts.flatten(1), low, u], 1))
+            self.names.append(name), self.start.append(n0), self.len.append(T)
+            end.append(torch.full((T,), n0 + T - 1, device=dev, dtype=torch.long))
+            n0 += T
+        self.T, self.end = torch.cat(rows), torch.cat(end)
+        self.n = n0
+        self.split = (3, 1, 3, 1, 3, len(ALL), NJ, 21, 2, 4)
+
+    def __call__(self, k, ahead=0):
+        i = torch.minimum(k.long() + ahead, self.end[k.long()])
+        r = self.T[i].split(self.split, -1)
+        return dict(pos=r[0], yaw=r[1][:, 0], vel=r[2], wz=r[3][:, 0], g=r[4], q=r[5], qd=r[6], pts=r[7], low=r[8], quat=r[9])
+
+
+def tmvY(Y, v):
+    return torch.einsum("nji,nj->ni", Y, v)
+
+
+W = dict(alive=0.6, arms=1.4, trunk=0.7, legs=0.5, hands=1.8, tall=0.7, lean=0.9, face=0.8, place=0.9, pace=0.6, feet=0.9, speed=0.5,
+         rate=-0.10, acc=-2e-7, tau=-4e-7, limits=-1.0, slip=-0.15, fall=-150.0)
+K, OX, OY, OYAW = range(4)
+
+
+class DanceTask:
+    name, naux, push, finish = "dance", 4, 0.35, 0.0
+
+    def __init__(self, moves, marks=None, share=0.55, extra_scene=None):
+        """moves: [(name, M)], the first `len(shows)` of them the show"""
+        self.moves, self.marks, self.share, self.extra_scene = moves, marks or [], share, extra_scene or {}
+        self.whole = None                 # an exam: the row of the table each robot starts from; it goes on to the end of that move
+        self.spot = None                  # an exam: where on the floor each robot begins and which way it faces (x, y, yaw)
+
+    def scene(self):
+        return dict(self.extra_scene)
+
+    def attach(self, w):
+        self.w, self.body, self.dev = w, w.body, w.dev
+        dev = self.dev
+        self.ref = Reference(self.moves, w.body, dev)
+        R = self.ref
+        self.nobs = 3 + 3 + 3 + 18 + NJ + NJ + 1 + len(FWD) * (18 + 3 + 2 + 3 + 3) + 18 + 2 * 2 + NJ + 2
+        self.ncrit = self.nobs + 14 + 3
+        self.nwm = 3 + 3 + 3 + 18 + 3 * NJ + 1 + 14 + 3 * NJ + 1
+        # where a learner may start: the show as often as `share`, the clips the rest of the time
+        p = torch.zeros(R.n, device=dev)
+        for (name, m), a, T in zip(self.moves, R.start, R.len):
+            p[a:a + max(1, T - 60)] = 1.0 if name.startswith("show") else 0.0
+        sh = p.sum().clamp(min=1)
+        o = torch.zeros(R.n, device=dev)
+        for (name, m), a, T in zip(self.moves, R.start, R.len):
+            if not name.startswith("show"):
+                o[a:a + max(1, T - 60)] = 1.0
+        s = self.share if float(o.sum()) > 0 and float(p.sum()) > 0 else (1.0 if float(p.sum()) > 0 else 0.0)
+        self.p = s * p / sh + (1 - s) * o / o.sum().clamp(min=1)
+        n = lambda k, v: torch.full((k,), v, device=dev)   # noqa: E731
+        self.nz = torch.cat([n(3, 0.08), n(3, 0.05), n(3, 0.03), n(18, 0.01), n(NJ, 0.05), n(NJ, 0.0), n(1, 0.01), n(len(FWD) * 29, 0.0), n(18, 0.01), n(4, 0.0), n(NJ, 0.04), n(2, 0.1)])
+        t = lambda f: torch.tensor([i for i, j in enumerate(JOINTS) if f(j)], device=dev)   # noqa: E731
+        self.i_arm, self.i_leg = t(lambda j: "shoulder" in j or "elbow" in j), t(lambda j: "hip" in j or "knee" in j)
+        self.err = {k: torch.zeros(w.n, device=dev) for k in ("arm", "hand", "place")}
+
+    def place(self, w, idx, t):
+        k, dev, R = idx.numel(), self.dev, self.ref
+        if self.whole is not None:
+            row = self.whole[idx]
+        else:
+            row = torch.multinomial(self.p, k, replacement=True)
+        r = R(row.float())
+        yaw0 = 2 * math.pi * torch.rand(k, device=dev)
+        sx, sy = torch.zeros(k, device=dev), torch.zeros(k, device=dev)
+        if self.spot is not None:
+            sx, sy, yaw0 = self.spot[idx].unbind(-1)
+        n = 0.0 if self.whole is not None else 1.0
+        # the origin of its floor, so that the reference starts under the robot at (0, 0)
+        c, s = torch.cos(yaw0), torch.sin(yaw0)
+        ox, oy = sx - (c * r["pos"][:, 0] - s * r["pos"][:, 1]), sy - (s * r["pos"][:, 0] + c * r["pos"][:, 1])
+        aux = torch.stack([row.float(), ox, oy, yaw0], -1)
+        q = torch.zeros(k, 7 + len(ALL), device=dev)
+        no = ~t[:, None] * n
+        q[:, :2] = torch.stack([sx, sy], -1) + 0.03 * (2 * torch.rand(k, 2, device=dev) - 1) * no
+        q[:, 3:7] = qmul(qyaw(yaw0), r["quat"])
+        q[:, 7:] = r["q"]
+        q[:, 7 + self.body.nw] += 0.05 * (2 * torch.rand(k, 18, device=dev) - 1) * no
+        q[:, 7 + WH[0]] = q[:, 7 + WH[1]] = 0.0
+        # stand on the wheels, whatever the reference's height
+        Rm = rotmat(q[:, 3:7])
+        z = torch.zeros(k, 3, device=dev)
+        _, rim, _, _ = self.body.wheels(S(z, q[:, 3:7], z, z, q[:, 7:7 + NJ], q[:, 7:7 + NJ] * 0), Rm)
+        q[:, 2] = -rim[:, :, 3, 2].amin(1) + 0.003
+        qv = torch.zeros(k, 6 + len(ALL), device=dev)
+        v = r["vel"]
+        yw = yaw0 + r["yaw"]
+        qv[:, 0], qv[:, 1] = torch.cos(yw) * v[:, 0] - torch.sin(yw) * v[:, 1], torch.sin(yw) * v[:, 0] + torch.cos(yw) * v[:, 1]
+        qv[:, 5] = r["wz"]
+        qv[:, 6:6 + NJ] = r["qd"].clamp(-15, 15)
+        return q, qv, aux
+
+    def limit(self, aux, t):
+        left = self.ref.end[aux[:, K].long()] - aux[:, K].long()
+        return left if self.whole is not None else torch.minimum(left, torch.full_like(left, 1000))
+
+    def extra(self, aux, n):
+        return self.ref(aux[:, K], 1)["q"][:, NJ:]
+
+    def before(self, w):
+        pass
+
+    def advance(self, aux):
+        k = torch.minimum(aux[:, :1] + 1, self.ref.end[aux[:, 0].long()].float()[:, None])
+        return torch.cat([k, aux[:, 1:]], -1)
+
+    def world(self, aux, r):
+        """the reference's place and heading on this robot's floor"""
+        c, s = torch.cos(aux[:, OYAW]), torch.sin(aux[:, OYAW])
+        p = r["pos"]
+        return torch.stack([aux[:, OX] + c * p[:, 0] - s * p[:, 1], aux[:, OY] + s * p[:, 0] + c * p[:, 1], p[:, 2]], -1), aux[:, OYAW] + r["yaw"]
+
+    # ── what it senses ──
+    def ground(self, s):
+        R = rotmat(s.quat)
+        c, rim, ax, fw = self.body.wheels(s, R)
+        clear = rim[..., 2]
+        cy, sy = R[:, 0, 0], R[:, 1, 0]
+        n = torch.sqrt(cy * cy + sy * sy + 1e-6)
+        return dict(R=R, mid=c, ax=ax, fw=fw, clear=clear, low=clear.amin(-1), under=s.pos[:, 2] - self.body.stand, c=cy / n, sn=sy / n, g=-R[:, 2, :], up=R[:, 2, 2])
+
+    def look(self, s, aux):
+        L = self.ground(s)
+        L["r"] = self.ref(aux[:, K])
+        return L
+
+    def command(self, s, L, aux):
+        return aux[:, :1] * 0
+
+    def rel(self, L, x):
+        """a horizontal vector, seen facing the robot's way"""
+        return torch.stack([L["c"] * x[:, 0] + L["sn"] * x[:, 1], -L["sn"] * x[:, 0] + L["c"] * x[:, 1]], -1)
+
+    def obs(self, s, L, cmd, ap, aux):
+        nw = self.body.nw
+        out = [s.vb, s.wb * 0.25, L["g"], (s.q - self.body.default)[:, nw], s.jv * 0.05, ap, L["under"][:, None] * 3]
+        yaw = torch.atan2(L["sn"], L["c"])
+        lows, first = [], None
+        for a in FWD:
+            r = self.ref(aux[:, K], a)
+            p, y = self.world(aux, r)
+            d = y - yaw
+            rv = r["vel"]
+            v = torch.stack([torch.cos(d) * rv[:, 0] - torch.sin(d) * rv[:, 1], torch.sin(d) * rv[:, 0] + torch.cos(d) * rv[:, 1]], -1)
+            e = self.rel(L, (p - s.pos)[:, :2]).clamp(-1.0, 1.0)
+            out += [(r["q"][:, :NJ] - self.body.default)[:, nw], e * 2, (p[:, 2:3] - self.body.stand) * 3, torch.sin(d)[:, None], torch.cos(d)[:, None], v, r["wz"][:, None] * 0.25, r["g"]]
+            if a != FWD[1]:
+                lows.append(r["low"] * 5)
+            if first is None:
+                first = (r["q"][:, :NJ] - s.q)[:, nw]
+        # its own senses again: torque sensors in the motors, load on the wheels
+        return torch.cat(out + [first] + lows + [self.body.torque(s, ap) / self.body.peak0, torch.sigmoid((0.008 - L["low"]) / 0.003)], -1)
+
+    def noise(self, o):
+        return o + (2 * torch.rand_like(o) - 1) * self.nz
+
+    def critic(self, o, s, L, aux):
+        return torch.cat([o, L["clear"].flatten(1).clamp(-0.1, 0.4) * 3, L["r"]["g"] - L["g"]], -1)
+
+    def wm_in(self, s, L, a, ap, ctx):
+        return torch.cat([L["g"], s.vb, s.wb * 0.25, (s.q - self.body.default)[:, self.body.nw], s.jv * 0.05, a, ap, L["under"][:, None], (L["clear"].flatten(1) * 10).clamp(-1.0, 1.5), ctx], -1)
+
+    # ── what it is paid ──
+    def off(self, s, L, aux):
+        r = L["r"]
+        p, y = self.world(aux, r)
+        return r, p, y, torch.sqrt(((p - s.pos)[:, :2] ** 2).sum(-1) + 1e-6), ((r["g"] - L["g"]) ** 2).sum(-1)
+
+    def fallen(self, s, L, aux):
+        r, p, y, d, tilt = self.off(s, L, aux)
+        return (s.pos[:, 2] < 0.42) | (tilt > 0.6) | (d > 1.0)
+
+    def fall_soft(self, s, L, aux):
+        r, p, y, d, tilt = self.off(s, L, aux)
+        a, b, c = torch.sigmoid((0.42 - s.pos[:, 2]) / 0.03), torch.sigmoid((tilt - 0.6) / 0.06), torch.sigmoid((d - 1.0) / 0.04)
+        return 1 - (1 - a) * (1 - b) * (1 - c)
+
+    def reward(self, s0, L0, s, L, a, ap, cmd, aux, fall, parts=False):
+        B = self.body
+        r, p, y, d, tilt = self.off(s, L, aux)
+        q = r["q"][:, :NJ]
+        e2 = (s.q - q) ** 2
+        yaw = torch.atan2(L["sn"], L["c"])
+        # hands, elbows, head and wheels, seen from the pelvis facing its way
+        c, sn = L["c"], L["sn"]
+        u = B.upper(s.q)
+        w = torch.einsum("nij,nfj->nfi", L["R"], torch.cat([u["hand"], u["elbow"], u["head"][:, None]], 1))
+        w = torch.cat([w, L["mid"] - s.pos[:, None]], 1)
+        w = torch.stack([c[:, None] * w[..., 0] + sn[:, None] * w[..., 1], -sn[:, None] * w[..., 0] + c[:, None] * w[..., 1], w[..., 2]], -1)
+        D = ((w - r["pts"].view(-1, 7, 3)) ** 2).sum(-1)
+        v = self.rel(L, mv(L["R"], s.vb)[:, :2])
+        dy = y - yaw
+        rv = r["vel"]
+        vr = torch.stack([torch.cos(dy) * rv[:, 0] - torch.sin(dy) * rv[:, 1], torch.sin(dy) * rv[:, 0] + torch.cos(dy) * rv[:, 1]], -1)
+        low, want = L["low"], r["low"]
+        vc = (L["mid"] - L0["mid"]) / DT
+        on = torch.sigmoid((0.010 - low) / 0.004)
+        side = (vc * L["ax"]).sum(-1)
+        dv = ((s.jv - r["qd"]) ** 2)[:, self.i_arm].mean(-1)
+        tau = B.torque(s, a)
+        T = dict(alive=torch.ones_like(d), arms=torch.exp(-e2[:, self.i_arm].mean(-1) / 0.08), trunk=torch.exp(-e2[:, :2].mean(-1) / 0.04), legs=torch.exp(-e2[:, self.i_leg].mean(-1) / 0.06),
+                 hands=torch.exp(-(D[:, :2].mean(-1) + 0.5 * D[:, 2:4].mean(-1) + 0.5 * D[:, 4]) / 0.03), tall=torch.exp(-(p[:, 2] - s.pos[:, 2]) ** 2 / 0.004), lean=torch.exp(-tilt / 0.04),
+                 face=torch.exp(-(1 - torch.cos(dy)) / 0.06), place=torch.exp(-d ** 2 / 0.06), pace=torch.exp(-((v - vr) ** 2).sum(-1) / 0.15), feet=torch.exp(-((low - want) ** 2).sum(-1) / 0.001 - D[:, 5:].mean(-1) / 0.04),
+                 speed=torch.exp(-dv / 4.0), rate=((a - ap) ** 2).sum(-1), acc=(((s.jv - s0.jv) / DT) ** 2).sum(-1), tau=(tau ** 2).sum(-1), limits=(F.relu(B.slo - s.q) + F.relu(s.q - B.shi)).sum(-1),
+                 slip=(torch.sqrt(side ** 2 + 1e-4) * on).sum(-1), fall=fall)
+        out = DT * sum(W[k] * T[k] for k in T)
+        if not parts:
+            return out
+        self.err = {"arm": torch.rad2deg(e2[:, self.i_arm].mean(-1).sqrt()), "hand": 100 * D[:, :2].mean(-1).sqrt(), "place": 100 * d}
+        return out, T
+
+    def there(self, w):
+        return self.w.aux[:, K].long() >= self.ref.end[self.w.aux[:, K].long()]
+
+    def ghost(self, i):
+        """where robot i should be now, as a frame for a picture"""
+        aux = self.w.aux[i:i + 1]
+        r = self.ref(aux[:, K])
+        p, _ = self.world(aux, r)
+        u = qmul(qyaw(aux[:, OYAW]), r["quat"])
+        return [round(x, 3) for x in torch.cat([p, u, r["q"]], -1)[0].cpu().tolist()]
+
+    def announce(self):
+        return {"dance": {"marks": self.marks, "moves": [[n, round(t * DT, 1)] for n, t in zip(self.ref.names, self.ref.len)]}}
+
+    def name_at(self, row):
+        i = max(j for j, a in enumerate(self.ref.start) if a <= row)
+        return self.ref.names[i], (row - self.ref.start[i]) * DT
+
+    def clip_info(self, w, i):
+        n, t = self.name_at(int(w.aux[i, K]))
+        return {"world": "stage", "move": n, "at": round(t, 2)}
+
+    def board(self, w):
+        return Board(w)
+
+
+class Board:
+    """what the test robots do: 20 seconds from anywhere in the moves, always with the policy of the moment"""
+
+    def __init__(self, w):
+        self.tests, self.sum, self.k = collections.deque(maxlen=max(256, w.nt)), collections.defaultdict(float), 0
+
+    def step(self, w, rew, done, T):
+        nt = w.nt
+        for k in ("arm", "hand", "place"):
+            self.sum[k] = self.sum[k] + w.task.err[k][:nt].mean()
+        self.sum["rew"] = self.sum["rew"] + rew[nt:].mean()
+        self.k += 1
+        i = done[:nt].nonzero().flatten()
+        for ok, st in zip((w.there[i] | (w.steps[i] >= w.limit[i])).tolist(), w.steps[i].tolist()):
+            self.tests.append((ok, st))
+
+    def row(self, w):
+        g = {a: float(b) / max(1, self.k) for a, b in self.sum.items()}
+        self.sum, self.k = collections.defaultdict(float), 0
+        t = list(self.tests)
+        fin = 100 * sum(1 for x in t if x[0]) / max(1, len(t))
+        r = {"finish_pct": round(fin, 1), "tests": len(t), "reward": round(g.get("rew", 0) / DT, 3), "joint_deg": round(g.get("arm", 0), 1), "hand_cm": round(g.get("hand", 0), 1), "place_cm": round(g.get("place", 0), 1)}
+        return r, ((round(fin - 1.5 * r["hand_cm"], 2),) if len(t) >= 64 else None)
+
+    def words(self, r):
+        return "%.0f%% keep dancing · hands within %.0f cm" % (r["finish_pct"], r["hand_cm"])
+
+
+def library(files, body, before=None, after=None):
+    """(moves for training, the show, its marks)"""
+    L = unpack(files)
+    seq, marks = show(L, body.default_all.cpu(), body.stand, body, before, after)
+    return L, seq, marks
+
+
+def button_place(seq):
+    """where the red button stands in the show: under the palm of the robot as it is asked to press (x, y, z), and the beats of the button and of midnight"""
+    i = int(132 * BEAT * 50)
+    a = float(yaw_of(seq.u[i:i + 1])[0])
+    c, s = math.cos(a), math.sin(a)
+    x, y, z = [float(v) for v in seq.p[i]]
+    return {"x": round(x + c * BUTTON[0] - s * BUTTON[1], 3), "y": round(y + s * BUTTON[0] + c * BUTTON[1], 3), "z": round(z + BUTTON[2], 3), "yaw": round(a, 3), "beat": 132, "midnight": 144}
+
+
+def mixes(L, home, z, k=4, beats=96, seed=5):
+    """other shows, drawn at random: so that any play list can be danced, not only the one of the night"""
+    import random
+    r, out = random.Random(seed), []
+    names = [n + e for n in L for e in ("", "-mirror")] + ["ride", "skate", "spin", "carve", "carve"]
+    for i in range(k):
+        seq, _ = chain(playlist(L, home, z, ", ".join("%s:%d" % (n, r.choice((8, 8, 12))) for n in r.sample(names, 14)), beats))
+        out.append(("mix-%d" % (i + 1), seq))
+    return out
+
+
+def task(files, only=None, before=None, after=None, plan=None):
+    """plan: a play list to dance instead of the show"""
+    import atlas_body as A
+    m, home = A.build(files)
+    B = A.Body(m, home, torch.device("cpu"))
+    h, z = B.default_all, B.stand
+    if plan:
+        L = unpack(files)
+        seq, marks = chain([("Ready", hold(h, 2 * BEAT + OVER, z), 0, 2)] + playlist(L, h, z, plan))
+        return DanceTask([("show", seq)], marks)
+    L, seq, marks = library(files, B, before, after)
+    moves = [("show", seq), ("show-mirror", mirror(seq))]
+    clips = [(n, c) for n, c in L.items() if only is None or n in only]
+    moves += [("skate", skate(h, z, 16, speed=1.3)), ("skate-turn", skate(h, z, 16, speed=0.9, turn=0.7)), ("skate-slow", skate(h, z, 12, speed=0.4))]
+    moves += [("race-%d" % i, race(h, z, i)) for i in range(1, 5)]          # (it keeps on skating while it learns to dance)
+    moves += [("carve", carve(h, z, [(1.0, 0.0, 0.0, (0, 0, 0))] + [(2.0, 1.8, 1.1 if i % 2 else -1.1, (0, 0, 0)) for i in range(6)] + [(1.5, 0.0, 0.0, (0, 0, 0))]))]
+    moves += clips + [(n + "-mirror", mirror(c)) for n, c in clips] + mixes(L, h, z)
+    return DanceTask(moves, marks)
+
+
+def school(files):
+    """the skating school: fast tracks with curves, before any dance. Here it learns to be at ease on its wheels: to lean, to push off, to glide"""
+    import atlas_body as A
+    m, home = A.build(files)
+    B = A.Body(m, home, torch.device("cpu"))
+    h, z = B.default_all, B.stand
+    moves = [("fast track %d" % i, race(h, z, 100 + i, top=2.2 if i < 4 else 2.7)) for i in range(16)]
+    moves += [("strokes", skate(h, z, 16, speed=1.3)), ("strokes, slow", skate(h, z, 12, speed=0.5)), ("strokes in a curve", skate(h, z, 16, speed=1.1, turn=0.6))]
+    for way in ("circle", "eight"):
+        v, w = path(way, 500)
+        moves += [("skating a " + way, race_skate(h, z, v, w)), ("skating a %s, mirrored" % way, race_skate(h, z, v, -w))]
+    moves += [("stand", hold(h, 6.0, z))]
+    T = DanceTask(moves)
+    T.school = True
+    return T

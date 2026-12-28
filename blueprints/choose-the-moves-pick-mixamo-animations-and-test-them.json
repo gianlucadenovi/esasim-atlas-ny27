@@ -1,0 +1,95 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 320
+    },
+    "name": "Choose the moves: pick Mixamo animations and test them",
+    "description": "Preview every captured movement on Atlas, put a dance together, and test in simulation whether Atlas can dance it. Needs the policy of flow 3.",
+    "published_version": 0,
+    "updated": "2026-12-28 17:24:41",
+    "graph": {
+        "nodes": [
+            {
+                "id": "files",
+                "type": "project-assets",
+                "x": -420,
+                "y": 0,
+                "params": {
+                    "files": "lib/*.py, atlas_wheels_477440330.xml, motions/*.json"
+                },
+                "title": "Atlas, movements and library"
+            },
+            {
+                "id": "policy",
+                "type": "project-assets",
+                "x": -420,
+                "y": 200,
+                "params": {
+                    "files": "policies/dance/*.pt"
+                },
+                "title": "What it learned in flow 3"
+            },
+            {
+                "id": "test",
+                "type": "ws-atlas-ny27-perform",
+                "x": 0,
+                "y": 60,
+                "params": {
+                    "before": "",
+                    "after": "",
+                    "plan": "hiphop3:24, ride:16, skate:16, hiphop5:16",
+                    "seed": 2027,
+                    "backend": "NVIDIA"
+                },
+                "title": "Dance the chosen moves, in simulation"
+            },
+            {
+                "id": "moves",
+                "type": "ws-atlas-ny27-moves",
+                "x": 460,
+                "y": 60,
+                "params": [],
+                "title": "Choose the moves"
+            }
+        ],
+        "edges": [
+            {
+                "id": "files.files>test.files",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "test",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "policy.files>test.policy",
+                "from": {
+                    "node": "policy",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "test",
+                    "port": "policy"
+                }
+            },
+            {
+                "id": "test.results>moves.results",
+                "from": {
+                    "node": "test",
+                    "port": "results"
+                },
+                "to": {
+                    "node": "moves",
+                    "port": "results"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}
