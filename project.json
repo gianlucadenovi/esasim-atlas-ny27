@@ -50,7 +50,7 @@
         {
             "name": "6 · THE FILM: 4K, wide and for phones",
             "file": "blueprints/6-the-film-4k-wide-and-for-phones.json",
-            "published_version": 5,
+            "published_version": 6,
             "nodes": 5
         },
         {
@@ -75,6 +75,12 @@
             "name": "Lab · Fetch a training's safety copy",
             "file": "blueprints/lab-fetch-a-training-s-safety-copy.json",
             "published_version": 4,
+            "nodes": 1
+        },
+        {
+            "name": "Lab · Look at the finished film",
+            "file": "blueprints/lab-look-at-the-finished-film.json",
+            "published_version": 2,
             "nodes": 1
         },
         {
@@ -154,7 +160,7 @@
         },
         {
             "id": "ws-atlas-ny27-film",
-            "version": 6,
+            "version": 8,
             "name": "Atlas NY27 · Film"
         },
         {
@@ -186,6 +192,11 @@
             "id": "ws-atlas-ny27-fetch-safety-copy",
             "version": 1,
             "name": "Atlas NY27 · Fetch safety copy"
+        },
+        {
+            "id": "ws-atlas-ny27-look-at-a-film",
+            "version": 3,
+            "name": "Atlas NY27 · Look at a film"
         },
         {
             "id": "ws-music-apart-drums-bass-guitar",

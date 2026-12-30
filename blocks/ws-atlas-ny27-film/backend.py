@@ -1,5 +1,5 @@
 # ── EsaSim block ──────────────────────────────────────────────────────
-# Atlas NY27 · Film (ws-atlas-ny27-film) · version 6 · worker block, Python: def run(ctx)
+# Atlas NY27 · Film (ws-atlas-ny27-film) · version 8 · worker block, Python: def run(ctx)
 # Films the recorded show frame by frame in 4K: every frame is the mean of dozens of pictures, with motion blur, depth of field and soft shadows. Then cuts the film, wide or tall.
 # Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 # Saved: 2026-12-30
@@ -82,7 +82,7 @@ def run(ctx):
     home = os.path.join(os.path.expanduser("~"), ".cache", "esasim", "cache", "atlas-film", "takes", "%s-%dx%d-%d" % (h.hexdigest()[:12], W, H, n))
     os.makedirs(home, exist_ok=True)
     alias = {"set-atlas.gz": "set-atlas-50.gz", "GLTFLoader.js": "GLTFLoader.js"}
-    jobs, done, st = queue.Queue(), threading.Event(), {"t": time.time(), "last": 0, "k": 0, "err": None, "enc": None, "ready": None, "lens": 0, "beat": time.time()}
+    done, st = threading.Event(), {"jobs": queue.Queue(), "br": None, "prof": None, "opened": 0, "t": time.time(), "last": 0, "k": 0, "err": None, "enc": None, "ready": None, "lens": 0, "beat": time.time()}
     lock = threading.Condition()
 
     class S(http.server.BaseHTTPRequestHandler):
@@ -103,7 +103,7 @@ def run(ctx):
             k = self.path.split("?")[0].rsplit("/", 1)[-1]
             if k == "next":
                 st["beat"] = time.time()
-                return self.send(200, json.dumps(jobs.get()).encode(), "application/json")
+                return self.send(200, json.dumps(st["jobs"].get()).encode(), "application/json")
             f = src.get(alias.get(k, k))
             if not f:
                 return self.send(404)
@@ -132,33 +132,79 @@ def run(ctx):
     srv.daemon_threads = True
     srv.handle_error = lambda *a: None                            # the browser goes away at the end: nothing to say about it
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    prof = tempfile.mkdtemp(prefix="atlasfilm")
     exe = browser()
-    cmd = [exe, "--headless=new", "--user-data-dir=" + prof, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--force-device-scale-factor=1", "--window-size=1280,900", "--ignore-gpu-blocklist",
+    cmd = [exe, "--headless=new", "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--force-device-scale-factor=1", "--window-size=1280,900", "--ignore-gpu-blocklist",
            "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-gpu-watchdog", "--force_high_performance_gpu", "--disable-features=msEdgeSidebarV2"]
     cmd += ["--use-angle=d3d11"] if os.name == "nt" else ["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
     cmd += ["http://127.0.0.1:%d/film.html?drive=1&w=%d&h=%d&n=%d&fps=%d" % (srv.server_address[1], W, H, n, FPS)]
     ctx.log(os.path.basename(exe) + " draws the film")
     ctx.progress(1, "Opening the set")
-    br = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-    def frame(f, n=None, c=0):
+    def shut():
+        if st["br"]:
+            if os.name == "nt":                                   # with its helper processes: one of them may be the one that hangs
+                subprocess.run(["taskkill", "/F", "/T", "/PID", str(st["br"].pid)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            try:
+                st["br"].kill()
+                st["br"].wait(20)
+            except Exception:
+                pass
+            time.sleep(1)
+            shutil.rmtree(st["prof"], ignore_errors=True)
+        st["br"] = None
+
+    def launch():
+        """a new browser, with a queue of its own: what the one before still waits for is not taken from this one"""
+        shut()
+        done.clear()
+        st.update(jobs=queue.Queue(), err=None, ready=None, got=None, prof=tempfile.mkdtemp(prefix="atlasfilm"), fresh=True)
+        st["br"] = subprocess.Popen(cmd[:1] + ["--user-data-dir=" + st["prof"]] + cmd[1:], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if not done.wait(300):
+            raise RuntimeError("The browser did not open the set in five minutes")
+        if st["err"]:
+            raise RuntimeError(st["err"])
+
+    def ask(f, n, c):
         with lock:
             st["got"] = None
-            jobs.put({"f": f, "n": n or 0, "c": c})
-            t = time.time()
-            while not st["got"]:
+            st["jobs"].put({"f": f, "n": n or 0, "c": c})
+            t, most = time.time(), 300 if st["fresh"] else 120
+            while not st["got"] or st["got"][0] != f:
                 lock.wait(5)
                 if st["err"]:
-                    raise RuntimeError("The browser stopped: " + st["err"])
-                if br.poll() is not None:
-                    raise RuntimeError("The browser closed by itself (code %s)" % br.returncode)
-                if time.time() - t > 600:
-                    raise RuntimeError("Frame %d took more than ten minutes" % f)
+                    raise RuntimeError("the browser stopped: " + st["err"])
+                if st["br"].poll() is not None:
+                    raise RuntimeError("the browser closed by itself (code %s)" % st["br"].returncode)
+                if time.time() - t > most:
+                    raise RuntimeError("no answer for %d seconds" % most)
             b = st["got"][1]
         if len(b) != W * H * 4:
-            raise RuntimeError("Frame %d has %d bytes" % (f, len(b)))
+            raise RuntimeError("%d bytes" % len(b))
+        st["fresh"] = False
         return b
+
+    def frame(f, n=None, c=0):
+        for k in range(5):
+            try:
+                if not st["br"]:
+                    launch()
+                return ask(f, n, c)
+            except RuntimeError as e:
+                why = str(e)
+                ctx.log("Frame %d: %s. A new browser goes on from here (%d of 5)." % (f, why, k + 1))
+                shut()
+                time.sleep(3 + 10 * k)
+        raise RuntimeError("Frame %d could not be drawn: %s" % (f, why))
+
+    def sound(v, frames):
+        """nothing when a piece can be read to its last frame; else what is wrong with it (asked three times: the fault may be the reading)"""
+        for k in range(3):
+            q = subprocess.run([ff, "-v", "error", "-i", v, "-map", "0:v", "-f", "null", "-progress", "pipe:1", "-"], capture_output=True, text=True, errors="replace")
+            n = [int(x[6:]) for x in q.stdout.splitlines() if x.startswith("frame=")]
+            if not q.returncode and not q.stderr.strip() and n and n[-1] == frames:
+                return ""
+            time.sleep(1)
+        return ("%s frames; code %s; " % (n[-1] if n else 0, q.returncode) + q.stderr.strip())[:200]
 
     def show(b, f, i, total, secs):
         im = Image.frombuffer("RGBA", (W, H), b, "raw", "RGBA", 0, -1).convert("RGB")
@@ -171,10 +217,7 @@ def run(ctx):
         ctx.telemetry("render", {"image": "data:image/jpeg;base64," + base64.b64encode(o.getvalue()).decode(), "label": "%.1f s of the show" % (f / FPS), "i": i, "of": total, "secs": round(secs, 1)})
 
     try:
-        if not done.wait(300):
-            raise RuntimeError("The browser did not open the set in five minutes")
-        if st["err"]:
-            raise RuntimeError(st["err"])
+        launch()
         NF = int(st["ready"]["frames"])
         a, z = int(float(p.get("from_s") or 0) * FPS), int(float(p.get("to_s") or 0) * FPS) or NF
         z = min(z, NF)
@@ -193,6 +236,15 @@ def run(ctx):
         pieces = [(s, min(s + PIECE, NF)) for s in range(0, NF, PIECE) if s < z and s + PIECE > a]
         path = lambda s: os.path.join(home, "p%05d.mp4" % s)          # noqa: E731
         total = sum(e - s for s, e in pieces)
+        for s, e in pieces:                                       # the pieces kept from before: whole, and readable to the last frame?
+            if os.path.exists(path(s)) and not os.path.exists(path(s) + ".ok"):
+                ctx.progress(2, "Checking the frames drawn before, %.0f s" % (s / FPS))
+                bad = sound(path(s), e - s)
+                if bad:
+                    ctx.log("The piece from frame %d is damaged (%s): it is drawn again" % (s, bad))
+                    os.remove(path(s))
+                else:
+                    open(path(s) + ".ok", "w").close()
         have = sum(e - s for s, e in pieces if os.path.exists(path(s)))
         ctx.log("%d frames of %d x %d, %d pictures each; %d are done already" % (total, W, H, n, have))
         k, t0, last = 0, time.time(), 0
@@ -200,32 +252,43 @@ def run(ctx):
             if os.path.exists(path(s)):
                 continue
             tmp = path(s) + ".tmp.mp4"
-            enc = subprocess.Popen([ff, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", "%dx%d" % (W, H), "-r", str(FPS), "-i", "-", "-vf", "vflip,scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "fast", "-crf", "12", "-pix_fmt", "yuv420p",
-                                    "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", tmp], stdin=subprocess.PIPE)
-            try:
-                for f in range(s, e):
-                    b = frame(f)
-                    enc.stdin.write(b)
-                    k += 1
-                    if time.time() - last > 5:
-                        last = time.time()
-                        r = (last - t0) / k
-                        left = (total - have - k) * r
-                        show(b, f, have + k, total, r)
-                        ctx.progress(2 + 90 * (have + k) / total, "Frame %d of %d, %.2f s each, about %d h %02d min left" % (have + k, total, r, left // 3600, left % 3600 // 60))
-            finally:
-                enc.stdin.close()
-                enc.wait()
-            if enc.returncode:
-                raise RuntimeError("ffmpeg could not write the frames")
+            k0 = k
+            for again in range(4):
+                enc = subprocess.Popen([ff, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", "%dx%d" % (W, H), "-r", str(FPS), "-i", "-", "-vf", "vflip,scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "fast", "-crf", "12", "-pix_fmt", "yuv420p",
+                                        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", tmp], stdin=subprocess.PIPE)
+                try:
+                    for f in range(s, e):
+                        b = frame(f)
+                        enc.stdin.write(b)
+                        k += 1
+                        if time.time() - last > 5:
+                            last = time.time()
+                            r = (last - t0) / k
+                            left = (total - have - k) * r
+                            show(b, f, have + k, total, r)
+                            ctx.progress(2 + 90 * (have + k) / total, "Frame %d of %d, %.2f s each, about %d h %02d min left" % (have + k, total, r, left // 3600, left % 3600 // 60))
+                except OSError as x:                              # the encoder went away
+                    ctx.log("The encoder stopped at frame %d: %s" % (f, x))
+                finally:
+                    try:
+                        enc.stdin.close()
+                    except OSError:
+                        pass
+                    enc.wait()
+                bad = "ffmpeg: code %s" % enc.returncode if enc.returncode else sound(tmp, e - s)
+                if not bad:
+                    break
+                k = k0
+                ctx.log("The piece from frame %d came out damaged (%s): once more" % (s, bad))
+            else:
+                raise RuntimeError("The piece from frame %d could not be written: %s" % (s, bad))
             os.replace(tmp, path(s))
+            open(path(s) + ".ok", "w").close()
     finally:
-        jobs.put({"f": -1})
+        st["jobs"].put({"f": -1})
         time.sleep(0.5)
-        br.kill()
+        shut()
         srv.shutdown()
-        time.sleep(1)
-        shutil.rmtree(prof, ignore_errors=True)
 
     # ── the cut ──
     ctx.progress(93, "Cutting the film")

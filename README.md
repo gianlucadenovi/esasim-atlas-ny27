@@ -164,11 +164,12 @@ An [EsaSim](https://esacode.com/) project of the workspace Gianluca De Novi's wo
 - [4 · TEST the dance: every move, and when things go wrong](blueprints/4-test-the-dance-every-move-and-when-things-go-wrong.json) · 4 blocks
 - [4 · TRAIN the dance: copy captured movements while skating](blueprints/4-train-the-dance-copy-captured-movements-while-skating.json) · 5 blocks · version 4
 - [5 · THE SHOW: Atlas and the red button](blueprints/5-the-show-atlas-and-the-red-button.json) · 4 blocks
-- [6 · THE FILM: 4K, wide and for phones](blueprints/6-the-film-4k-wide-and-for-phones.json) · 5 blocks · version 5
+- [6 · THE FILM: 4K, wide and for phones](blueprints/6-the-film-4k-wide-and-for-phones.json) · 5 blocks · version 6
 - [Choose the moves: pick Mixamo animations and test them](blueprints/choose-the-moves-pick-mixamo-animations-and-test-them.json) · 4 blocks
 - [Lab · Can the V100 make the music](blueprints/lab-can-the-v100-make-the-music.json) · 1 block · version 1
 - [Lab · Compose the show's music](blueprints/lab-compose-the-show-s-music.json) · 8 blocks · version 5
 - [Lab · Fetch a training's safety copy](blueprints/lab-fetch-a-training-s-safety-copy.json) · 1 block · version 4
+- [Lab · Look at the finished film](blueprints/lab-look-at-the-finished-film.json) · 1 block · version 2
 - [Lab · Music: choose the style (six auditions)](blueprints/lab-music-choose-the-style-six-auditions.json) · 12 blocks · version 1
 - [Lab · Music apart, to arrange the soundtrack](blueprints/lab-music-apart-to-arrange-the-soundtrack.json) · 2 blocks · version 1
 - [Lab · The long soundtrack: hall, blue room, rooftop](blueprints/lab-the-long-soundtrack-hall-blue-room-rooftop.json) · 6 blocks · version 1
@@ -185,13 +186,14 @@ An [EsaSim](https://esacode.com/) project of the workspace Gianluca De Novi's wo
 - [Atlas NY27 · Test](blocks/ws-atlas-ny27-test) · version 1
 - [Atlas NY27 · The show in 3D](blocks/ws-atlas-ny27-warehouse-walk) · version 15
 - [Atlas NY27 · Perform](blocks/ws-atlas-ny27-perform) · version 3
-- [Atlas NY27 · Film](blocks/ws-atlas-ny27-film) · version 6
+- [Atlas NY27 · Film](blocks/ws-atlas-ny27-film) · version 8
 - [Atlas NY27 · Moves](blocks/ws-atlas-ny27-moves) · version 1
 - [Atlas NY27 · Card probe](blocks/ws-atlas-ny27-card-probe) · version 1
 - [Text to music](blocks/ws-text-to-music) · version 50
 - [Music takes · listen, rate, download](blocks/ws-music-takes-listen-rate-download) · version 15
 - [Atlas NY27 · Soundtrack](blocks/ws-atlas-ny27-soundtrack) · version 1
 - [Atlas NY27 · Fetch safety copy](blocks/ws-atlas-ny27-fetch-safety-copy) · version 1
+- [Atlas NY27 · Look at a film](blocks/ws-atlas-ny27-look-at-a-film) · version 3
 - [Music apart: drums, bass, guitar](blocks/ws-music-apart-drums-bass-guitar) · version 1
 - [Music: go on from a take](blocks/ws-music-go-on-from-a-take) · version 1
 

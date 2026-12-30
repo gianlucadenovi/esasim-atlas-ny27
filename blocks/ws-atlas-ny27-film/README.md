@@ -2,13 +2,13 @@
 
 Films the recorded show frame by frame in 4K: every frame is the mean of dozens of pictures, with motion blur, depth of field and soft shadows. Then cuts the film, wide or tall.
 
-Needs Chrome or Edge on the worker (every Windows PC has Edge) and its graphics card. The frames are kept in the worker's cache in pieces of ten seconds: a run that stops goes on where it was. Only these seconds: a list such as 5, 30.5, 126 gives just those pictures, for a quick look; c218 gives the cover's camera at second 218. Wire the wide film into After on the tall one to draw them one after the other.
+Needs Chrome or Edge on the worker (every Windows PC has Edge) and its graphics card. The frames are kept in the worker's cache in pieces of ten seconds, each read back to be sure it is whole: a run that stops goes on where it was, and a browser that freezes is replaced by a new one. Only these seconds: a list such as 5, 30.5, 126 gives just those pictures, for a quick look; c218 gives the cover's camera at second 218. Wire the wide film into After on the tall one to draw them one after the other.
 
 An [EsaSim](https://esacode.com/) blueprint block: it runs on a worker, in Python (`backend.py`, `def run(ctx)`).
 
 | | |
 |---|---|
-| Block | `ws-atlas-ny27-film` · version 6 |
+| Block | `ws-atlas-ny27-film` · version 8 |
 | Workspace | Gianluca De Novi's workspace |
 | Author | Gianluca De Novi |
 | Runs on | NVIDIA GPU |

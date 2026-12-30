@@ -1,0 +1,52 @@
+{
+    "id": "ws-atlas-ny27-look-at-a-film",
+    "version": "1",
+    "name": "Atlas NY27 · Look at a film",
+    "category": "Robotics",
+    "icon": "eye",
+    "side": "backend",
+    "customizable": true,
+    "summary": "A small copy of a finished film and one picture every five seconds, to check it from afar; or full-size pictures at the seconds you name.",
+    "help": "Folder: where the worker keeps the run's results. Film: the file's name.",
+    "inputs": [],
+    "outputs": [
+        {
+            "id": "files",
+            "label": "Preview and pictures",
+            "type": "files",
+            "formats": [
+                "mp4",
+                "jpg"
+            ]
+        }
+    ],
+    "params": [
+        {
+            "key": "folder",
+            "label": "Folder",
+            "type": "text",
+            "default": "C:\\EsaSim\\worker1\\data\\jobs"
+        },
+        {
+            "key": "film",
+            "label": "Film",
+            "type": "text",
+            "default": "Atlas NY27 wide HD.mp4"
+        },
+        {
+            "key": "seconds",
+            "label": "Only full-size pictures at these seconds",
+            "type": "text",
+            "default": ""
+        }
+    ],
+    "hardware": [
+        "cpu"
+    ],
+    "packages": [
+        "imageio-ffmpeg"
+    ],
+    "esasim": {
+        "version": 3
+    }
+}
