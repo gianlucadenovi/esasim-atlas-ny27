@@ -1177,8 +1177,8 @@
         },
         {
             "path": "cinema/atlas_cut.py",
-            "size": 7291,
-            "sha256": "eb55043414f85deda35b7129a5313f732168d4e754d3ec3b350c9b70b4b11385",
+            "size": 7557,
+            "sha256": "5543c75f232648af5e85f0f09727ba66c4fd72254597946c05e3eeabec303cd7",
             "zip": "assets/cinema/atlas_cut.py",
             "in": "repo"
         },
@@ -1219,22 +1219,22 @@
         },
         {
             "path": "cinema/film-sound.m4a.part0",
-            "size": 3700000,
-            "sha256": "80b03c3aee3dbbacc12e6d9ea952054320e177f7daa8b42d86e7816964867dff",
+            "size": 3650000,
+            "sha256": "1c75edde7ffc9350ae5a68480ff4e834aaefa8f138a9871acad3857bcde68147",
             "zip": "assets/cinema/film-sound.m4a.part0",
             "in": "repo"
         },
         {
             "path": "cinema/film-sound.m4a.part1",
-            "size": 3700000,
-            "sha256": "7cd3d2bebd57f7b9a105bb18d59ca8941aa056ea058a7aac6aeab976ecac9668",
+            "size": 3650000,
+            "sha256": "9f92b15e04cc15f84ef3cb8cb6053a2858fd71f89a892a5067cc104d313a49d8",
             "zip": "assets/cinema/film-sound.m4a.part1",
             "in": "repo"
         },
         {
             "path": "cinema/film-sound.m4a.part2",
-            "size": 2743531,
-            "sha256": "4349c12334055bf1698933c04e9fcf72f7bcb3e97c45271633de5f7bd8646ba2",
+            "size": 3026508,
+            "sha256": "02e4adb2ee3fa744cd19bec92e6f1d833e368b83982c074cea69e05b22c3cec6",
             "zip": "assets/cinema/film-sound.m4a.part2",
             "in": "repo"
         },
@@ -1257,6 +1257,20 @@
             "size": 510336,
             "sha256": "d8590be385183c321b7725cd2aa42253a6f8b51ce582611558408f0459c3d8ec",
             "zip": "assets/cinema/set-atlas-50.gz",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/sub_t.mp4",
+            "size": 1575819,
+            "sha256": "2c0cdae4065e62ab8b1f2b5d8e2cc5fcc7b227a14f8e987de8e9cecbb89c5a95",
+            "zip": "assets/cinema/sub_t.mp4",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/sub_w.mp4",
+            "size": 1434137,
+            "sha256": "8c5d06e31b884d4a23d277fee6735cb988bbf2c1bfd9c7bf027465483f773311",
+            "zip": "assets/cinema/sub_w.mp4",
             "in": "repo"
         },
         {
@@ -2702,5 +2716,5 @@
             "in": "repo"
         }
     ],
-    "saved": "2026-12-30T15:16:14+00:00"
+    "saved": "2026-12-30T15:26:25+00:00"
 }

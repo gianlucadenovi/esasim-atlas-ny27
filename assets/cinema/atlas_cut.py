@@ -2,7 +2,7 @@
 import os
 import subprocess
 
-COVER, CARDS_IN, CARDS_OUT, CLOSING = 3.6, (("1_not_an_animation", 9.0), ("2_tribute", 6.0)), (("3_wishes", 5.5), ("4_live", 6.5), ("5_creditsc", 9.0)), 10.0
+COVER, CARDS_IN, CARDS_OUT, SUB, CREDITS, CLOSING = 3.6, (("1_not_an_animation", 9.0), ("2_tribute", 6.0)), (("3_wishes", 5.5), ("4_live", 6.5)), 5.5, (("5_creditsc", 9.0),), 10.0
 
 
 def cut(ctx, ff, lst, W, H, FPS, NF, src, home):
@@ -34,10 +34,12 @@ def cut(ctx, ff, lst, W, H, FPS, NF, src, home):
         if q.wait():
             raise RuntimeError("The cards could not be written")
 
-    a, z = os.path.join(home, "in.mp4"), os.path.join(home, "out.mp4")
+    a, z, y = os.path.join(home, "in.mp4"), os.path.join(home, "out.mp4"), os.path.join(home, "credits.mp4")
     ctx.progress(93, "The titles")
     cards(a, (("0_cover", COVER),) + CARDS_IN, True)
     cards(z, CARDS_OUT)
+    cards(y, CREDITS)
+    sub = src["sub_t.mp4" if H > W else "sub_w.mp4"]                 # like, subscribe, bell: a small animation
     def whole(name):                                                # large files come in parts: name.part0, name.part1 ...
         o = os.path.join(home, name)
         with open(o, "wb") as w:
@@ -53,8 +55,8 @@ def cut(ctx, ff, lst, W, H, FPS, NF, src, home):
     clip = whole("closing_t.mp4" if H > W else "closing_w.mp4")
     # Every part of the film is written on its own, read back to its last frame, and written again if anything is wrong with it; then they are joined without touching them.
     pieces = [l.split("'")[1] for l in open(lst) if "'" in l]
-    n_in, n_out, n_clip = [sum(int(round(s * FPS)) for _, s in L) for L in (((0, COVER),) + CARDS_IN, CARDS_OUT, ((0, CLOSING),))]
-    parts = [(a, n_in, "")] + [(p, min(300, NF - 300 * j), "") for j, p in enumerate(pieces)] + [(z, n_out, ""), (clip, n_clip, "trim=0:%.2f,setpts=PTS-STARTPTS," % CLOSING)]
+    n_in, n_out, n_sub, n_cred, n_clip = [sum(int(round(s * FPS)) for _, s in L) for L in (((0, COVER),) + CARDS_IN, CARDS_OUT, ((0, SUB),), CREDITS, ((0, CLOSING),))]
+    parts = [(a, n_in, "")] + [(p, min(300, NF - 300 * j), "") for j, p in enumerate(pieces)] + [(z, n_out, ""), (sub, n_sub, ""), (y, n_cred, ""), (clip, n_clip, "trim=0:%.2f,setpts=PTS-STARTPTS," % CLOSING)]
 
     def run(cmd):
         return subprocess.run([ff, "-v", "error"] + cmd, capture_output=True, text=True, errors="replace")

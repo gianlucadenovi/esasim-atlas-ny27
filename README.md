@@ -12,6 +12,8 @@
 
 ![type](https://img.shields.io/badge/type-robot%20learning%20%26%20film-blue) ![language](https://img.shields.io/badge/language-Python%20%C2%B7%20JavaScript-3776AB) ![runs on](https://img.shields.io/badge/runs%20on-NVIDIA%20GPU%20%7C%20browser-6f42c1) ![method](https://img.shields.io/badge/method-SuperMimic-2e7d32) ![physics](https://img.shields.io/badge/physics-MuJoCo-orange) [![made with](https://img.shields.io/badge/made%20with-EsaSim-0b7285)](https://esacode.com/)
 
+**[Watch the film on YouTube](https://www.youtube.com/watch?v=nLaxmxm6ztw)**
+
 **A tribute to the tremendous work done at Boston Dynamics.** Independent project, not made or endorsed by them.
 
 </div>
@@ -95,7 +97,7 @@ The policy of the show, on 256 test robots during its last training on an RTX 30
 
 Those tests are short dances. The whole show is much harder: more than 12,000 decisions in a row, with no second chance. In a last test, 64 robots started it: **50 of 64 danced all 252 seconds without a fall** (78%). Nine of the other fourteen fell at the same moment, in one house step on the rooftop. The film shows a take that made it, from the first second to the last.
 
-The dance was trained for about 35 hours in all, over several sessions, on that one card.
+The dance was trained for about four hours in all, after about an hour of skating, on that one card.
 
 ## The film
 
@@ -263,6 +265,6 @@ The files the project's views draw with (3D models, textures, sounds), in [asset
 - [atlas_wheels__l_index_distal__black_477440330.obj](assets/atlas_wheels__l_index_distal__black_477440330.obj) · 44 KB
 - [atlas_wheels__l_index_distal__collision_477440330.stl](assets/atlas_wheels__l_index_distal__collision_477440330.stl) · 7.3 KB
 - [atlas_wheels__l_index_proximal__black_477440330.obj](assets/atlas_wheels__l_index_proximal__black_477440330.obj) · 38 KB
-- and 325 more
+- and 327 more
 
 Keys pasted in blocks (secret settings) are not saved here, nor are the team and the results of runs.
