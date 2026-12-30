@@ -32,6 +32,17 @@ def strokes(n,len_,w,bend,alpha,seg=14):
             c.translate(x,y); c.move_to(*P[0]); [c.line_to(*p) for p in P[1:]]; c.set_line_width(ww); c.set_source_rgba(1,1,1,al); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke()
         wrap(c,x,y,L+10,d)
     s.flush(); return arr(s)
+def logo(c,h):
+    """EsaSim's mark (the hexagon of textures/esacode-logo.png), h high around the origin"""
+    c.save(); c.scale(h/512,h/512); c.translate(-224.5,-256); c.set_line_width(37); c.set_line_join(cairo.LINE_JOIN_ROUND)
+    for i in range(6): a=math.pi/6+i*math.pi/3; (c.line_to if i else c.move_to)(224.5+237.9*math.cos(a),256+237.9*math.sin(a))
+    c.close_path(); c.stroke()
+    for x,y,w in ((78,160,137),(234,160,138),(78,232,137),(234,232,82),(78,304,137),(234,304,138)):
+        r,g=10,49; c.new_sub_path(); [c.arc(X,Y,r,A,A+math.pi/2) for X,Y,A in ((x+w-r,y+r,-math.pi/2),(x+w-r,y+g-r,0),(x+r,y+g-r,math.pi/2),(x+r,y+r,math.pi))]; c.close_path(); c.fill()
+    c.restore()
+def mark(c,h,size):
+    """the mark; its top points to -x of the world, so that it reads from where most cameras stand"""
+    c.save(); c.rotate(-math.pi/2); logo(c,h); c.restore()
 def concrete():                                                        # 5 m
     big,mid,fine,grain=fbm(1,8,2.2),fbm(6,60,2.0),fbm(60,400,1.6),fbm(300,1000,.6)
     base=.40+.030*big+.024*mid+.014*fine+.016*grain
@@ -142,11 +153,10 @@ def helipad():                                                          # one pi
     px=N/19.4; g,m,b,l=fbm(700,2000,.5),fbm(40,700,1.4),fbm(4,40,2.0),fbm(1,6,2.4)
     base=.115+.010*g+.012*m+.012*b+.010*l; a=np.stack([base*1.0,base*1.0,base*.985],-1)
     agg=(R.random((N,N))>.985).astype(f32); agg=cv2.GaussianBlur(agg,(0,0),.8)*3; a+=(agg*.05)[...,None]
-    # paint: circle, H, a ring of dashes, touchdown marks, letters
+    # paint: circle, EsaSim's mark, a ring of dashes, touchdown marks, letters
     s=cairo.ImageSurface(cairo.FORMAT_A8,N,N); y=cairo.ImageSurface(cairo.FORMAT_A8,N,N); c=cairo.Context(s); c.translate(N/2,N/2); c.scale(px,px); c.set_source_rgba(1,1,1,1)
     c.set_line_width(.40); c.arc(0,0,7.5,0,7); c.stroke(); w=.42
-    for x in (-1.5,1.5): c.rectangle(x-w/2,-2.4,w,4.8); c.fill()
-    c.rectangle(-1.5,-w/2,3,w); c.fill()
+    mark(c,5.6,0)
     c2=cairo.Context(y); c2.translate(N/2,N/2); c2.scale(px,px); c2.set_source_rgba(1,1,1,1); c2.set_line_width(.28); c2.arc(0,0,4.7,0,7); c2.stroke()
     for k in range(4):                                                  # corner brackets
         c.save(); c.rotate(k*math.pi/2); c.set_line_width(.22); c.move_to(7.2,8.9); c.line_to(8.9,8.9); c.line_to(8.9,7.2); c.stroke(); c.restore()
@@ -171,7 +181,34 @@ def helipad():                                                          # one pi
     save('pad_color',a); save('pad_rough',rough,95); save('pad_normal',normal(hm,.055)); save('pad_water',pud); print('puddles',float(pud.mean()),'damp',float(damp.mean())); N=N0; fy=np.fft.fftfreq(N)[:,None]; fx=np.fft.rfftfreq(N)[None]
 def arr_(s): return np.frombuffer(s.get_data(),np.uint8).reshape(s.get_height(),s.get_stride())[:,:s.get_width()].astype(f32)/255
 
+def floor():
+    """the floor of the test cell, x -30..14, y -9.6..9.6 (100 dots a metre): red = repaired places, green = filled drill holes, blue = the worn mark"""
+    W,H=4400,1920; r=np.random.default_rng(8)
+    def cv(): s=cairo.ImageSurface(cairo.FORMAT_A8,W,H); c=cairo.Context(s); c.scale(100,100); c.translate(30,9.6); c.set_source_rgba(1,1,1,1); return s,c
+    n=lambda k,sd: cv2.resize(cv2.GaussianBlur(np.random.default_rng(sd).standard_normal((H//k+2,W//k+2)).astype(f32),(0,0),1.1),(W,H),interpolation=cv2.INTER_CUBIC)*2.2
+    rag=.5*n(9,1)+.5*n(30,2)+.4*n(80,3)
+    def ragged(a,k=1.0): return st(cv2.GaussianBlur(a,(0,0),5)+.34*k*rag,.36,.74)*(.80+.10*n(6,4)).clip(.3,1)
+    s,c=cv()
+    for x,y,w,h in ((-20.5,-3.2,1.5,6.2),(-17.6,-2.6,.75,5.4),(-14.9,-3.4,.55,6.6),(-12.6,-1.0,.6,3.9),(-9.2,-3.3,1.1,3.1),(-6.1,-.2,.5,3.6),(-2.6,-3.4,.9,6.4),(3.3,-3,.6,6),(8.0,-2.2,1.2,4)): c.set_source_rgba(1,1,1,.55+.45*r.random()); c.rectangle(x,y,w,h); c.fill()
+    c.set_source_rgba(1,1,1,.8); c.rectangle(-22.5,.35,24,.42); c.fill(); s.flush(); p=ragged(arr_(s))
+    s,c=cv()
+    for _ in range(330):
+        x,y=-29+42*r.random(),(-1 if r.random()<.5 else 1)*3.0*r.random()**.8+.3; q=.035+.06*r.random()**2
+        for dx in ((0,.30) if r.random()<.35 else (0,)): c.save(); c.translate(x+dx,y+.1*r.random()); c.scale(1,.7+.5*r.random()); c.arc(0,0,q,0,7); c.restore(); c.set_source_rgba(1,1,1,.5+.5*r.random()); c.fill()
+    s.flush(); g=st(cv2.GaussianBlur(arr_(s),(0,0),1.6)+.10*rag,.30,.62)
+    s,c=cv()
+    for x,h in ((-15.6,2.9),(0.2,3.6)): c.save(); c.translate(x,0); mark(c,h,h*.235); c.restore()
+    s.flush(); m=arr_(s); wear=st(.55*n(7,5)+.7*n(26,6)+.55*n(90,7),-1.45,.15); lane=np.interp(np.arange(H)/100-9.6,[-9,-1.3,-.7,-.2,.4,1.0,9],[1,1,.72,.72,.80,1,1]).astype(f32)[:,None]
+    save('floor_marks',np.stack([p,g,m*wear*lane],-1),95)
 def signs():
+    s=cairo.ImageSurface(cairo.FORMAT_ARGB32,1024,256); c=cairo.Context(s); c.set_source_rgb(0,0,0); c.paint(); c.set_source_rgb(1,1,1); c.save(); c.translate(150,128); logo(c,200); c.restore(); c.select_font_face('DejaVu Sans',cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_BOLD); c.set_font_size(168); c.move_to(292,188); c.show_text('EsaSim'); s.flush(); save('chest',np.frombuffer(s.get_data(),np.uint8).reshape(256,1024,4)[...,2::-1].astype(f32)/255)
+    s=cairo.ImageSurface(cairo.FORMAT_ARGB32,512,720); c=cairo.Context(s); c.set_source_rgb(.90,.90,.88); c.paint(); c.set_line_width(5); c.set_source_rgb(.05,.05,.05); c.rectangle(30,30,452,660); c.stroke(); c.set_source_rgb(.62,.03,.03); c.rectangle(33,33,446,92); c.fill(); c.select_font_face('DejaVu Sans',cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_BOLD); c.set_source_rgb(.95,.95,.95); c.set_font_size(66); c.move_to(110,104); c.show_text('DANGER'); c.move_to(70,52); c.line_to(44,102); c.line_to(96,102); c.close_path(); c.fill()
+    c.set_line_join(cairo.LINE_JOIN_ROUND); c.move_to(256,180); c.line_to(120,420); c.line_to(392,420); c.close_path(); c.set_source_rgb(.04,.04,.04); c.set_line_width(34); c.stroke_preserve(); c.set_source_rgb(.93,.66,.03); c.fill(); c.set_source_rgb(.04,.04,.04)
+    for q in ((212,340,76,40),(222,292,8,50),(222,292,54,8),(268,292,8,50),(300,268,9,112),(300,372,56,8)): c.rectangle(*q); c.fill()          # a lift truck
+    for x in (228,276): c.arc(x,386,13,0,7); c.fill()
+    c.set_line_width(4); c.move_to(33,500); c.line_to(479,500); c.stroke(); c.set_font_size(43)
+    for t,y in (('Watch for',578),('moving vehicles',638)): c.move_to(52,y); c.show_text(t)
+    s.flush(); save('danger',np.frombuffer(s.get_data(),np.uint8).reshape(720,512,4)[...,2::-1].astype(f32)/255)
     s=cairo.ImageSurface(cairo.FORMAT_ARGB32,1024,1024); c=cairo.Context(s); c.set_source_rgb(.93,.93,.92); c.paint(); c.set_source_rgb(.03,.03,.035); r=np.random.default_rng(5)
     for q in range(4):                                                  # four boards with a square code
         X,Y=(q%2)*512,(q//2)*512; c.set_source_rgb(.03,.03,.035); c.rectangle(X+76,Y+40,360,360); c.fill(); G=r.random((5,5))<.5; G[0,0]=True; G[0,4]=False; c.set_source_rgb(.93,.93,.92)
@@ -180,17 +217,18 @@ def signs():
                 if G[i,j]: c.rectangle(X+76+45+j*54,Y+40+45+i*54,54.5,54.5); c.fill()
         c.set_source_rgb(.03,.03,.035); c.select_font_face('DejaVu Sans',cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_BOLD); c.set_font_size(44); c.move_to(X+92,Y+466); c.show_text('NY27-%02d'%(q+1))
     s.flush(); save('tags',np.frombuffer(s.get_data(),np.uint8).reshape(1024,1024,4)[...,2::-1].astype(f32)/255)
-    s=cairo.ImageSurface(cairo.FORMAT_ARGB32,1024,384); c=cairo.Context(s); c.set_source_rgb(.90,.90,.89); c.paint(); c.set_source_rgb(.07,.08,.10); c.select_font_face('DejaVu Sans',cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_BOLD); c.set_font_size(138); t='Test Cell 27'; w=c.text_extents(t)[4]; c.move_to(512-w/2,190); c.show_text(t); c.select_font_face('DejaVu Sans',cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_NORMAL); c.set_font_size(64); t='EsaSim'; w=c.text_extents(t)[4]; c.move_to(512-w/2,308); c.show_text(t); s.flush(); save('cellsign',np.frombuffer(s.get_data(),np.uint8).reshape(384,1024,4)[...,2::-1].astype(f32)/255)
+    s=cairo.ImageSurface(cairo.FORMAT_ARGB32,1024,384); c=cairo.Context(s); c.set_source_rgb(.90,.90,.89); c.paint(); c.set_source_rgb(.07,.08,.10); c.select_font_face('DejaVu Sans',cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_BOLD); c.set_font_size(138); t='Test Cell 01'; w=c.text_extents(t)[4]; c.move_to(512-w/2,190); c.show_text(t); c.select_font_face('DejaVu Sans',cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_NORMAL); c.set_font_size(64); t='EsaSim'; w=c.text_extents(t)[4]; c.move_to(512-w/2,308); c.show_text(t); s.flush(); save('cellsign',np.frombuffer(s.get_data(),np.uint8).reshape(384,1024,4)[...,2::-1].astype(f32)/255)
     s=cairo.ImageSurface(cairo.FORMAT_ARGB32,512,512); c=cairo.Context(s); c.set_source_rgb(.90,.62,.03); c.paint(); c.set_source_rgb(.03,.03,.03); c.set_line_width(7); c.rectangle(16,16,480,480); c.stroke(); c.select_font_face('DejaVu Sans',cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_BOLD)
     for t,z,yy in (('FIREWORKS',72,96),('MIDNIGHT ONLY',46,462)): c.set_font_size(z); w=c.text_extents(t)[4]; c.move_to(256-w/2,yy); c.show_text(t)
     s.flush(); save('plate',np.frombuffer(s.get_data(),np.uint8).reshape(512,512,4)[...,2::-1].astype(f32)/255)
-    # the windows of the office: the city at night, far out of focus
-    H,W=512,1024; r=np.random.default_rng(12); y=np.linspace(0,1,H,dtype=f32)[:,None,None]; col=np.broadcast_to(np.array([.020,.034,.075],f32)*(1-y)+np.array([.075,.080,.105],f32)*y,(H,W,3)).copy(); line=.46+.05*np.interp(np.arange(W),np.arange(0,W+64,64),r.random(17))
-    dark=(np.linspace(0,1,H)[:,None]>line[None]).astype(f32); col*=1-.55*cv2.GaussianBlur(dark,(0,0),7)[...,None]
-    for _ in range(330):
-        x=int(r.random()*W); yy=int((line[x]+.02+.55*r.random()**1.4)*H); q=int(5+7*r.random()); d=np.zeros((H,W),f32); cv2.circle(d,(x*8,yy*8),q*8,1.0,-1,cv2.LINE_AA,3); d=cv2.GaussianBlur(d,(0,0),1.1); hue=[(1.0,.72,.40),(1.0,.85,.62),(.75,.86,1.0),(1.0,.35,.22),(.45,.85,.70)][int(r.choice(5,p=[.42,.27,.19,.07,.05]))]; col+=d[...,None]*np.array(hue,f32)*(.05+.40*r.random()**2.2)
+    s=cairo.ImageSurface(cairo.FORMAT_ARGB32,840,600); c=cairo.Context(s); c.set_source_rgb(.86,.36,.08); c.paint(); c.set_source_rgb(.04,.035,.03); c.set_line_width(12); c.rectangle(30,30,780,540); c.stroke(); c.rectangle(60,58,720,150); c.fill(); c.select_font_face('DejaVu Sans',cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_BOLD)
+    for t,yy,z,q in (('WARNING',173,112,(.86,.36,.08)),('DO NOT ENTER',318,78,(.04,.035,.03)),('AUTHORIZED',420,78,(.04,.035,.03)),('PERSONNEL ONLY',522,72,(.04,.035,.03))): c.set_source_rgb(*q); c.set_font_size(z); w=c.text_extents(t)[4]; c.move_to(420-w/2,yy); c.show_text(t)
+    s.flush(); save('warn',np.frombuffer(s.get_data(),np.uint8).reshape(600,840,4)[...,2::-1].astype(f32)/255)          # the sign on the far cage
+    # the windows of the office: trees in the daylight, far out of focus
+    H,W=512,1024; r=np.random.default_rng(12); g=lambda k,sd: cv2.resize(cv2.GaussianBlur(np.random.default_rng(sd).standard_normal((H//k+2,W//k+2)).astype(f32),(0,0),1.0),(W,H),interpolation=cv2.INTER_CUBIC)*2.4
+    f=.55*g(60,1)+.40*g(26,2)+.20*g(12,3); y=np.linspace(0,1,H,dtype=f32)[:,None]; leaf=lerp(np.broadcast_to(np.array([.035,.105,.045],f32),(H,W,3)),[.20,.42,.14],st(f,-.9,1.2)); sky=st(f+1.5*(.42-y)*2,1.15,1.75); col=lerp(leaf,[.74,.86,.90],sky); col=lerp(col,[.20,.27,.12],st(y+0*f,.80,.90)); col=cv2.GaussianBlur(col.astype(f32),(0,0),6)
     save('trees',np.sqrt(np.clip(col,0,1)))
 if __name__=='__main__':
     import sys,time
-    for f in (concrete,wood,carton,paint,facade,signs,helipad):
+    for f in (concrete,wood,carton,paint,facade,signs,floor,helipad):
         t=time.time(); f(); print(f.__name__,round(time.time()-t,1),flush=True)

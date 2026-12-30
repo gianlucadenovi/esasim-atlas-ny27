@@ -6,7 +6,7 @@
     "name": "6 · THE FILM: rendered like cinema",
     "description": "The show, filmed with a path tracer: real materials, light, motion blur, titles and music. A tribute to the work of Boston Dynamics.",
     "published_version": 1,
-    "updated": "2026-12-28 18:16:34",
+    "updated": "2026-12-30 04:37:32",
     "graph": {
         "nodes": [
             {
@@ -127,7 +127,14 @@
         ],
         "notes": [],
         "dash": {
-            "items": []
+            "items": {
+                "look": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 6,
+                    "h": 8
+                }
+            }
         }
     }
 }

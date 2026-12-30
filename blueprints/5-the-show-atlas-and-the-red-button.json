@@ -6,9 +6,17 @@
     "name": "5 · THE SHOW: Atlas and the red button",
     "description": "Five Atlases on wheels dance into 2027. A tribute to the work of Boston Dynamics.",
     "published_version": 0,
-    "updated": "2026-12-28 17:24:32",
+    "updated": "2026-12-30 05:57:30",
     "graph": {
         "nodes": [
+            {
+                "id": "warehouse",
+                "type": "ws-atlas-ny27-warehouse-walk",
+                "x": 460,
+                "y": -260,
+                "params": [],
+                "title": "Walk through the warehouse"
+            },
             {
                 "id": "files",
                 "type": "project-assets",
@@ -27,7 +35,7 @@
                 "params": {
                     "files": "policies/dance/*.pt"
                 },
-                "title": "What it learned in flow 3"
+                "title": "What it learned in flow 4"
             },
             {
                 "id": "perform",
@@ -42,14 +50,6 @@
                     "backend": "NVIDIA"
                 },
                 "title": "Atlas performs, in simulation"
-            },
-            {
-                "id": "stage",
-                "type": "ws-atlas-ny27-stage",
-                "x": 460,
-                "y": 60,
-                "params": [],
-                "title": "Atlas and the red button"
             }
         ],
         "edges": [
@@ -74,22 +74,18 @@
                     "node": "perform",
                     "port": "policy"
                 }
-            },
-            {
-                "id": "perform.results>stage.results",
-                "from": {
-                    "node": "perform",
-                    "port": "results"
-                },
-                "to": {
-                    "node": "stage",
-                    "port": "results"
-                }
             }
         ],
         "notes": [],
         "dash": {
-            "items": []
+            "items": {
+                "warehouse": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 6,
+                    "h": 7
+                }
+            }
         }
     }
 }

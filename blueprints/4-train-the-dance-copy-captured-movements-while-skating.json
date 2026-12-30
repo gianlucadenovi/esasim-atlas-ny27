@@ -5,8 +5,8 @@
     },
     "name": "4 · TRAIN the dance: copy captured movements while skating",
     "description": "Atlas learns with SuperMimic to follow human dances (Mixamo) and its own skating, on two wheels, with a live view.",
-    "published_version": 1,
-    "updated": "2026-12-28 19:13:35",
+    "published_version": 3,
+    "updated": "2026-12-30 04:43:32",
     "graph": {
         "nodes": [
             {
@@ -36,9 +36,10 @@
                 "y": 0,
                 "params": {
                     "task": "Copy the movements",
-                    "minutes": 90,
+                    "minutes": 60,
                     "seed": 1,
-                    "backend": "NVIDIA"
+                    "backend": "NVIDIA",
+                    "settings": "{\"go_on_from\": \"dance\"}"
                 },
                 "title": "Learn to dance",
                 "keep": {

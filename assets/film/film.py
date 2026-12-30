@@ -8,8 +8,8 @@ from film_roof import *
 # ══ the film ═════════════════════════════════════════════════════════════════════════════════════════════════════════
 def ease(x): x = min(max(x, 0.0), 1.0); return x * x * (3 - 2 * x)
 def mixv(a, b, k): return [x + (y - x) * k for x, y in zip(a, b)]
-LOOK = {'Hip hop': ('#ff3048', '#2f6bff'), 'Riding the beat': ('#10b8a0', '#2f7bff'), 'Skating': ('#6cc8ff', '#1d5cff'), 'Down low': ('#ff2f3c', '#ff8a3d'), 'To the button': ('#ff2a24', '#2f6bff'), 'The red button': ('#ff2018', '#ff2018'), 'Countdown': ('#ff2018', '#ffb95a')}; REST = (('#ffc766', '#ff4a4a'), ('#3f8cff', '#14c8b0'), ('#ff8a3d', '#c2244a'))
-CUT = [[0, 'photo'], [10, 'chase'], [16, 'shelf'], [24.5, 'lowrun'], [32, 'stop'], [40, 'groove'], [45.5, 'blast'], [56, 'reveal'], [64, 'low'], [72, 'orbit'], [80, 'close'], [88, 'dolly'], [96, 'top'], [104, 'wheels'], [110, 'low'], [116, 'back'], [120.4, 'ride'], [128, 'button'], [130.8, 'press'], [133.6, 'digits'], [139, 'count'], [144, 'mid'], [154, 'orbit'], [160, 'low'], [166, 'far'], [174, 'close'], [180, 'back'], [186, 'mid2'], [194, 'last']]
+LOOK = {'Guitar solo': ('#ff3048', '#2f6bff'), 'Locking': ('#10b8a0', '#2f7bff'), 'The robot': ('#3f8cff', '#b0d4ff'), 'Skating': ('#6cc8ff', '#1d5cff'), 'House': ('#ff2f3c', '#ff8a3d'), '360° in the air': ('#ffc766', '#ff3048'), 'Shuffle': ('#14c8b0', '#ff4a4a'), 'To the button': ('#ff2a24', '#2f6bff'), 'The red button': ('#ff2018', '#ff2018'), 'Countdown': ('#ff2018', '#ffb95a')}; REST = (('#ffc766', '#ff4a4a'), ('#3f8cff', '#14c8b0'), ('#ff8a3d', '#c2244a'))
+CUT = [[0, 'photo'], [10, 'chase'], [16, 'shelf'], [24.5, 'lowrun'], [32, 'stop'], [40, 'groove'], [45.5, 'blast'], [54, 'reveal'], [60, 'orbit'], [64, 'low'], [72, 'close'], [80, 'track'], [88, 'top'], [92, 'back'], [96, 'dolly'], [104, 'jump'], [108, 'jump2'], [112, 'wheels'], [116, 'close'], [120.4, 'ride'], [128, 'button'], [130.8, 'press'], [133.6, 'digits'], [139, 'count'], [144, 'mid'], [152, 'jump'], [156, 'jump2'], [160, 'orbit'], [168, 'low'], [174, 'track'], [182, 'far'], [187, 'back'], [192, 'close'], [200, 'low'], [204, 'last']]
 def shot(t, x, y):
     """-> eye, target, lens (mm, 36 mm wide), aperture, number of the cut"""
     b = t / BEAT; k = max(i for i, c in enumerate(CUT) if b >= c[0] - 1e-6); n = CUT[k + 1][0] if k + 1 < len(CUT) else 214; u = min(max((b - CUT[k][0]) / (n - CUT[k][0]), 0), 1); q = CUT[k][1]; C, S = math.cos, math.sin
@@ -25,6 +25,9 @@ def shot(t, x, y):
     elif q == 'close': a = -.55 + .9 * u; r = ((x + 2.7 * C(a), y + 2.7 * S(a), 1.25), (x, y, 1.02), 34, 2.8)
     elif q == 'wheels': a = .8 - 1.2 * u; r = ((x + 3.0 * C(a), y + 3.0 * S(a), .20), (x, y, .88), 28, 3.2)
     elif q == 'orbit': a = -1.1 + 2.0 * u; r = ((x + 5.6 * C(a), y + 5.6 * S(a), 1.45), (x, y, 1.12), 32, 3.5)
+    elif q == 'track': a = .75 - 1.5 * u; r = ((x + 4.3 * C(a), y + 4.3 * S(a), .55), (x, y, 1.0), 26, 3.5)
+    elif q == 'jump': r = ((x + 3.7, y - 1.5 + .5 * u, .32), (x, y, 1.22), 25, 3.5)
+    elif q == 'jump2': r = ((x + 3.0, y + 2.6 - .5 * u, .60), (x, y, 1.18), 25, 3.5)
     elif q == 'dolly': r = ((x + 5.2, y - 3.6 + 7.2 * ease(u), .95), (x, y, 1.05), 32, 3.2)
     elif q == 'top': a = .6 * u; r = ((x + 4.6 * C(a) + .6, y + 4.6 * S(a) - .6, 5.4 + 1.4 * u), (x - .9, y * .8, .2), 27, 4.5)
     elif q == 'back': r = ((x - 3.4, y + 1.6 - 2.6 * u, 1.75), (x + 2.6, y * .6, .75), 26, 3.5)
@@ -37,20 +40,22 @@ def shot(t, x, y):
     elif q == 'mid2': r = ((8.6 - 1.5 * u, 3 - 4.5 * u, .5), (-6, 0, 3.4), 23, 5.6)
     elif q == 'far': a = .5 - .9 * ease(u); r = ((23 * C(a), 23 * S(a), 6.4), (-8, 0, 2.6), 28, 8.0)
     else: u = ease(u); r = ((7.0 + 13 * u, .6 - .6 * u, .9 + 3.0 * u), (-2 - 4 * u, 0, 1.8 + 4.4 * u), 25, 8.0)
+    if b >= 48 and q not in ('button', 'press', 'digits', 'count', 'mid', 'far', 'last'):                                                    # the camera stays on the pad
+        (ex, ey, ez), h = r[0], math.hypot(r[0][0], r[0][1]); m = min(1, 12.2 / max(h, .1)); r = ((ex * m, ey * m, ez),) + r[1:]
     return r + (k,)
 class Film:
     def __init__(s, show, frames, night=None):
         reset(); s.A = Atlas_after(show); t = [f / FPS for f in frames]; s.house = any(a < BLAST + 6 for a in t); s.night = any(a >= BLAST - .1 for a in t)
         if s.house: K, I = pieces(); swarm(K, I); light_house()
         NIGHT['show'] = s.A.d; h = s.A.palm(PRESS_B * .6 + .1); s.A.d['button'].update(x=h.x, y=h.y, z=h.z)          # the post stands where the robot's palm comes down
-        if s.night: roof(); drones(); sparks_(); s.pool = [point('burst%d' % i) for i in range(9)]
+        if s.night: roof(); NIGHT['key'].visible_glossy = False; drones(); sparks_(); s.pool = [point('burst%d' % i) for i in range(9)]
         s.flash = point('flash'); s.flash.data.shadow_soft_size = .5; S = bpy.context.scene; c = bpy.data.cameras.new('cam'); s.cam = obj(c, None, 'cam'); S.camera = s.cam; c.clip_end = 6000; c.clip_start = .05; c.sensor_width = 36; c.dof.use_dof = True; c.dof.aperture_blades = 8; s.cam.rotation_mode = 'QUATERNION'; s.path(); fr = sorted({g for f in frames for g in (f - 1, f, f + 1)}); s.A.key(fr)
         if len(frames): s.camkeys(frames)
     def path(s):
         """the camera, smoothed, for every frame of the film"""
         N = int(136 * FPS) + 4; s.C = []; ls = None; was = None; e = g = None
         for f in range(-2, N):
-            t = max(0, f / FPS); r = s.A.row(t); p = (r[0], r[1]); ls = p if ls is None else mixv(ls, p, 1 - math.exp(-5 / FPS)); E_, T_, L_, F_, k = shot(t, *ls)
+            t = max(0, f / FPS); r = s.A.row(t); p = (r[0], r[1]); ls = p if ls is None else mixv(ls, p, 1 - math.exp(-9 / FPS)); E_, T_, L_, F_, k = shot(t, *ls)
             if CUT[k][1] in ('button', 'press'): h = NIGHT['show']['button']; o = (h['x'] - .298, h['y'] + 8.865, h['z'] - .891); E_, T_ = tuple(a + c for a, c in zip(E_, o)), tuple(a + c for a, c in zip(T_, o))          # (these two are framed on the button)
             if k != was: e, g = E_, T_
             else: e, g = mixv(e, E_, 1 - math.exp(-9 / FPS)), mixv(g, T_, 1 - math.exp(-9 / FPS))
@@ -73,7 +78,7 @@ class Film:
         kick = (1 - beat) ** 2.5; trem = 1.0 if a < -2.4 or out else (1 - .5 * ease((a + 2.4) / 1.6)) * (1.0 if math.sin(t * 57) * math.sin(t * 23.7) > .1 else .22); bang = math.exp(-a * 4.2) if out else 0.0
         if s.house:
             for n, o in HOUSE.items(): o.data.energy = s.base.setdefault(n, o.data.energy) * (trem if not out else 0.0)
-            for n, m in (('lamp', 30), ('panel', 5.0), ('trees', 2.6)):
+            for n, m in (('lamp', 9), ('panel', .9), ('trees', 1.3), ('tubel', 22), ('corrw', 1.5)):
                 for nd in MAT[n].node_tree.nodes:
                     if nd.type == 'EMISSION': nd.inputs[1].default_value = m * (trem if not out else 0.0)
             q = bpy.data.collections.get('pieces'); q.hide_render = a > 7.0
@@ -93,10 +98,10 @@ class Film:
             for i, o in enumerate(s.pool):
                 if i < len(live): d, q = live[i]; o.location = q[1]; o.data.color = q[2]; o.data.energy = 9.0e4 * q[3] * math.exp(-d * 2.6)
                 else: o.data.energy = 0
-        ring = MAT['ring'].node_tree.nodes['ring']; ring.inputs[1].default_value = 10.0 + 4 * kick * out; S.view_settings.exposure = .15 + (.75 if out else 0) - .5 * bang
+        ring = MAT['ring'].node_tree.nodes['ring']; ring.inputs[1].default_value = 10.0 + 4 * kick * out; S.view_settings.exposure = -.20 + (1.10 if out else 0) - .5 * bang
     base = {}; w = None
 PRESS_B = 132
-def Atlas_after(show): materials(); cell_materials(); return Atlas(show)
+def Atlas_after(show): materials(); cell_materials(); a = Atlas(show); a.name(); return a
 def point(n): l = bpy.data.lights.new(n, 'POINT'); l.energy = 0; l.shadow_soft_size = 1.2; return obj(l, None, n)
 # ── fireworks: every spark's path is a formula of the time ──
 BOOM = []

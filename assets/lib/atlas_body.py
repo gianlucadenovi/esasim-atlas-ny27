@@ -33,8 +33,8 @@ HOME = {"waist_pitch": 0.1, "l_shoulder_roll": 0.1, "r_shoulder_roll": 0.1, "l_e
 #            stiffness, damping, peak N·m, full torque up to rad/s, no torque at rad/s, action scale
 MOTOR = {"waist": (900.0, 45.0, 360.0, 12.0, 20.0, 0.30), "hip": (900.0, 45.0, 360.0, 12.0, 20.0, 0.35), "knee": (900.0, 45.0, 360.0, 12.0, 20.0, 0.40),
          "shoulder": (260.0, 13.0, 160.0, 25.0, 35.0, 0.45), "elbow": (260.0, 13.0, 160.0, 25.0, 35.0, 0.45), "neck": (150.0, 8.0, 160.0, 25.0, 35.0, 0.0),
-         "wrist": (120.0, 6.0, 160.0, 25.0, 35.0, 0.0), "wheel": (0.1, 8.0, 160.0, 25.0, 35.0, 5.0)}
-WMAX = 25.0
+         "wrist": (120.0, 6.0, 160.0, 25.0, 35.0, 0.0), "wheel": (0.1, 8.0, 160.0, 25.0, 60.0, 5.0)}
+WMAX = 48.0          # rad/s: 5.9 m/s on the flat; the torque falls from 25 rad/s on
 
 
 def motor(j):

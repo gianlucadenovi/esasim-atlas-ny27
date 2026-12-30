@@ -1,0 +1,22 @@
+{
+    "id": "ws-atlas-ny27-warehouse-walk",
+    "version": "1",
+    "name": "Atlas NY27 · Warehouse walk",
+    "category": "Robotics",
+    "icon": "box",
+    "side": "frontend",
+    "customizable": true,
+    "summary": "Atlas performs a simulated take in the film's warehouse, and you walk or fly through it in 3D.",
+    "help": "Nothing has to run. Atlas plays a take of the trained policy, recorded in the simulation. Follow Atlas and drag to turn around it, or walk with W A S D or the round stick, or press Connect 3D mouse and fly with a SpaceMouse (Chrome, Edge or Opera; left button: back to the start, right button: level at eye height). Tap anything to see its name and place. It draws with warehouse/set-* in the project's assets.",
+    "inputs": [],
+    "outputs": [],
+    "params": [],
+    "view": {
+        "w": 6,
+        "h": 7,
+        "resize": "both"
+    },
+    "esasim": {
+        "version": 4
+    }
+}

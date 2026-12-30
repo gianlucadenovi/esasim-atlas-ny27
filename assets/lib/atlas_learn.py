@@ -535,6 +535,35 @@ def train(ctx, files, task, minutes, n=0, seed=1, backend="auto", cfg=None, star
         return {"format": "atlas.policy/1", "task": task.name, "joints": ALL[:NJ], "last": A.policy(), "best": best_st or A.policy(), "best_in_training": list(best), "minutes": (time.time() - t0) / 60, "env_steps_m": env / 1e6,
                "updates": A.it, "device": w.label, "robots": w.n - nt, "seed": seed, "stopped": stopped, "config": {k: v for k, v in cfg.items()}, "keep_going": A.everything()}
 
+    # a training that was cut off (a power cut, a lost connection) goes on from the copy it left on this machine
+    import hashlib
+    names = [m[0] for m in getattr(task, "moves", [])] or [task.name]
+    sign = hashlib.sha1(json.dumps([tag, bool(getattr(task, "school", False)), names, rounds, seed]).encode()).hexdigest()
+    copy = os.path.join(os.path.expanduser("~"), ".cache", "esasim", "cache", "atlas-policies", "%s.pt" % tag)
+    late = bool(cfg.pop("take_finished", False))
+
+    def keep(finished=False):
+        try:
+            os.makedirs(os.path.dirname(copy), exist_ok=True)
+            torch.save(dict(result(), sign=sign, finished=finished, rung=getattr(task, "rung", 0)), copy + ".new")
+            os.replace(copy + ".new", copy)
+        except OSError as e:
+            ctx.log("No safety copy this time: %s" % e)
+
+    if os.path.exists(copy) and time.time() - os.path.getmtime(copy) < 86400:
+        try:
+            old = torch.load(copy, map_location="cpu", weights_only=False)
+        except Exception:          # noqa: BLE001   (half a file is no copy)
+            old = {}
+        if old.get("sign") == sign and (late or not old.get("finished")):
+            A.load(old["keep_going"])
+            A.it, env, best, best_st = old["updates"], old["env_steps_m"] * 1e6, tuple(old["best_in_training"]), old["best"]
+            t0 -= old["minutes"] * 60
+            if getattr(task, "rungs", None) is not None:
+                task.climb(old["rung"])
+            ctx.log("This training was cut off after %d of %d rounds: it goes on from there." % (A.it, rounds))
+        del old
+
     first, kept = True, time.time()
     while True:
         el = (time.time() - t0) / 60
@@ -563,11 +592,11 @@ def train(ctx, files, task, minutes, n=0, seed=1, backend="auto", cfg=None, star
                 ctx.log(json.dumps({k: v for k, v in row.items() if k not in ("tag", "of_minutes")}))
             if key is not None and key >= best:
                 best, best_st = key, A.policy()
-            if cuda and time.time() - kept > 600:                    # every ten minutes, kept on this machine: a training that is stopped can go on from there
+            if cuda and time.time() - kept > 180:                    # every three minutes, kept on this machine
                 kept = time.time()
-                d = os.path.join(os.path.expanduser("~"), ".cache", "esasim", "cache", "atlas-policies")
-                os.makedirs(d, exist_ok=True)
-                torch.save(result(), os.path.join(d, "%s.pt" % tag))
+                keep()
+    if cuda:
+        keep(True)
     out = result()
     del A, w
     gc.collect()

@@ -23,7 +23,11 @@ def learn(ctx, files):
     what = FROM.get(p.get("task"), "basics")
     cfg = json.loads(p["settings"]) if str(p.get("settings") or "").strip() else {}
     old = [f.path for f in (ctx.inputs.get("start") or []) if f.path.endswith(".pt")]
+    old = sorted(old, key=os.path.basename)[-1:]                  # (atlas_skate before an older safety copy)
     start = torch.load(old[0], map_location="cpu", weights_only=False)["keep_going"] if old else None
+    copy = os.path.join(os.path.expanduser("~"), ".cache", "esasim", "cache", "atlas-policies", "%s.pt" % cfg.pop("go_on_from", "-"))
+    if os.path.exists(copy):                                      # the safety copy an earlier training left on this machine
+        old, start = [copy], torch.load(copy, map_location="cpu", weights_only=False)["keep_going"]
     if start:
         ctx.log("Going on from %s." % os.path.basename(old[0]))
     if what == "basics":
@@ -32,7 +36,7 @@ def learn(ctx, files):
         task.before_ = 6000 if start else 0
     else:
         import atlas_dance
-        task = atlas_dance.school(files) if what == "skate" else atlas_dance.task(files, cfg.pop("only", None))
+        task = atlas_dance.school(files, int(cfg.pop("rung", 0))) if what == "skate" else atlas_dance.task(files, cfg.pop("only", None))
         wk = dict(ncon=24, njmax=110)
     wk.update(cfg.pop("world", {}))
     st, rows = L.train(ctx, files, task, float(p.get("minutes") or 60), int(p.get("robots") or 0), int(p.get("seed") or 1), (p.get("backend") or "NVIDIA").lower(), cfg, start, "dance" if what == "skate" else what, **wk)

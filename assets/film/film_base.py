@@ -122,6 +122,8 @@ def materials():
     def black(t):
         o = ob(t); n = t.bump(t.noise(o, 650, 2), .07, .002, bev(t)); d = t.step(t.noise(o, 9, 7, .65), .5, .85); return pbsdf(t, Base_Color=t.mix(t.m('MULTIPLY', d, .4), (.012, .0125, .014, 1), (.05, .047, .043, 1)), Roughness=t.m('ADD', .36, t.m('MULTIPLY', d, .28)), Metallic=.25, Normal=n)
     MAT['shell'], MAT['black'] = material('shell', shell), material('black', black)
+    def print_(t): k = t.sep(t.img('chest', uv(t), True))[0]; return t.add('ShaderNodeMixShader', _0=k, _1=t.add('ShaderNodeBsdfTransparent'), _2=pbsdf(t, Base_Color=(.80, .81, .82, 1), Roughness=.38))
+    MAT['print'] = material('print', print_)
     MAT['tyre'] = material('tyre', lambda t: pbsdf(t, Base_Color=t.mix(t.step(t.noise(ob(t), 14, 7, .7), .45, .75), (.012, .012, .012, 1), (.06, .056, .05, 1)), Roughness=.82, Normal=t.bump(t.noise(ob(t), 300, 3), .25, .002, bev(t)))); MAT['rim'] = material('rim', lambda t: pbsdf(t, Base_Color=(.62, .63, .64, 1), Metallic=1.0, Roughness=.28, Normal=bev(t, .0012)))
     def ring(t): e = t.n.new('ShaderNodeEmission'); e.name = 'ring'; e.inputs[0].default_value = (.92, .96, 1.0, 1); e.inputs[1].default_value = 5.0; return e.outputs[0]
     MAT['ring'] = material('ring', ring); MAT['face'] = material('face', lambda t: pbsdf(t, Base_Color=(.004, .004, .005, 1), Roughness=.06, Coat_Weight=1.0, Coat_Roughness=.02)); MAT['led'] = material('led', lambda t: t.add('ShaderNodeEmission', Color=(.15, 1.0, .45, 1), Strength=6.0))
@@ -174,6 +176,13 @@ class Atlas:
         s.names = names; s.par = [0] + [names.index(q['parent']) for q in s.j['joints']]; s.loc = [Matrix.Translation(q['xyz']) @ Euler(q['rpy'], 'XYZ').to_matrix().to_4x4() for q in s.j['joints']]; s.idx = [ALL.index(q['name']) if q['name'] in ALL else -1 for q in s.j['joints']]; s.axis = [Vector(q.get('axis', (0, 0, 1))) for q in s.j['joints']]
     def row(s, t):
         x = min(max(t * s.fps, 0), len(s.f) - 1.0001); i = int(x); w = x - i; a, b = s.f[i], s.f[i + 1]; r = a * (1 - w) + b * w; r[3:7] /= np.linalg.norm(r[3:7]); return r
+    def name(s):
+        """EsaSim on the chest: a thin print that follows the shell"""
+        from mathutils.bvhtree import BVHTree
+        o = s.o[s.names.index('waist_pitch')]; me = o.data; b = BVHTree.FromPolygons([v.co for v in me.vertices], [p.vertices for p in me.polygons]); nx, nz, w, h, z0 = 48, 12, .160, .040, .3255; V, U = [], []
+        for k in range(nz + 1):
+            for i in range(nx + 1): u, v = i / nx, k / nz; y, z = (u - .5) * w, z0 + (v - .5) * h; p = b.ray_cast(Vector((1, y, z)), Vector((-1, 0, 0)))[0]; V.append((p.x + .0007, y, z)); U.append((u, v))
+        F = [(k * (nx + 1) + i, k * (nx + 1) + i + 1, (k + 1) * (nx + 1) + i + 1, (k + 1) * (nx + 1) + i) for k in range(nz) for i in range(nx)]; q = obj(mesh('print', V, F, [MAT['print']], [U[i] for f in F for i in f], None, True), o.users_collection[0], 'print'); q.parent = o
     def pose(s, t):
         r = s.row(t); W = [Matrix.LocRotScale(Vector(r[:3]), Quaternion(r[3:7]), None)]
         for k, q in enumerate(s.j['joints']): W.append(W[s.par[k + 1]] @ s.loc[k] @ (Matrix.Rotation(r[7 + s.idx[k]], 4, s.axis[k]) if s.idx[k] >= 0 else Matrix.Identity(4)))

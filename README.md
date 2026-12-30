@@ -54,24 +54,24 @@ An [EsaSim](https://esacode.com/) project of the workspace Gianluca De Novi's wo
 
 - [1 · TRAIN the basics: stand, roll, walk, obstacles](blueprints/1-train-the-basics-stand-roll-walk-obstacles.json) · 4 blocks · version 3
 - [2 · TEST the basics: levels and traps](blueprints/2-test-the-basics-levels-and-traps.json) · 4 blocks
-- [3 · TRAIN skating: fast tracks with curves](blueprints/3-train-skating-fast-tracks-with-curves.json) · 4 blocks · version 1
+- [3 · TRAIN skating: fast tracks with curves](blueprints/3-train-skating-fast-tracks-with-curves.json) · 5 blocks · version 3
 - [4 · TEST the dance: every move, and when things go wrong](blueprints/4-test-the-dance-every-move-and-when-things-go-wrong.json) · 4 blocks
-- [4 · TRAIN the dance: copy captured movements while skating](blueprints/4-train-the-dance-copy-captured-movements-while-skating.json) · 5 blocks · version 1
+- [4 · TRAIN the dance: copy captured movements while skating](blueprints/4-train-the-dance-copy-captured-movements-while-skating.json) · 5 blocks · version 3
 - [5 · THE SHOW: Atlas and the red button](blueprints/5-the-show-atlas-and-the-red-button.json) · 4 blocks
 - [6 · THE FILM: rendered like cinema](blueprints/6-the-film-rendered-like-cinema.json) · 5 blocks · version 1
 - [Choose the moves: pick Mixamo animations and test them](blueprints/choose-the-moves-pick-mixamo-animations-and-test-them.json) · 4 blocks
 - [Lab · Compose the show's music](blueprints/lab-compose-the-show-s-music.json) · 8 blocks · version 5
-- [Lab · Fetch a training's safety copy](blueprints/lab-fetch-a-training-s-safety-copy.json) · 1 block · version 2
+- [Lab · Fetch a training's safety copy](blueprints/lab-fetch-a-training-s-safety-copy.json) · 1 block · version 4
 - [Lab · Music: choose the style (six auditions)](blueprints/lab-music-choose-the-style-six-auditions.json) · 12 blocks · version 1
-- [Lab · The soundtrack: big beat](blueprints/lab-the-soundtrack-big-beat.json) · 6 blocks · version 1
+- [Lab · The soundtrack: big beat](blueprints/lab-the-soundtrack-big-beat.json) · 4 blocks · version 2
 
 ### Workspace blocks it uses
 
 - [Atlas NY27 · Learn](blocks/ws-atlas-ny27-learn) · version 2
-- [Atlas NY27 · Dashboard](blocks/ws-atlas-ny27-dashboard) · version 5
+- [Atlas NY27 · Dashboard](blocks/ws-atlas-ny27-dashboard) · version 8
 - [Atlas NY27 · Test](blocks/ws-atlas-ny27-test) · version 1
+- [Atlas NY27 · Warehouse walk](blocks/ws-atlas-ny27-warehouse-walk) · version 4
 - [Atlas NY27 · Perform](blocks/ws-atlas-ny27-perform) · version 3
-- [Atlas NY27 · Stage](blocks/ws-atlas-ny27-stage) · version 1
 - [Atlas NY27 · Film](blocks/ws-atlas-ny27-film) · version 1
 - [Atlas NY27 · Moves](blocks/ws-atlas-ny27-moves) · version 1
 - [Text to music](blocks/ws-text-to-music) · version 50
@@ -97,6 +97,21 @@ The files the project's views draw with (3D models, textures, sounds), in [asset
 - [actuator-boston-dynamics-atlas-small-shoulders.component_477440330.json](assets/actuator-boston-dynamics-atlas-small-shoulders.component_477440330.json) · 3.7 KB
 - [actuator-boston-dynamics-atlas-small-wheels.component_477440330.json](assets/actuator-boston-dynamics-atlas-small-wheels.component_477440330.json) · 3.7 KB
 - [actuator-boston-dynamics-atlas-small-wrists.component_477440330.json](assets/actuator-boston-dynamics-atlas-small-wrists.component_477440330.json) · 3.7 KB
+- [animations/Backflip.fbx](assets/animations/Backflip.fbx) · 842 KB
+- [animations/Breakdance Freeze Var 4.fbx](assets/animations/Breakdance%20Freeze%20Var%204.fbx) · 909 KB
+- [animations/Cartwheel.fbx](assets/animations/Cartwheel.fbx) · 763 KB
+- [animations/Fist Pump.fbx](assets/animations/Fist%20Pump.fbx) · 802 KB
+- [animations/Front Twist Flip.fbx](assets/animations/Front%20Twist%20Flip.fbx) · 566 KB
+- [animations/Guitar Playing.fbx](assets/animations/Guitar%20Playing.fbx) · 1.8 MB
+- [animations/House Dancing.fbx](assets/animations/House%20Dancing.fbx) · 3.0 MB
+- [animations/Locking Hip Hop Dance.fbx](assets/animations/Locking%20Hip%20Hop%20Dance.fbx) · 2.4 MB
+- [animations/Moonwalk.fbx](assets/animations/Moonwalk.fbx) · 423 KB
+- [animations/Quick Formal Bow.fbx](assets/animations/Quick%20Formal%20Bow.fbx) · 643 KB
+- [animations/Robot Hip Hop Dance.fbx](assets/animations/Robot%20Hip%20Hop%20Dance.fbx) · 2.3 MB
+- [animations/Shuffling.fbx](assets/animations/Shuffling.fbx) · 1.2 MB
+- [animations/Slide Hip Hop Dance.fbx](assets/animations/Slide%20Hip%20Hop%20Dance.fbx) · 2.4 MB
+- [animations/Wave Hip Hop Dance (1).fbx](assets/animations/Wave%20Hip%20Hop%20Dance%20(1).fbx) · 2.3 MB
+- [animations/Wave Hip Hop Dance.fbx](assets/animations/Wave%20Hip%20Hop%20Dance.fbx) · 2.3 MB
 - [armchair_413536033.glb](assets/armchair_413536033.glb) · 3.9 KB
 - [armchair_413536033.prop.json](assets/armchair_413536033.prop.json) · 2.2 KB
 - [atlas_wheels-blank_477440330.card.json](assets/atlas_wheels-blank_477440330.card.json) · 6.5 KB
@@ -128,21 +143,6 @@ The files the project's views draw with (3D models, textures, sounds), in [asset
 - [atlas_wheels__l_hand__collision_477440330.stl](assets/atlas_wheels__l_hand__collision_477440330.stl) · 9.1 KB
 - [atlas_wheels__l_hip__black_477440330.obj](assets/atlas_wheels__l_hip__black_477440330.obj) · 96 KB
 - [atlas_wheels__l_hip__collision_477440330.stl](assets/atlas_wheels__l_hip__collision_477440330.stl) · 9.8 KB
-- [atlas_wheels__l_hip_yoke__black_477440330.obj](assets/atlas_wheels__l_hip_yoke__black_477440330.obj) · 87 KB
-- [atlas_wheels__l_hip_yoke__blue_477440330.obj](assets/atlas_wheels__l_hip_yoke__blue_477440330.obj) · 23 KB
-- [atlas_wheels__l_hip_yoke__collision_477440330.stl](assets/atlas_wheels__l_hip_yoke__collision_477440330.stl) · 11 KB
-- [atlas_wheels__l_index_distal__black_477440330.obj](assets/atlas_wheels__l_index_distal__black_477440330.obj) · 44 KB
-- [atlas_wheels__l_index_distal__collision_477440330.stl](assets/atlas_wheels__l_index_distal__collision_477440330.stl) · 7.3 KB
-- [atlas_wheels__l_index_proximal__black_477440330.obj](assets/atlas_wheels__l_index_proximal__black_477440330.obj) · 38 KB
-- [atlas_wheels__l_index_proximal__collision_477440330.stl](assets/atlas_wheels__l_index_proximal__collision_477440330.stl) · 4.2 KB
-- [atlas_wheels__l_middle_distal__black_477440330.obj](assets/atlas_wheels__l_middle_distal__black_477440330.obj) · 36 KB
-- [atlas_wheels__l_middle_distal__collision_477440330.stl](assets/atlas_wheels__l_middle_distal__collision_477440330.stl) · 8.7 KB
-- [atlas_wheels__l_middle_proximal__black_477440330.obj](assets/atlas_wheels__l_middle_proximal__black_477440330.obj) · 31 KB
-- [atlas_wheels__l_middle_proximal__collision_477440330.stl](assets/atlas_wheels__l_middle_proximal__collision_477440330.stl) · 5.9 KB
-- [atlas_wheels__l_shin__black_477440330.obj](assets/atlas_wheels__l_shin__black_477440330.obj) · 242 KB
-- [atlas_wheels__l_shin__collision_477440330.stl](assets/atlas_wheels__l_shin__collision_477440330.stl) · 14 KB
-- [atlas_wheels__l_shoulder__black_477440330.obj](assets/atlas_wheels__l_shoulder__black_477440330.obj) · 137 KB
-- [atlas_wheels__l_shoulder__collision_477440330.stl](assets/atlas_wheels__l_shoulder__collision_477440330.stl) · 8.5 KB
-- and 236 more
+- and 271 more
 
 Keys pasted in blocks (secret settings) are not saved here, nor are the team and the results of runs.

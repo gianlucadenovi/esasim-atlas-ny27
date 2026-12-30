@@ -5,8 +5,8 @@
     },
     "name": "3 · TRAIN skating: fast tracks with curves",
     "description": "The skating school: straights, long arcs, slaloms and figure eights at up to 2.7 m/s. Atlas learns to lean, push off and glide before it dances.",
-    "published_version": 1,
-    "updated": "2026-12-28 20:06:00",
+    "published_version": 3,
+    "updated": "2026-12-28 21:05:32",
     "graph": {
         "nodes": [
             {
@@ -20,17 +20,28 @@
                 "title": "Atlas, movements and library"
             },
             {
+                "id": "before",
+                "type": "project-assets",
+                "x": -420,
+                "y": 220,
+                "params": {
+                    "files": "policies/skate/*.pt"
+                },
+                "title": "What it knows already"
+            },
+            {
                 "id": "learn",
                 "type": "ws-atlas-ny27-learn",
                 "x": 0,
                 "y": 0,
                 "params": {
                     "task": "Skate on fast tracks",
-                    "minutes": 45,
+                    "minutes": 40,
                     "seed": 1,
-                    "backend": "NVIDIA"
+                    "backend": "NVIDIA",
+                    "settings": "{\"rung\": 3}"
                 },
-                "title": "Learn to skate",
+                "title": "Learn to skate, faster and faster",
                 "keep": {
                     "folder": "policies/skate",
                     "ports": [
@@ -70,6 +81,17 @@
                 "to": {
                     "node": "learn",
                     "port": "files"
+                }
+            },
+            {
+                "id": "before.files>learn.start",
+                "from": {
+                    "node": "before",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "learn",
+                    "port": "start"
                 }
             },
             {

@@ -5,8 +5,8 @@
     },
     "name": "Lab · Fetch a training's safety copy",
     "description": "Takes the policy that a training keeps on its machine every ten minutes, to look at it while the training goes on.",
-    "published_version": 2,
-    "updated": "2026-12-28 19:50:58",
+    "published_version": 4,
+    "updated": "2026-12-30 04:40:36",
     "graph": {
         "nodes": [
             {
@@ -15,16 +15,10 @@
                 "x": 0,
                 "y": 0,
                 "params": {
-                    "tag": "basics",
+                    "tag": "dance",
                     "whole": false
                 },
-                "title": "The latest safety copy",
-                "keep": {
-                    "folder": "policies/basics",
-                    "ports": [
-                        "policy"
-                    ]
-                }
+                "title": "The latest safety copy"
             }
         ],
         "edges": [],

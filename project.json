@@ -26,8 +26,8 @@
         {
             "name": "3 · TRAIN skating: fast tracks with curves",
             "file": "blueprints/3-train-skating-fast-tracks-with-curves.json",
-            "published_version": 1,
-            "nodes": 4
+            "published_version": 3,
+            "nodes": 5
         },
         {
             "name": "4 · TEST the dance: every move, and when things go wrong",
@@ -38,7 +38,7 @@
         {
             "name": "4 · TRAIN the dance: copy captured movements while skating",
             "file": "blueprints/4-train-the-dance-copy-captured-movements-while-skating.json",
-            "published_version": 1,
+            "published_version": 3,
             "nodes": 5
         },
         {
@@ -68,7 +68,7 @@
         {
             "name": "Lab · Fetch a training's safety copy",
             "file": "blueprints/lab-fetch-a-training-s-safety-copy.json",
-            "published_version": 2,
+            "published_version": 4,
             "nodes": 1
         },
         {
@@ -80,8 +80,8 @@
         {
             "name": "Lab · The soundtrack: big beat",
             "file": "blueprints/lab-the-soundtrack-big-beat.json",
-            "published_version": 1,
-            "nodes": 6
+            "published_version": 2,
+            "nodes": 4
         }
     ],
     "blocks": [
@@ -92,7 +92,7 @@
         },
         {
             "id": "ws-atlas-ny27-dashboard",
-            "version": 5,
+            "version": 8,
             "name": "Atlas NY27 · Dashboard"
         },
         {
@@ -101,14 +101,14 @@
             "name": "Atlas NY27 · Test"
         },
         {
+            "id": "ws-atlas-ny27-warehouse-walk",
+            "version": 4,
+            "name": "Atlas NY27 · Warehouse walk"
+        },
+        {
             "id": "ws-atlas-ny27-perform",
             "version": 3,
             "name": "Atlas NY27 · Perform"
-        },
-        {
-            "id": "ws-atlas-ny27-stage",
-            "version": 1,
-            "name": "Atlas NY27 · Stage"
         },
         {
             "id": "ws-atlas-ny27-film",

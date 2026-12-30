@@ -221,6 +221,58 @@ def skate(home, z, beats, speed=1.0, turn=0.0, stand=0.0):
     return M(p, qyaw(yaw), q)
 
 
+def leap(home, z, height=0.24, spin=2 * math.pi, speed=0.0, seconds=2.4, land=1.8):
+    """a jump with a turn in the air: down, off the ground so that gravity alone does the rest (height, m), around by `spin` (rad), and down on
+    its wheels `land` seconds in. It starts to turn on the ground, draws its arms in to turn faster, and opens them to land"""
+    n = int(round(seconds * 50))
+    t = torch.arange(n) * DT
+    J, L1, L2 = ALL.index, 0.332, 0.368
+    ext = lambda k: torch.sqrt(L1 ** 2 + L2 ** 2 + 2 * L1 * L2 * torch.cos(torch.as_tensor(k)))          # noqa: E731
+    k0 = torch.tensor(float(home[J("l_knee")]))
+    v0 = math.sqrt(2 * 9.81 * height)
+    fly, top, deep = 2 * v0 / 9.81, float(ext(0.40) - ext(k0)), -0.15          # the legs' reach at take-off and at the bottom of the crouch, from standing
+    push = 2 * (top - deep) / v0                                   # an even push
+    up = land - fly
+    a = up - push                                                  # the bottom of the crouch
+    y = torch.zeros(n)
+    f = lambda x: x * x * (3 - 2 * x)          # noqa: E731
+    down = 0.55
+    y += deep * f(((t - (a - down)) / down).clamp(0, 1)) * (t < a)
+    x = (t - a).clamp(0, push)
+    y = torch.where((t >= a) & (t < up), deep + 0.5 * v0 / push * x ** 2, y)
+    x = t - up
+    air = (t >= up) & (t < land)
+    y = torch.where(air, top + v0 * x - 0.5 * 9.81 * x ** 2, y)
+    soft = 2 * (top - deep) / v0                                   # the landing takes the speed out again, then it stands up
+    x = (t - land).clamp(0, soft)
+    y = torch.where((t >= land) & (t < land + soft), top - v0 * x + 0.5 * v0 / soft * x ** 2, y)
+    rest = max(0.2, seconds - land - soft - 0.02)
+    y = torch.where(t >= land + soft, deep * (1 - f(((t - land - soft) / rest).clamp(0, 1))), y)
+    tuck = torch.sin(math.pi * ((t - up) / fly).clamp(0, 1)) * air
+    leg = torch.where(air, torch.full_like(y, top) - 0.16 * min(1.0, height / 0.3) * tuck, y)          # the wheels come up under it
+    r = (ext(k0) + 0.82 * leg).clamp(0.40, 0.695)            # (the wheel stands a little ahead of the shin's line)
+    k = torch.acos(((r ** 2 - L1 ** 2 - L2 ** 2) / (2 * L1 * L2)).clamp(-1, 1))
+    off = lambda kn: torch.atan2(L2 * torch.sin(kn), L1 + L2 * torch.cos(kn))          # noqa: E731
+    q = home.repeat(n, 1)
+    lo, hi = 0.35, 0.40                                            # it turns up on the ground, and out of the turn
+    wz = (f(((t - (up - lo)) / lo).clamp(0, 1)) * (1 - f(((t - land) / hi).clamp(0, 1))))
+    wz = wz * spin / float(wz.sum() * DT)
+    in_ = smooth(((t >= up - 0.10) & (t < land - 0.12)).float(), 7) * min(1.0, abs(spin) / 3)          # arms drawn in
+    out = smooth(((t >= a - 0.45) & (t < up - 0.10)).float(), 10) + smooth(((t >= land - 0.12) & (t < land + 0.35)).float(), 8)
+    wind = smooth(((t >= a - 0.5) & (t < a + 0.02)).float(), 9)
+    for g, sg in (("l", 1.0), ("r", -1.0)):
+        q[:, J(g + "_knee")] = k
+        q[:, J(g + "_hip_pitch")] += off(k) - off(k0)
+        q[:, J(g + "_shoulder_roll")] += 0.65 * out - 0.05 * in_
+        q[:, J(g + "_elbow")] += 0.9 * in_
+        q[:, J(g + "_shoulder_pitch")] += -0.35 * in_ + 0.30 * wind
+    q[:, J("waist_yaw")] += -0.30 * math.copysign(min(1.0, abs(spin) / 3), spin or 1.0) * wind
+    q[:, J("waist_pitch")] += 0.12 * (-y / 0.15).clamp(0, 1)
+    v = speed * f((t / 0.5).clamp(0, 1)) * f(((t[-1] - t) / 0.5).clamp(0, 1))
+    p = torch.stack([torch.cumsum(v, 0) * DT, v * 0, z + y], -1)
+    return M(p, qyaw(torch.cumsum(wz, 0) * DT), q)
+
+
 OVER = 0.4                                                        # one section melts into the next, s
 
 
@@ -280,16 +332,16 @@ def carve(home, z, legs, start=0.0, down=0.03, still=0.0):
     return M(p, F.normalize(qmul(qyaw(yaw), roll), dim=-1), q)
 
 
-def travel(m, v, w, home, z):
+def travel(m, v, w, home, z, grip=4.5):
     """the same move while it also travels: v (m/s along the way it faces) and w (rad/s), one per frame. It leans into the curves, as much as they ask for"""
     n = len(m.p)
     y0 = yaw_of(m.u)
     y0 = y0[0] + torch.cat([y0[:1] * 0, torch.cumsum(torch.remainder(y0[1:] - y0[:-1] + math.pi, 2 * math.pi) - math.pi, 0)])
     add = torch.cumsum(w, 0) * DT
     yaw = y0 + add
-    # a wheel goes only where it points: while the move spins the body around, the way slows down, so that no curve asks for more than the tyres hold (3 m/s2)
+    # a wheel goes only where it points: while the move spins the body around, the way slows down, so that no curve asks for more than `grip` (m/s2; the tyres hold about 9)
     wt = smooth(torch.gradient(yaw, spacing=DT)[0], 8)
-    v = smooth(v * (3.0 / (v * wt).abs().clamp(min=3.0)) / (1 + (wt.abs() - 2.2).clamp(min=0)), 8)
+    v = smooth(v * (grip / (v * wt).abs().clamp(min=grip)) / (1 + (wt.abs() - 2.2).clamp(min=0)), 8)
     d = torch.zeros(n, 3)
     d[1:, :2] = m.p[1:, :2] - m.p[:-1, :2]
     d = torch.einsum("nij,nj->ni", rotmat(qyaw(add)), d)[:, :2] + (v * DT)[:, None] * torch.stack([torch.cos(yaw), torch.sin(yaw)], -1)
@@ -328,23 +380,23 @@ def path(kind, n):
     e = e * e * (3 - 2 * e)
     run = float(e.sum()) * DT
     if kind == "circle":                                          # once around, about 2.6 m wide each way
-        w = 2 * math.pi / run
-        return 2.5 * w * e, w * e
+        w = 2 * math.pi * max(1, round(T / 4.6)) / run            # a lap in less than five seconds
+        return min(2.7 * w, 4.0) * e, w * e
     if kind == "eight":                                           # a figure eight: once to the left, once to the right
         w = 4 * math.pi / run
         way = smooth(torch.where(t < T / 2, 1.0, -1.0), 14)
-        return min(1.9 * w, 2.4) * e, w * e * way
+        return min(3.0 * w, 4.2) * e, w * e * way
     if kind == "weave":                                           # facing the audience: forward and back in long S curves
-        P = T / max(1, round(T / 7.2))
-        return 1.5 * torch.sin(2 * math.pi * t / P) * e, 1.0 * torch.cos(4 * math.pi * t / P) * e
+        P = T / max(1, round(T / 4.8))
+        return 2.6 * torch.sin(2 * math.pi * t / P) * e, 1.0 * torch.cos(4 * math.pi * t / P) * e
     raise ValueError("There is no path called \"%s\". There are: circle, eight, weave" % kind)
 
 
-def stroke(m, v, amount):
+def stroke(m, v, amount, quick=None):
     """skating strokes on top of a glide: one leg a beat pushes and comes up, the body over the other, the arms swing against them"""
     n = len(m.p)
     t = torch.arange(n) * DT
-    ph = math.pi * t / BEAT
+    ph = math.pi * torch.cumsum(1.0 + (torch.zeros(n) if quick is None else quick), 0) * DT / BEAT          # quick = 1: two pushes a beat
     e = amount
     q, J = m.q.clone(), ALL.index
     for s, k in (("l", 1.0), ("r", -1.0)):
@@ -364,30 +416,30 @@ def stroke(m, v, amount):
     return M(p, m.u, q)
 
 
-def race(home, z, seed, seconds=40.0, top=2.6):
+def race(home, z, seed, seconds=40.0, top=2.6, grip=3.4):
     """a fast track with curves, drawn at random: straights with skating strokes, long arcs, slaloms, tight turns, now and then backwards or to a stop"""
     import random
     r = random.Random(seed)
     legs, t, way = [], 0.0, 1.0
     side = r.choice((-1, 1))
     while t < seconds:
-        kind = r.choice(("straight", "arc", "arc", "slalom", "tight", "stop", "back"))
-        v = r.uniform(0.6, 1.0) * top
+        kind = r.choice(("straight", "arc", "arc", "slalom", "tight", "stop", "back") if top < 3 else ("straight", "straight", "straight", "arc", "arc", "arc", "arc", "slalom", "slalom", "tight", "stop", "back"))
+        v = r.uniform(0.6 if top < 3 else 0.75, 1.0) * top
         if kind == "straight":
             add = [(r.uniform(2.4, 3.6), v, 0.0, 1.0)]
         elif kind == "arc":
             rad = r.uniform(2.2, 5.0)
             side = -side
-            add = [(r.uniform(1.6, 3.4), v, side * min(v / rad, 3.4 / v), r.choice((0.0, 0.0, 0.7)))]
+            add = [(r.uniform(1.6, 3.4), v, side * min(v / rad, grip / v), r.choice((0.0, 0.0, 0.7)))]
         elif kind == "slalom":
-            add = [(1.0, 0.85 * v, (1 if i % 2 else -1) * min(1.5, 3.0 / v), 0.0) for i in range(r.choice((4, 6)))]
+            add = [(1.0, 0.85 * v, (1 if i % 2 else -1) * min(1.5 + 0.2 * (grip - 3.4), (grip - 0.4) / v), 0.0) for i in range(r.choice((4, 6)))]
         elif kind == "tight":
             side = -side
-            add = [(r.uniform(1.0, 1.8), 1.2, side * 2.0, 0.0)]
+            add = [(r.uniform(1.0, 1.8), 1.2 * max(1.0, grip / 3.4), side * 2.0, 0.0)]
         elif kind == "stop":
             add = [(0.9, 0.0, r.choice((-1, 0, 1)) * 2.0, 0.0)]
         else:
-            add = [(r.uniform(1.6, 2.6), -r.uniform(0.6, 1.3), r.uniform(-0.6, 0.6), 0.0)]
+            add = [(r.uniform(1.6, 2.6), -r.uniform(0.6, 1.3) * max(1.0, top / 2.7), r.uniform(-0.6, 0.6), 0.0)]
         legs += add
         t += sum(a[0] for a in add)
     n = int(t * 50)
@@ -397,7 +449,8 @@ def race(home, z, seed, seconds=40.0, top=2.6):
         K[(T >= a - 1e-6) & (T < a + d - 1e-6)] = torch.tensor([v, w, s])
         a += d
     e = (T / 1.0).clamp(0, 1) * ((T[-1] - T) / 1.0).clamp(0, 1)
-    v, w, s = smooth(K[:, 0], 40) * e, smooth(K[:, 1], 24) * e, smooth(K[:, 2], 26) * e * (smooth(K[:, 0], 40) > 0.5)
+    k = 40 if top < 3 else 50                                     # nor may it start or stop harder than the tyres hold
+    v, w, s = smooth(K[:, 0], k) * e, smooth(K[:, 1], 24) * e, smooth(K[:, 2], 26) * e * (smooth(K[:, 0], 40) > 0.5)
     m = hold(home, t + 0.001, z)
     m = M(m.p[:n], m.u[:n], m.q[:n])
     J, fast = ALL.index, (v.abs() / 1.6).clamp(0, 1)
@@ -406,6 +459,7 @@ def race(home, z, seed, seconds=40.0, top=2.6):
         m.q[:, J(k + "_shoulder_roll")] += 0.18 * fast + 1.4 * (sg * phi).clamp(-0.1, 0.4)
         m.q[:, J(k + "_elbow")] += 0.25 * fast
     m.q[:, J("waist_yaw")] += 0.12 * w.clamp(-1.5, 1.5)
+    quick = smooth(((v.abs() > 0.72 * top) & (top > 2.5) & (torch.floor(T / (8 * BEAT)) % 3 > 0)).float(), 6)
     k = float(home[J("l_knee")]) + 0.22 * fast * (1 - s)          # and low when it is fast
     L1, L2 = 0.332, 0.368
     off = lambda kn: torch.atan2(L2 * torch.sin(kn), L1 + L2 * torch.cos(kn))          # noqa: E731
@@ -415,7 +469,7 @@ def race(home, z, seed, seconds=40.0, top=2.6):
         m.q[:, J(q + "_knee")] = k
         m.q[:, J(q + "_hip_pitch")] += off(k) - off(k0)
     m.p[:, 2] = z - (ext(k0) - ext(k))
-    return stroke(travel(m, v, w, home, z), v, s)
+    return stroke(travel(m, v, w, home, z, grip=max(3.0, grip)), v, s, quick)
 
 
 def patrol(home, z):
@@ -465,10 +519,10 @@ def press(home, z, body, beats=8, at=4):
 
 
 #         the dance before the button (72 beats) and after midnight (64 beats): name:beats, chosen in the flow "Choose the moves"
-BEFORE = "hiphop3/weave:24, ride:16, skate/eight:16, hiphop5/circle:16"
-AFTER = "excited/weave:8, samba/circle:16, spin:8, skate/eight:16, hiphop4/weave:8, greeting:8"
-TITLES = {"arms": "Arm waves", "dancing": "Freestyle", "excited": "Cheering", "greeting": "Greeting", "hiphop2": "Hip hop with kicks", "hiphop3": "Hip hop", "hiphop4": "Popping", "hiphop5": "Down low",
-          "maraschino": "Maraschino step", "northern": "Northern soul", "rumba": "Rumba", "samba": "Samba", "ride": "Riding the beat", "skate": "Skating", "spin": "Spin", "carve": "Carving"}
+BEFORE = "guitar@5.88/circle:8, locking@3.98/weave:8, hiphop3@0.84/weave:8, hiphop4@2.2:8, skate/eight:16, house@9.82/weave:8, jump:8, shuffle@0.66:8"
+AFTER = "robot@8.42/circle:8, jump:8, guitar@4.06/circle:8, slide-mirror@5.72/weave:8, skate/eight:16, wave@0.76/circle:8, fistpump:4, bow:4"
+TITLES = {"guitar": "Guitar solo", "robot": "The robot", "locking": "Locking", "wave": "The wave", "slide": "Slides", "house": "House", "shuffle": "Shuffle", "moonwalk": "Moonwalk", "fistpump": "Fist pump", "bow": "Thank you", "arms": "Arm waves", "dancing": "Freestyle", "excited": "Cheering", "greeting": "Greeting", "hiphop2": "Hip hop with kicks", "hiphop3": "Hip hop", "hiphop4": "Popping", "hiphop5": "Down low",
+          "maraschino": "Maraschino step", "northern": "Northern soul", "rumba": "Rumba", "samba": "Samba", "ride": "Riding the beat", "skate": "Skating", "spin": "Spin", "jump": "360° in the air", "carve": "Carving"}
 
 
 def section(L, home, z, word, room=None):
@@ -500,14 +554,16 @@ def section(L, home, z, word, room=None):
             way = ""
         elif key == "spin":
             m, want = ride(bars(L["excited"], b), home, z, turn=max(1, round(b / 4)) * full(b, 0.6), down=0.10, ease=0.6), None
+        elif key == "jump":                                       # one every four beats, each landing on the third
+            m, want = bars(join([leap(home, z, seconds=4 * BEAT + OVER, land=3 * BEAT, spin=2 * math.pi * (1 if i % 2 == 0 else -1)) for i in range(max(1, b // 4))], OVER), b), None
         elif key == "carve":
             k = max(1, round(n / 2.6))
             m, want = carve(home, z, [(n / k, 1.7, 1.25 if i % 2 else -1.25, (0, 0, 0)) for i in range(k)]), None
         else:
-            raise ValueError("There is no move called \"%s\". There are: %s" % (key, ", ".join(sorted(list(L) + ["ride", "skate", "spin", "carve"]))))
+            raise ValueError("There is no move called \"%s\". There are: %s" % (key, ", ".join(sorted(list(L) + ["ride", "skate", "spin", "jump", "carve"]))))
     if way:
         v, w = path(way, len(m.p))
-        v = v * (1.0 if key == "ride" else 0.7)
+        v = v * (1.0 if key == "ride" else 0.75)
         m = travel(m, v, w, home, z)
         want = None if way == "circle" else want
     return TITLES.get(key, key), mirror(m) if mir else m, want, b
@@ -518,7 +574,8 @@ def race_skate(home, z, v, w):
     m = hold(home, len(v) * DT, z)
     e = (v.abs() / 0.8).clamp(0, 1)
     m = M(m.p[:len(v)], m.u[:len(v)], m.q[:len(v)])
-    return stroke(travel(m, v, w, home, z), v, e)
+    t = torch.arange(len(v)) * DT / BEAT
+    return stroke(travel(m, v, w, home, z, grip=5.5), v, e, smooth((t % 8 >= 2).float(), 5))          # two easy pushes, then double time
 
 
 def playlist(L, home, z, text, total=None):
@@ -605,7 +662,7 @@ def tmvY(Y, v):
 
 
 W = dict(alive=0.6, arms=1.4, trunk=0.7, legs=0.5, hands=1.8, tall=0.7, lean=0.9, face=0.8, place=0.9, pace=0.6, feet=0.9, speed=0.5,
-         rate=-0.10, acc=-2e-7, tau=-4e-7, limits=-1.0, slip=-0.15, fall=-150.0)
+         rate=-0.10, acc=-2e-7, tau=-4e-7, limits=-1.0, slip=-0.15, fall=-150.0, fly=2.5)
 K, OX, OY, OYAW = range(4)
 
 
@@ -616,6 +673,7 @@ class DanceTask:
         """moves: [(name, M)], the first `len(shows)` of them the show"""
         self.moves, self.marks, self.share, self.extra_scene = moves, marks or [], share, extra_scene or {}
         self.whole = None                 # an exam: the row of the table each robot starts from; it goes on to the end of that move
+        self.rungs, self.rung = None, 0   # a ladder: the rung each move belongs to; the next one opens when this one is mastered
         self.spot = None                  # an exam: where on the floor each robot begins and which way it faces (x, y, yaw)
 
     def scene(self):
@@ -637,14 +695,26 @@ class DanceTask:
         o = torch.zeros(R.n, device=dev)
         for (name, m), a, T in zip(self.moves, R.start, R.len):
             if not name.startswith("show"):
-                o[a:a + max(1, T - 60)] = 1.0
+                o[a:a + max(1, T - 60)] = 6.0 if name.startswith("leap") else 1.0          # (short and hard: it counts for more)
         s = self.share if float(o.sum()) > 0 and float(p.sum()) > 0 else (1.0 if float(p.sum()) > 0 else 0.0)
         self.p = s * p / sh + (1 - s) * o / o.sum().clamp(min=1)
+        self.climb(self.rung)
         n = lambda k, v: torch.full((k,), v, device=dev)   # noqa: E731
         self.nz = torch.cat([n(3, 0.08), n(3, 0.05), n(3, 0.03), n(18, 0.01), n(NJ, 0.05), n(NJ, 0.0), n(1, 0.01), n(len(FWD) * 29, 0.0), n(18, 0.01), n(4, 0.0), n(NJ, 0.04), n(2, 0.1)])
         t = lambda f: torch.tensor([i for i, j in enumerate(JOINTS) if f(j)], device=dev)   # noqa: E731
         self.i_arm, self.i_leg = t(lambda j: "shoulder" in j or "elbow" in j), t(lambda j: "hip" in j or "knee" in j)
         self.err = {k: torch.zeros(w.n, device=dev) for k in ("arm", "hand", "place")}
+
+    def climb(self, k):
+        """open rung k: more than half of the starts on it, the rest on what it knows already"""
+        if self.rungs is None:
+            return
+        self.rung, R = k, self.ref
+        a, b = torch.zeros(R.n, device=self.dev), torch.zeros(R.n, device=self.dev)
+        for g, i, T, name in zip(self.rungs, R.start, R.len, R.names):          # (a jump is short: it counts for more)
+            (a if g == k else b)[i:i + max(1, T - 60)] = (12.0 if name.startswith("jump") else 1.0) if g <= k else 0.0
+        self.top = round(max(float(R.T[i:i + T, 4].abs().max()) for g, i, T in zip(self.rungs, R.start, R.len) if g == k), 1)
+        self.p = (0.6 * a / a.sum() + 0.4 * b / b.sum()) if float(b.sum()) > 0 else a / a.sum()
 
     def place(self, w, idx, t):
         k, dev, R = idx.numel(), self.dev, self.ref
@@ -673,11 +743,13 @@ class DanceTask:
         Rm = rotmat(q[:, 3:7])
         z = torch.zeros(k, 3, device=dev)
         _, rim, _, _ = self.body.wheels(S(z, q[:, 3:7], z, z, q[:, 7:7 + NJ], q[:, 7:7 + NJ] * 0), Rm)
-        q[:, 2] = -rim[:, :, 3, 2].amin(1) + 0.003
+        air = r["low"].amin(-1)                                    # or in the air, if the move is
+        q[:, 2] = -rim[:, :, 3, 2].amin(1) + 0.003 + air
         qv = torch.zeros(k, 6 + len(ALL), device=dev)
         v = r["vel"]
         yw = yaw0 + r["yaw"]
         qv[:, 0], qv[:, 1] = torch.cos(yw) * v[:, 0] - torch.sin(yw) * v[:, 1], torch.sin(yw) * v[:, 0] + torch.cos(yw) * v[:, 1]
+        qv[:, 2] = v[:, 2] * (air > 0.01)
         qv[:, 5] = r["wz"]
         qv[:, 6:6 + NJ] = r["qd"].clamp(-15, 15)
         return q, qv, aux
@@ -760,12 +832,16 @@ class DanceTask:
 
     def fallen(self, s, L, aux):
         r, p, y, d, tilt = self.off(s, L, aux)
-        return (s.pos[:, 2] < 0.42) | (tilt > 0.6) | (d > 1.0)
+        return (s.pos[:, 2] < 0.42) | (tilt > 0.6) | (d > 1.0) | (self.missed(s, r, p) > 0)
+
+    def missed(self, s, r, p):
+        """a jump that stays on the ground is a failure too: more than 0 when the body is far below where the jump should have it"""
+        return torch.where(r["low"].amin(-1) > 0.12, p[:, 2] - s.pos[:, 2] - 0.17, torch.full_like(p[:, 2], -1.0))
 
     def fall_soft(self, s, L, aux):
         r, p, y, d, tilt = self.off(s, L, aux)
         a, b, c = torch.sigmoid((0.42 - s.pos[:, 2]) / 0.03), torch.sigmoid((tilt - 0.6) / 0.06), torch.sigmoid((d - 1.0) / 0.04)
-        return 1 - (1 - a) * (1 - b) * (1 - c)
+        return 1 - (1 - a) * (1 - b) * (1 - c) * (1 - torch.sigmoid(self.missed(s, r, p) / 0.015))
 
     def reward(self, s0, L0, s, L, a, ap, cmd, aux, fall, parts=False):
         B = self.body
@@ -790,7 +866,8 @@ class DanceTask:
         side = (vc * L["ax"]).sum(-1)
         dv = ((s.jv - r["qd"]) ** 2)[:, self.i_arm].mean(-1)
         tau = B.torque(s, a)
-        T = dict(alive=torch.ones_like(d), arms=torch.exp(-e2[:, self.i_arm].mean(-1) / 0.08), trunk=torch.exp(-e2[:, :2].mean(-1) / 0.04), legs=torch.exp(-e2[:, self.i_leg].mean(-1) / 0.06),
+        up = (want.amin(-1) > 0.03).float()
+        T = dict(fly=up * torch.exp(-(p[:, 2] - s.pos[:, 2]) ** 2 / 0.02), alive=torch.ones_like(d), arms=torch.exp(-e2[:, self.i_arm].mean(-1) / 0.08), trunk=torch.exp(-e2[:, :2].mean(-1) / 0.04), legs=torch.exp(-e2[:, self.i_leg].mean(-1) / 0.06),
                  hands=torch.exp(-(D[:, :2].mean(-1) + 0.5 * D[:, 2:4].mean(-1) + 0.5 * D[:, 4]) / 0.03), tall=torch.exp(-(p[:, 2] - s.pos[:, 2]) ** 2 / 0.004), lean=torch.exp(-tilt / 0.04),
                  face=torch.exp(-(1 - torch.cos(dy)) / 0.06), place=torch.exp(-d ** 2 / 0.06), pace=torch.exp(-((v - vr) ** 2).sum(-1) / 0.15), feet=torch.exp(-((low - want) ** 2).sum(-1) / 0.001 - D[:, 5:].mean(-1) / 0.04),
                  speed=torch.exp(-dv / 4.0), rate=((a - ap) ** 2).sum(-1), acc=(((s.jv - s0.jv) / DT) ** 2).sum(-1), tau=(tau ** 2).sum(-1), limits=(F.relu(B.slo - s.q) + F.relu(s.q - B.shi)).sum(-1),
@@ -849,9 +926,17 @@ class Board:
         t = list(self.tests)
         fin = 100 * sum(1 for x in t if x[0]) / max(1, len(t))
         r = {"finish_pct": round(fin, 1), "tests": len(t), "reward": round(g.get("rew", 0) / DT, 3), "joint_deg": round(g.get("arm", 0), 1), "hand_cm": round(g.get("hand", 0), 1), "place_cm": round(g.get("place", 0), 1)}
-        return r, ((round(fin - 1.5 * r["hand_cm"], 2),) if len(t) >= 64 else None)
+        T, key = w.task, (round(fin - 1.5 * r["hand_cm"], 2),)
+        if T.rungs is not None:
+            r["speed_ms"], key = T.top, (T.rung,) + key
+            if len(t) >= 64 and fin >= 92 and r["place_cm"] < 14 and T.rung + 1 < len(LADDER):
+                T.climb(T.rung + 1)
+                self.tests.clear()
+        return r, (key if len(t) >= 64 else None)
 
     def words(self, r):
+        if "speed_ms" in r:
+            return "Tracks at up to %.1f m/s · %.0f%% stay up · hands within %.0f cm" % (r["speed_ms"], r["finish_pct"], r["hand_cm"])
         return "%.0f%% keep dancing · hands within %.0f cm" % (r["finish_pct"], r["hand_cm"])
 
 
@@ -896,24 +981,37 @@ def task(files, only=None, before=None, after=None, plan=None):
     moves = [("show", seq), ("show-mirror", mirror(seq))]
     clips = [(n, c) for n, c in L.items() if only is None or n in only]
     moves += [("skate", skate(h, z, 16, speed=1.3)), ("skate-turn", skate(h, z, 16, speed=0.9, turn=0.7)), ("skate-slow", skate(h, z, 12, speed=0.4))]
-    moves += [("race-%d" % i, race(h, z, i)) for i in range(1, 5)]          # (it keeps on skating while it learns to dance)
+    moves += [("race-%d" % i, race(h, z, i, top=(3.2, 4.0, 4.7, 5.4)[i - 1], grip=(4.2, 5.0, 5.8, 6.3)[i - 1])) for i in range(1, 5)]          # (it keeps on skating while it learns to dance)
     moves += [("carve", carve(h, z, [(1.0, 0.0, 0.0, (0, 0, 0))] + [(2.0, 1.8, 1.1 if i % 2 else -1.1, (0, 0, 0)) for i in range(6)] + [(1.5, 0.0, 0.0, (0, 0, 0))]))]
+    for i, (hh, sp) in enumerate(JUMPS):          # jumps, from a hop to a whole turn in the air
+        moves += [("leap-%d" % i, leap(h, z, hh, 2 * math.pi * sp)), ("leap-%d-mirror" % i, mirror(leap(h, z, hh, 2 * math.pi * sp)))]
     moves += clips + [(n + "-mirror", mirror(c)) for n, c in clips] + mixes(L, h, z)
     return DanceTask(moves, marks)
 
 
-def school(files):
+JUMPS = [(0.06, 0.0), (0.12, 0.0), (0.14, 0.25), (0.18, 0.5), (0.21, 0.75), (0.24, 1.0), (0.26, 1.0)]          # height (m), turns in the air: a little more on every rung
+LADDER = [(2.2, 3.4), (2.7, 3.4), (3.2, 4.2), (3.7, 4.8), (4.2, 5.3), (4.7, 5.8), (5.4, 6.3)]          # the skating school: top speed (m/s), sideways pull in the curves (m/s2)
+
+
+def school(files, rung=0):
     """the skating school: fast tracks with curves, before any dance. Here it learns to be at ease on its wheels: to lean, to push off, to glide"""
     import atlas_body as A
     m, home = A.build(files)
     B = A.Body(m, home, torch.device("cpu"))
     h, z = B.default_all, B.stand
-    moves = [("fast track %d" % i, race(h, z, 100 + i, top=2.2 if i < 4 else 2.7)) for i in range(16)]
+    moves, level = [], []
+    for k, (top, grip) in enumerate(LADDER):                      # every rung: faster, and with sharper curves
+        moves += [("track at %.1f m/s, %d" % (top, i), race(h, z, 100 + 10 * k + i, top=top, grip=grip)) for i in range(8)]
+        level += [k] * 8
+        j = leap(h, z, JUMPS[k][0], 2 * math.pi * JUMPS[k][1])
+        moves += [("jump %d" % k, j), ("jump %d, mirrored" % k, mirror(j))]
+        level += [k] * 2
     moves += [("strokes", skate(h, z, 16, speed=1.3)), ("strokes, slow", skate(h, z, 12, speed=0.5)), ("strokes in a curve", skate(h, z, 16, speed=1.1, turn=0.6))]
     for way in ("circle", "eight"):
         v, w = path(way, 500)
         moves += [("skating a " + way, race_skate(h, z, v, w)), ("skating a %s, mirrored" % way, race_skate(h, z, v, -w))]
     moves += [("stand", hold(h, 6.0, z))]
     T = DanceTask(moves)
-    T.school = True
+    T.rung = rung
+    T.school, T.rungs = True, level + [2 if n.startswith("skating a") else 0 for n, _ in moves[len(level):]]
     return T

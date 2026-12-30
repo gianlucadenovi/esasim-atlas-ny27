@@ -105,6 +105,111 @@
             "in": "repo"
         },
         {
+            "path": "animations/Backflip.fbx",
+            "size": 862016,
+            "sha256": "bfa827fd5dfc10c83bcc9d569b77988a6e9b5222e439b12a0ee898bacfa6b298",
+            "zip": "assets/animations/Backflip.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Breakdance Freeze Var 4.fbx",
+            "size": 931024,
+            "sha256": "0b2fa982ff0cce9c3180b32c3fa84e949afcb62c4efb5a8cc04bfbb589a85a9a",
+            "zip": "assets/animations/Breakdance Freeze Var 4.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Cartwheel.fbx",
+            "size": 781392,
+            "sha256": "029fc257b364367efa5950554fa99bbd7e32a2291e3926960ff5f36ecc442051",
+            "zip": "assets/animations/Cartwheel.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Fist Pump.fbx",
+            "size": 820736,
+            "sha256": "8c355aa8e546807517df7fa73bb203908004d93b3263c49a381d15aee32df0c0",
+            "zip": "assets/animations/Fist Pump.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Front Twist Flip.fbx",
+            "size": 579664,
+            "sha256": "b72efdf679f4a6320ced7d84a2737aaf90b7b0e61524f0434e956983b6dcf105",
+            "zip": "assets/animations/Front Twist Flip.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Guitar Playing.fbx",
+            "size": 1917456,
+            "sha256": "116980fc44f14ce303e77583623de1c0160435662f9f1ade9ce452ea5ddf9236",
+            "zip": "assets/animations/Guitar Playing.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/House Dancing.fbx",
+            "size": 3111680,
+            "sha256": "e46b8165d9265a5361e8c6a12dfa3da1e4ba261ca6435a16ec655843dce1c35e",
+            "zip": "assets/animations/House Dancing.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Locking Hip Hop Dance.fbx",
+            "size": 2514416,
+            "sha256": "b95fa3e51ce9f0277de05d22fe595cbcaffe2794d04cefae1e25b906e447a997",
+            "zip": "assets/animations/Locking Hip Hop Dance.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Moonwalk.fbx",
+            "size": 432992,
+            "sha256": "2a509fdc18604022d2645d92bfd4b7ac8cd7ba81c9b88bd4f52f504f58129d89",
+            "zip": "assets/animations/Moonwalk.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Quick Formal Bow.fbx",
+            "size": 657920,
+            "sha256": "6f234127d043d2d8315d61bf61f7db69dd22557a30039d69d8b4ad596882e4c2",
+            "zip": "assets/animations/Quick Formal Bow.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Robot Hip Hop Dance.fbx",
+            "size": 2371344,
+            "sha256": "3124d6500b51404f873be2c23af77986f8f720ac3c65eb3e08b8dbd8fd293b0f",
+            "zip": "assets/animations/Robot Hip Hop Dance.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Shuffling.fbx",
+            "size": 1250368,
+            "sha256": "c23b0faffce25e46ba845a01dcbe47d2962d87a035279dd176610aae59cfc42e",
+            "zip": "assets/animations/Shuffling.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Slide Hip Hop Dance.fbx",
+            "size": 2531616,
+            "sha256": "44945eed6fde7c82df8ea0419f6a1e800f27a16d839c354c881044f029716b46",
+            "zip": "assets/animations/Slide Hip Hop Dance.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Wave Hip Hop Dance (1).fbx",
+            "size": 2360720,
+            "sha256": "b2e5cfdf83cea78305d0cfe52f59a0fd0c90de0ccf69fc4a1b3f33ad925cd358",
+            "zip": "assets/animations/Wave Hip Hop Dance (1).fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Wave Hip Hop Dance.fbx",
+            "size": 2360720,
+            "sha256": "4164d0dacac6311af7e6bce966d6bb5cbc37ed1c79ca295474210ced1b5579c7",
+            "zip": "assets/animations/Wave Hip Hop Dance.fbx",
+            "in": "repo"
+        },
+        {
             "path": "armchair_413536033.glb",
             "size": 4016,
             "sha256": "eb58eaab0947d01d40bc1a063ace2704c1935efb4b9019b53178f382d32655b5",
@@ -1261,15 +1366,15 @@
         },
         {
             "path": "film/film.py",
-            "size": 23945,
-            "sha256": "f2b267bcb118e4398e53e28a5de376d2ee5b0b848e9ecf9d6c7aeb91fcce11f0",
+            "size": 24809,
+            "sha256": "9691a25cbc97a16428a696e5e4117b56a647f0862c56758c2c2ddcce1154d081",
             "zip": "assets/film/film.py",
             "in": "repo"
         },
         {
             "path": "film/film_base.py",
-            "size": 23344,
-            "sha256": "b0f51d5047aeadab79c9d613bd558dec0269fdd5d9aca00f509c90402d484838",
+            "size": 24451,
+            "sha256": "d00e72c16209e96547f7d537d94518abe1129e8cb80ad31c5df30b2acf8a0253",
             "zip": "assets/film/film_base.py",
             "in": "repo"
         },
@@ -1289,8 +1394,8 @@
         },
         {
             "path": "film/film_house.py",
-            "size": 21245,
-            "sha256": "eb03bdb2016db0b59410ec413af9fb7aa7dcbd251341651897889ae0bbbeb236",
+            "size": 39584,
+            "sha256": "8558ce1be66a6b276684aa0addeaf55a74f7fc0150c25581201d3e0c7cc30294",
             "zip": "assets/film/film_house.py",
             "in": "repo"
         },
@@ -1310,8 +1415,8 @@
         },
         {
             "path": "film/tex.py",
-            "size": 20390,
-            "sha256": "346deb9a68bf37b67cf3749890c3a199605e2d12ef004d37d7c930d7910f6d5a",
+            "size": 25335,
+            "sha256": "57c5eee004e49d23b984131f29b2344081b95974d7fc5dc19650c2c4f81bb8f5",
             "zip": "assets/film/tex.py",
             "in": "repo"
         },
@@ -1408,8 +1513,8 @@
         },
         {
             "path": "lib/atlas_body.py",
-            "size": 17167,
-            "sha256": "362f8a463d150663d2c3ec963987aaa7cf9668dffaeb0c8b8e778c895a02c017",
+            "size": 17240,
+            "sha256": "a48def927536c93bc5225f0ed35d8e5c85a80c4937a33081c948a9c3a1f4ee35",
             "zip": "assets/lib/atlas_body.py",
             "in": "repo"
         },
@@ -1422,15 +1527,15 @@
         },
         {
             "path": "lib/atlas_dance.py",
-            "size": 47727,
-            "sha256": "a4069b309e8bd92a68f20c7aef6b5f6b6bbb9212563ff158b316170e087aaa82",
+            "size": 55970,
+            "sha256": "3489167ed1fedef4a33ed46a8086f1a6906449f3f7379de2a734288db801a587",
             "zip": "assets/lib/atlas_dance.py",
             "in": "repo"
         },
         {
             "path": "lib/atlas_learn.py",
-            "size": 27092,
-            "sha256": "5cee9f7906175439625243b12c17bdab8f99f9adc180789e74eb281314055602",
+            "size": 28481,
+            "sha256": "6b848896d3b8ce1291f30e5baa36cce3f1f87b06aea90d85c2dbb893dfb650f4",
             "zip": "assets/lib/atlas_learn.py",
             "in": "repo"
         },
@@ -1443,8 +1548,8 @@
         },
         {
             "path": "lib/atlas_run.py",
-            "size": 6837,
-            "sha256": "163f0b1215d0dc2541d46d3b26adf02ce1d6826d4dadcd883ac432655c6df715",
+            "size": 7331,
+            "sha256": "b1afb5c54b94f7b68a4559e4afc9d76e32b6080564162f3adb10d768884bf8e1",
             "zip": "assets/lib/atlas_run.py",
             "in": "repo"
         },
@@ -1499,29 +1604,43 @@
         },
         {
             "path": "motions/moves-2.json",
-            "size": 45950,
-            "sha256": "988528946e634f345501fd666bfdb2d9adfd4e111aa82e2ecd2e8c274274bf01",
+            "size": 61744,
+            "sha256": "05d1b8e6f925d8e90d68644701e23c33a1d5ba9442a796065a6f4fa92a5b9bc3",
             "zip": "assets/motions/moves-2.json",
             "in": "repo"
         },
         {
             "path": "motions/moves-3.json",
-            "size": 47922,
-            "sha256": "eff825afe48310865c1097cf99315873355ad3afea6a73f45465adfee00aa086",
+            "size": 53178,
+            "sha256": "941e7579e0e5c5c5ea47852ff3330a3aba533094491f8ec539e915a7c8db6df8",
             "zip": "assets/motions/moves-3.json",
             "in": "repo"
         },
         {
             "path": "motions/moves-4.json",
-            "size": 23952,
-            "sha256": "7c703bdbd076b2dd7277dde4192c5dbac9300b6346929ced36195989b2c91d76",
+            "size": 53742,
+            "sha256": "05008a50d4b1257b04c7fe5d26b6b26a422f5ed1d4ac1ca7cc7bbe6cf52568f9",
             "zip": "assets/motions/moves-4.json",
             "in": "repo"
         },
         {
+            "path": "motions/moves-5.json",
+            "size": 45519,
+            "sha256": "9e427b6e09b41f7f95030914bd999c1dbcc7d0cdea2f1edc87822d07136308ec",
+            "zip": "assets/motions/moves-5.json",
+            "in": "repo"
+        },
+        {
+            "path": "motions/moves-6.json",
+            "size": 44411,
+            "sha256": "643c655398e2db4813fc7f575af5a6d5be11a682213c0e045f027bfeccb3cd09",
+            "zip": "assets/motions/moves-6.json",
+            "in": "repo"
+        },
+        {
             "path": "music/show.mp3",
-            "size": 3260751,
-            "sha256": "97ffb195de7f4f4463446b8f265a64c342bd9f0b16700ecf41faf6af3775a399",
+            "size": 3260752,
+            "sha256": "35c2446762797c89badd6c41cade049803d9a15a71e4d113a698eea78e105852",
             "zip": "assets/music/show.mp3",
             "in": "repo"
         },
@@ -1621,6 +1740,27 @@
             "size": 1926057,
             "sha256": "2dc26bfadb472c31b61c9a0c4e5a2144c53a64fd41f40c3bd2d6c2ec64939cec",
             "zip": "assets/policies/basics/atlas_basics.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/dance/atlas_dance.pt",
+            "size": 13181881,
+            "sha256": "29b2807172716e25c264a6ec8494dc250ea51dc6e8774f809de79a24cc2c5366",
+            "zip": "assets/policies/dance/atlas_dance.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/dance/curve_dance.json",
+            "size": 466354,
+            "sha256": "f81020065ccaead9e36dbdf37aa1584e21f07bc3bdc69a1c0f1cf5dde366f2a9",
+            "zip": "assets/policies/dance/curve_dance.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/skate/atlas_dance.pt",
+            "size": 13181881,
+            "sha256": "d1517771e98312b1873ede15b58f9b6a1695904bfec92a9d59606772f1823570",
+            "zip": "assets/policies/skate/atlas_dance.pt",
             "in": "repo"
         },
         {
@@ -2051,6 +2191,13 @@
             "in": "repo"
         },
         {
+            "path": "textures/esacode-logo.png",
+            "size": 25614,
+            "sha256": "5165bee68f3a011323761eb87cfae64a9f5076c092c6f27f2627a1a1820c1091",
+            "zip": "assets/textures/esacode-logo.png",
+            "in": "repo"
+        },
+        {
             "path": "toolbox_413536033.glb",
             "size": 4892,
             "sha256": "0c6172394245ef20d7bc78e0b2347a028b66b657978d88ac9add0075d2915231",
@@ -2077,7 +2224,105 @@
             "sha256": "6a4a3af5b0c449a218beeb6232eed3077fbd0e8fcb85335146afe5c07c29ad3b",
             "zip": "assets/traffic-cone_413536033.prop.json",
             "in": "repo"
+        },
+        {
+            "path": "warehouse/set-atlas.gz",
+            "size": 56133,
+            "sha256": "b8ade809a5967c0dddd11ae363cec366f7d27f4c23b955fe3fbb7647840907b5",
+            "zip": "assets/warehouse/set-atlas.gz",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-carton-color.jpg",
+            "size": 117289,
+            "sha256": "31dc8269c58a5a456f3d151b6e24326ff590308ef9f1f655d3383bbecee6b162",
+            "zip": "assets/warehouse/set-carton-color.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-cellsign.jpg",
+            "size": 18293,
+            "sha256": "10df190fccb2db660746e2f6bc5f4641c4e033266f6bc52b7aacf0d97c343052",
+            "zip": "assets/warehouse/set-cellsign.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-chest.jpg",
+            "size": 12134,
+            "sha256": "ff043ae829858662ee958b7b1752208c300df1ba6e51fdcd1d30114b5e84afe0",
+            "zip": "assets/warehouse/set-chest.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-concrete-color.jpg",
+            "size": 183888,
+            "sha256": "469a29921810b030486405baece9b3da98dd5f91156d8c01acdc190dead6a1c1",
+            "zip": "assets/warehouse/set-concrete-color.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-concrete-normal.jpg",
+            "size": 107188,
+            "sha256": "2ca8ce376b79d57a5287c4bf731b6f0710c921456607303faa99c904e7fb5ee0",
+            "zip": "assets/warehouse/set-concrete-normal.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-danger.jpg",
+            "size": 35081,
+            "sha256": "9bf3879f72273608ff03d330d0a52feb90cb839382916f76f9ce95acab5b6fb5",
+            "zip": "assets/warehouse/set-danger.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-floor-marks.jpg",
+            "size": 95643,
+            "sha256": "aea7607ec4ae0d2e9ef9ac70fc8b61251483a1efb15f47e87f1eaeb1109e3de8",
+            "zip": "assets/warehouse/set-floor-marks.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-tags.jpg",
+            "size": 23580,
+            "sha256": "b7ed35d43585718e05006e2ebc31b4784c95b76cc9f83c9ea52447f312ec5910",
+            "zip": "assets/warehouse/set-tags.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-trees.jpg",
+            "size": 10047,
+            "sha256": "085efbea4b9e042c61292cc4cbd00953d60f42ce2d1991ed842ace025c747f97",
+            "zip": "assets/warehouse/set-trees.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-waffle.jpg",
+            "size": 109890,
+            "sha256": "a47d5c052d071af849e7b791e7cf4a1aa93e06f05723b5f831870cd9d99b7040",
+            "zip": "assets/warehouse/set-waffle.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-warehouse.gz",
+            "size": 606380,
+            "sha256": "10bc1ea6c9a4d3af05733ffb8c91203298c5a6be7d48a96247659d318d3492d8",
+            "zip": "assets/warehouse/set-warehouse.gz",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-warn.jpg",
+            "size": 36647,
+            "sha256": "fffaf115b0b257bca46bf3519de22ea3af501baa12e76900e7d36ef16674d9f9",
+            "zip": "assets/warehouse/set-warn.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-wood-color.jpg",
+            "size": 38371,
+            "sha256": "5f65e8f07868764c8252e9871cb0446ce6d9282f66cd83b071654ccd6342ee86",
+            "zip": "assets/warehouse/set-wood-color.jpg",
+            "in": "repo"
         }
     ],
-    "saved": "2026-12-28T20:33:01+00:00"
+    "saved": "2026-12-30T07:03:30+00:00"
 }
