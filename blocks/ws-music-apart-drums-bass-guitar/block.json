@@ -1,0 +1,38 @@
+{
+    "id": "ws-music-apart-drums-bass-guitar",
+    "version": "1",
+    "name": "Music apart: drums, bass, guitar",
+    "category": "AI",
+    "icon": "waveform",
+    "side": "backend",
+    "customizable": true,
+    "summary": "Separates finished music into drums, bass, guitar, piano, voice and the rest with Demucs, to arrange a soundtrack anew from several takes.",
+    "help": "Wire one or more pieces of music. For each it gives six mp3 files, named piece__drums.mp3, piece__bass.mp3, piece__guitar.mp3 and so on. The first run downloads Demucs into a Python of its own in the worker's cache (about 3 GB).",
+    "inputs": [
+        {
+            "id": "music",
+            "label": "Music",
+            "type": "files",
+            "many": true,
+            "help": "mp3, wav, flac or m4a"
+        }
+    ],
+    "outputs": [
+        {
+            "id": "stems",
+            "label": "The parts",
+            "type": "files",
+            "formats": [
+                "mp3"
+            ]
+        }
+    ],
+    "params": [],
+    "hardware": [
+        "cpu",
+        "nvidia"
+    ],
+    "esasim": {
+        "version": 1
+    }
+}

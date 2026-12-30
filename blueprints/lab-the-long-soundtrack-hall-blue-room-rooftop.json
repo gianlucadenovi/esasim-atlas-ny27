@@ -1,0 +1,237 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 327
+    },
+    "name": "Lab · The long soundtrack: hall, blue room, rooftop",
+    "description": "Three new movements in the style of sample A (E minor, 100 BPM) for the five-minute show.",
+    "published_version": 1,
+    "updated": "2026-12-30 08:22:59",
+    "graph": {
+        "nodes": [
+            {
+                "id": "roof",
+                "type": "ws-text-to-music",
+                "x": -420,
+                "y": 0,
+                "params": {
+                    "prompt": "Explosive big beat electronic rock, crunchy live breakbeat drums at full power, fat distorted guitar and bass riff in unison, soaring lead guitar melody, sirens, cocky swagger, euphoric rooftop party at night, instantly catchy riff, punchy modern mix, maximum energy, instrumental",
+                    "model": "ACE-Step 1.5 XL SFT · 4B · best quality, 50 steps (GPU)",
+                    "count": 1,
+                    "seconds": 106,
+                    "seed": 3027,
+                    "bpm": 100,
+                    "key": "E minor",
+                    "lyrics": "[drop - guitar and bass riff, full drums]\n\n[lead guitar melody over the riff]\n\n[funky bass and drums groove]\n\n[breakdown - filtered riff, tension building]\n\n[final drop - bigger, double energy]\n\n[lead guitar solo]\n\n[riff - all together]",
+                    "language": "en",
+                    "device": "CPU",
+                    "quant": "None (full precision)",
+                    "stream_live": true,
+                    "token": ""
+                },
+                "title": "The rooftop"
+            },
+            {
+                "id": "hall",
+                "type": "ws-text-to-music",
+                "x": -420,
+                "y": 260,
+                "params": {
+                    "prompt": "Funky big beat electronic rock, crunchy live breakbeat drums, slap bass groove, scratchy filter sweeps, turntable cuts, short distorted guitar stabs, playful and cocky, danceable, instantly catchy bass riff, punchy modern mix, high energy, instrumental",
+                    "model": "ACE-Step 1.5 XL SFT · 4B · best quality, 50 steps (GPU)",
+                    "count": 1,
+                    "seconds": 77,
+                    "seed": 3031,
+                    "bpm": 100,
+                    "key": "E minor",
+                    "lyrics": "[funky bass and drums groove]\n\n[guitar stabs and scratches]\n\n[drum solo - percussion break]\n\n[bass riff - bigger]\n\n[riff - lead guitar melody]",
+                    "language": "en",
+                    "device": "CPU",
+                    "quant": "None (full precision)",
+                    "stream_live": true,
+                    "token": ""
+                },
+                "title": "Around the hall"
+            },
+            {
+                "id": "blue",
+                "type": "ws-text-to-music",
+                "x": -420,
+                "y": 520,
+                "params": {
+                    "prompt": "Dark heavy big beat, half time breakbeat drums, deep growling synth bass, eerie blue neon atmosphere, filtered distorted guitar, sirens far away, tension rising, menacing swagger, punchy modern mix, instrumental",
+                    "model": "ACE-Step 1.5 XL SFT · 4B · best quality, 50 steps (GPU)",
+                    "count": 1,
+                    "seconds": 48,
+                    "seed": 3037,
+                    "bpm": 100,
+                    "key": "E minor",
+                    "lyrics": "[half time - heavy bass riff]\n\n[breakdown - eerie, filtered]\n\n[build up - rising tension]",
+                    "language": "en",
+                    "device": "CPU",
+                    "quant": "None (full precision)",
+                    "stream_live": true,
+                    "token": ""
+                },
+                "title": "The blue room"
+            },
+            {
+                "id": "ears",
+                "type": "ws-music-takes-listen-rate-download",
+                "x": 200,
+                "y": 0,
+                "params": {
+                    "autoplay": false,
+                    "volume": 80
+                },
+                "title": "The rooftop: listen"
+            },
+            {
+                "id": "ears2",
+                "type": "ws-music-takes-listen-rate-download",
+                "x": 200,
+                "y": 260,
+                "params": {
+                    "autoplay": false,
+                    "volume": 80
+                },
+                "title": "Around the hall: listen"
+            },
+            {
+                "id": "ears3",
+                "type": "ws-music-takes-listen-rate-download",
+                "x": 200,
+                "y": 520,
+                "params": {
+                    "autoplay": false,
+                    "volume": 80
+                },
+                "title": "The blue room: listen"
+            }
+        ],
+        "edges": [
+            {
+                "id": "roof.music>ears.music",
+                "from": {
+                    "node": "roof",
+                    "port": "music"
+                },
+                "to": {
+                    "node": "ears",
+                    "port": "music"
+                }
+            },
+            {
+                "id": "roof.mp3>ears.mp3",
+                "from": {
+                    "node": "roof",
+                    "port": "mp3"
+                },
+                "to": {
+                    "node": "ears",
+                    "port": "mp3"
+                }
+            },
+            {
+                "id": "roof.telemetry>ears.live",
+                "from": {
+                    "node": "roof",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "ears",
+                    "port": "live"
+                }
+            },
+            {
+                "id": "hall.music>ears2.music",
+                "from": {
+                    "node": "hall",
+                    "port": "music"
+                },
+                "to": {
+                    "node": "ears2",
+                    "port": "music"
+                }
+            },
+            {
+                "id": "hall.mp3>ears2.mp3",
+                "from": {
+                    "node": "hall",
+                    "port": "mp3"
+                },
+                "to": {
+                    "node": "ears2",
+                    "port": "mp3"
+                }
+            },
+            {
+                "id": "hall.telemetry>ears2.live",
+                "from": {
+                    "node": "hall",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "ears2",
+                    "port": "live"
+                }
+            },
+            {
+                "id": "blue.music>ears3.music",
+                "from": {
+                    "node": "blue",
+                    "port": "music"
+                },
+                "to": {
+                    "node": "ears3",
+                    "port": "music"
+                }
+            },
+            {
+                "id": "blue.mp3>ears3.mp3",
+                "from": {
+                    "node": "blue",
+                    "port": "mp3"
+                },
+                "to": {
+                    "node": "ears3",
+                    "port": "mp3"
+                }
+            },
+            {
+                "id": "blue.telemetry>ears3.live",
+                "from": {
+                    "node": "blue",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "ears3",
+                    "port": "live"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": {
+                "ears": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 6,
+                    "h": 7
+                },
+                "ears2": {
+                    "x": 6,
+                    "y": 0,
+                    "w": 6,
+                    "h": 7
+                },
+                "ears3": {
+                    "x": 0,
+                    "y": 7,
+                    "w": 6,
+                    "h": 7
+                }
+            }
+        }
+    }
+}

@@ -1190,6 +1190,216 @@
             "in": "repo"
         },
         {
+            "path": "cinema/BufferGeometryUtils.js",
+            "size": 31768,
+            "sha256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6",
+            "zip": "assets/cinema/BufferGeometryUtils.js",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/GLTFLoader.js",
+            "size": 110273,
+            "sha256": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44",
+            "zip": "assets/cinema/GLTFLoader.js",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/RoomEnvironment.js",
+            "size": 3606,
+            "sha256": "85869bdd22f7cf0b22e68dcefe6cb710480af0f5c901a76f7a7764fd07fc8014",
+            "zip": "assets/cinema/RoomEnvironment.js",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/assets.json",
+            "size": 528,
+            "sha256": "cb0dc4148ac9a7cb507f51122e8926f3c9710efbb78e84fd2638c683fbd0a92d",
+            "zip": "assets/cinema/assets.json",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/atlas_cut.py",
+            "size": 4487,
+            "sha256": "717b897ba34cbf5a53a64bd6feafec3bd0705f68d15ff2ac9cefdc5b64f226ea",
+            "zip": "assets/cinema/atlas_cut.py",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/closing_t.mp4.part0",
+            "size": 3600000,
+            "sha256": "476aa678cc49b959af7c892b484688ef185dcd48ea46afce9835663beb5235a5",
+            "zip": "assets/cinema/closing_t.mp4.part0",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/closing_t.mp4.part1",
+            "size": 2134564,
+            "sha256": "d976c568e0c37455987cff264865715fcf3d5c9cb91c68b6d89961861dff1ab0",
+            "zip": "assets/cinema/closing_t.mp4.part1",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/closing_w.mp4.part0",
+            "size": 3600000,
+            "sha256": "0237574ab759f7247a229d51b459d08c398edf13b5a54e253b63675311a2576d",
+            "zip": "assets/cinema/closing_w.mp4.part0",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/closing_w.mp4.part1",
+            "size": 3600000,
+            "sha256": "9db00da41ca246ddfba448ac64d07ae4254c6fe512e7da1900cb86343d351c48",
+            "zip": "assets/cinema/closing_w.mp4.part1",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/closing_w.mp4.part2",
+            "size": 465300,
+            "sha256": "b2c2f7c2e255437b4286d264032a5aee935d8f33463316b85433a4de17644ed0",
+            "zip": "assets/cinema/closing_w.mp4.part2",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/film-sound.m4a.part0",
+            "size": 3600000,
+            "sha256": "d46d9d5b29084631aefa9ed9458b7c556d3d562457dbb9f804f81d027abc87cb",
+            "zip": "assets/cinema/film-sound.m4a.part0",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/film-sound.m4a.part1",
+            "size": 3600000,
+            "sha256": "3aacd14cb56062ac0bbc81ab6038d3edbfed4d34d346821f7fbdba78d92089ea",
+            "zip": "assets/cinema/film-sound.m4a.part1",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/film-sound.m4a.part2",
+            "size": 2843179,
+            "sha256": "9107ba294ee5ab044417d32b1d935e6cf313e699d523c9836898a78f42b47136",
+            "zip": "assets/cinema/film-sound.m4a.part2",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/film.html",
+            "size": 1515,
+            "sha256": "9e90ed23e6b7f20336d6431510c12a1ac7862ee0a0baa6516b4eebbdd7a172ff",
+            "zip": "assets/cinema/film.html",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/film.js",
+            "size": 17994,
+            "sha256": "b080639f74e372afd85f3f5f78777627bd0a8a7d92c7c37ef1d9a19f218da846",
+            "zip": "assets/cinema/film.js",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/set-atlas-50.gz",
+            "size": 510336,
+            "sha256": "d8590be385183c321b7725cd2aa42253a6f8b51ce582611558408f0459c3d8ec",
+            "zip": "assets/cinema/set-atlas-50.gz",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/t_0_cover.jpg",
+            "size": 1822919,
+            "sha256": "7fdc9cd465fc81cda606f85a0bb73058aa9f0df8e0091ecd68756c2d26a685cc",
+            "zip": "assets/cinema/t_0_cover.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/t_1_not_an_animation.jpg",
+            "size": 692290,
+            "sha256": "5220385a2e176460fa8d862eed725f046564041778a0ecd498e9a6b6f2dbf1cd",
+            "zip": "assets/cinema/t_1_not_an_animation.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/t_2_tribute.jpg",
+            "size": 551867,
+            "sha256": "f8bdc5de4577935a01b8c608a7176f86081fe6ca3fd4c3bfdc0f65c71e55f163",
+            "zip": "assets/cinema/t_2_tribute.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/t_3_wishes.jpg",
+            "size": 423099,
+            "sha256": "f2a81d066612ae043438e4920ee0a40f739c082c81e94fb438c90a1004fcd1de",
+            "zip": "assets/cinema/t_3_wishes.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/t_4_live.jpg",
+            "size": 474203,
+            "sha256": "67e9dea068260bfd1ca363d8cc3b1890aa215457209a6bba8ea2b80ca1876dd2",
+            "zip": "assets/cinema/t_4_live.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/t_5_creditsc.jpg",
+            "size": 706170,
+            "sha256": "91be2d7f18b6428dd23dc2126b1d4bf981f3dfebf7612a732dda6bf74008d06f",
+            "zip": "assets/cinema/t_5_creditsc.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/three.module.js",
+            "size": 1314681,
+            "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+            "zip": "assets/cinema/three.module.js",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/w_0_cover.jpg",
+            "size": 2172689,
+            "sha256": "57a3d02ea6bc2b2b62d8165c8cdf7fcc77d54ecf84d1a650dc3f763db8cc52e6",
+            "zip": "assets/cinema/w_0_cover.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/w_1_not_an_animation.jpg",
+            "size": 644271,
+            "sha256": "7c25ddcb7140159b8fa3effa4e37409a0358018ea3df882567b001328150b1d4",
+            "zip": "assets/cinema/w_1_not_an_animation.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/w_2_tribute.jpg",
+            "size": 503085,
+            "sha256": "0740bb5852eb05e215d0058552359b855d8c63968b913e07bc1814086283668d",
+            "zip": "assets/cinema/w_2_tribute.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/w_3_wishes.jpg",
+            "size": 405230,
+            "sha256": "802f1588ac082b44147ac9ca24b4ebaa992565f5faec5cc5276cbca4a9665dea",
+            "zip": "assets/cinema/w_3_wishes.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/w_4_live.jpg",
+            "size": 444071,
+            "sha256": "09107c5813d230f0ef9b76657d4604c81134e990a1d1e13d1c71de4afcbd941c",
+            "zip": "assets/cinema/w_4_live.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/w_5_creditsc.jpg",
+            "size": 631853,
+            "sha256": "10cf1737e98067b2cd8936ca6c964a32a75f5702b29cb07a3b6dba21c32caf05",
+            "zip": "assets/cinema/w_5_creditsc.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cinema/walk.js",
+            "size": 118037,
+            "sha256": "15683de0185b3c47655ae773e4b79c2ac6a1ff933fc0ff2ac5746ef3242051a5",
+            "zip": "assets/cinema/walk.js",
+            "in": "repo"
+        },
+        {
             "path": "cmp_actuator_boston_dynamics_atlas_hand_477440330.py",
             "size": 4202,
             "sha256": "44a1f85e154e945de1c41a7cfd6a4b7fc31dd2255175e1ae879bab4a50312a24",
@@ -1292,6 +1502,13 @@
             "size": 22736,
             "sha256": "d1fde1c856ed39832f0b34a5bf7aa738abfac69fd7bd68058ca6905074b50f95",
             "zip": "assets/cover_477440330.webp",
+            "in": "repo"
+        },
+        {
+            "path": "covers/aa6cc495-e531-4741-8d57-a91fec3d7bae.jpg",
+            "size": 2845458,
+            "sha256": "44b191f3917b931a433b99e189292b1e27c81eed6b6256ab5d0a59196f1e1e36",
+            "zip": "assets/covers/aa6cc495-e531-4741-8d57-a91fec3d7bae.jpg",
             "in": "repo"
         },
         {
@@ -1435,6 +1652,34 @@
             "in": "repo"
         },
         {
+            "path": "grow/final.m4a",
+            "size": 539048,
+            "sha256": "867a251711ac18308c86da5ffbe3839cf886dd0eca5933f66482c3f4f98134b9",
+            "zip": "assets/grow/final.m4a",
+            "in": "repo"
+        },
+        {
+            "path": "grow/hall.m4a",
+            "size": 1599535,
+            "sha256": "52518b5014a8ed1b610e2db49372b764f8bb574000c4ecb57b2d7fef45837d11",
+            "zip": "assets/grow/hall.m4a",
+            "in": "repo"
+        },
+        {
+            "path": "grow/jobs.json",
+            "size": 1456,
+            "sha256": "e8365b101795309c3a8377a772771e0cd403586f3ddfad4da5fd3073eae10d88",
+            "zip": "assets/grow/jobs.json",
+            "in": "repo"
+        },
+        {
+            "path": "grow/roof.m4a",
+            "size": 1172539,
+            "sha256": "9105e86776031b60291a2a2d23d9e4a43f16d0b7d1acc6c4703abb9f5fc1c4dc",
+            "zip": "assets/grow/roof.m4a",
+            "in": "repo"
+        },
+        {
             "path": "hurdle-10-cm_413536033.glb",
             "size": 9508,
             "sha256": "89ef09801420c4ec980e2eef0271eaa2cf269bd73aaf6178b5e46069bdd00a01",
@@ -1527,8 +1772,8 @@
         },
         {
             "path": "lib/atlas_dance.py",
-            "size": 55970,
-            "sha256": "3489167ed1fedef4a33ed46a8086f1a6906449f3f7379de2a734288db801a587",
+            "size": 70458,
+            "sha256": "4da8df81cff9903cb7eaf695c96a70dfe9eef24c507a6c72bebef51c92fb9d0f",
             "zip": "assets/lib/atlas_dance.py",
             "in": "repo"
         },
@@ -1745,15 +1990,22 @@
         {
             "path": "policies/dance/atlas_dance.pt",
             "size": 13181881,
-            "sha256": "29b2807172716e25c264a6ec8494dc250ea51dc6e8774f809de79a24cc2c5366",
+            "sha256": "97153c5de394eb9b416d90e8603a3d8dcdb4bbff431e1eb54b7248694969786c",
             "zip": "assets/policies/dance/atlas_dance.pt",
             "in": "repo"
         },
         {
             "path": "policies/dance/curve_dance.json",
-            "size": 466354,
-            "sha256": "f81020065ccaead9e36dbdf37aa1584e21f07bc3bdc69a1c0f1cf5dde366f2a9",
+            "size": 431931,
+            "sha256": "eb4c0bb97ff89ee5b723c4a8946ff8792841dc8837a72a7e3100d335021afbb7",
             "zip": "assets/policies/dance/curve_dance.json",
+            "in": "repo"
+        },
+        {
+            "path": "policies/show/atlas_dance.pt",
+            "size": 2164687,
+            "sha256": "990fadaf5f31ca7a5c447bd2e931a413507b6c7077f9d21ef4814c9879445482",
+            "zip": "assets/policies/show/atlas_dance.pt",
             "in": "repo"
         },
         {
@@ -2191,6 +2443,76 @@
             "in": "repo"
         },
         {
+            "path": "takes/A.mp3",
+            "size": 976464,
+            "sha256": "3fb54a3d40f61d051ad15677572615ea95ca437be348fb8c1768152107d6e6ca",
+            "zip": "assets/takes/A.mp3",
+            "in": "repo"
+        },
+        {
+            "path": "takes/F1.mp3",
+            "size": 930768,
+            "sha256": "4a88246fcef9136b29546b4fc796e201e8333473fc57be81ba8fc46571d53bfa",
+            "zip": "assets/takes/F1.mp3",
+            "in": "repo"
+        },
+        {
+            "path": "takes/I1.mp3",
+            "size": 561072,
+            "sha256": "fcc457d03b5fc14b32c8ee4399cdf4809e38e985daade954fc89f2acf2da492b",
+            "zip": "assets/takes/I1.mp3",
+            "in": "repo"
+        },
+        {
+            "path": "takes/K3.m4a",
+            "size": 3578160,
+            "sha256": "cddf140a08eea5032ece072647463bfd10481ceba1c275559d66ef415d22d0bf",
+            "zip": "assets/takes/K3.m4a",
+            "in": "repo"
+        },
+        {
+            "path": "takes/N_blue.mp3",
+            "size": 1004928,
+            "sha256": "d7ef74a7e8db642376ad6eeb336fa29e40ef5530017e8775b6f4323a0dadcfdf",
+            "zip": "assets/takes/N_blue.mp3",
+            "in": "repo"
+        },
+        {
+            "path": "takes/N_hall.mp3",
+            "size": 1515720,
+            "sha256": "fd2b606cb65a589674b8203da3fc9e29bde929563cd22b264730e2e76e72c7fb",
+            "zip": "assets/takes/N_hall.mp3",
+            "in": "repo"
+        },
+        {
+            "path": "takes/N_roof.mp3",
+            "size": 2021808,
+            "sha256": "a6aa303baa2025687bb0449e066a6dd6e3fcdd0404261dd1d5d7be862d460b7f",
+            "zip": "assets/takes/N_roof.mp3",
+            "in": "repo"
+        },
+        {
+            "path": "takes/d100.mp3",
+            "size": 735384,
+            "sha256": "7c97146b31d4a019a15ba0fdc0ff1ca85a5de21ca23db0e71dd81ce81f9b7465",
+            "zip": "assets/takes/d100.mp3",
+            "in": "repo"
+        },
+        {
+            "path": "takes/m200.mp3",
+            "size": 1264272,
+            "sha256": "18bf4a2c9857faa4697275061dd4a76da8fdc33aa02aadb7b7e0628e7fe0059e",
+            "zip": "assets/takes/m200.mp3",
+            "in": "repo"
+        },
+        {
+            "path": "takes/m202.mp3",
+            "size": 1250400,
+            "sha256": "fe8e99391735cd46543a0298bcae25401151013b91631f5ca47457c3a13ef15b",
+            "zip": "assets/takes/m202.mp3",
+            "in": "repo"
+        },
+        {
             "path": "textures/esacode-logo.png",
             "size": 25614,
             "sha256": "5165bee68f3a011323761eb87cfae64a9f5076c092c6f27f2627a1a1820c1091",
@@ -2226,9 +2548,16 @@
             "in": "repo"
         },
         {
+            "path": "warehouse/crowd-applause.mp3",
+            "size": 115853,
+            "sha256": "1d3f2abeedf4cb7f0b8db555f46270c8d432c123af73b5e6c4986ab7d7043396",
+            "zip": "assets/warehouse/crowd-applause.mp3",
+            "in": "repo"
+        },
+        {
             "path": "warehouse/set-atlas.gz",
-            "size": 56133,
-            "sha256": "b8ade809a5967c0dddd11ae363cec366f7d27f4c23b955fe3fbb7647840907b5",
+            "size": 298344,
+            "sha256": "e0814b2d1cff2dacc621bcade0853e619c860c89cedd5470409b16f84340dee6",
             "zip": "assets/warehouse/set-atlas.gz",
             "in": "repo"
         },
@@ -2254,6 +2583,20 @@
             "in": "repo"
         },
         {
+            "path": "warehouse/set-city-l.jpg",
+            "size": 191040,
+            "sha256": "57dc70c8168322606cf6d768346f20fb6a518764ce922e89ddb98274a072bbf7",
+            "zip": "assets/warehouse/set-city-l.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-city-r.jpg",
+            "size": 192672,
+            "sha256": "9caaeb0a2dfbeb3e1bce24489c3cc87ce33501ecbcd17048eab30f7d8eb78134",
+            "zip": "assets/warehouse/set-city-r.jpg",
+            "in": "repo"
+        },
+        {
             "path": "warehouse/set-concrete-color.jpg",
             "size": 183888,
             "sha256": "469a29921810b030486405baece9b3da98dd5f91156d8c01acdc190dead6a1c1",
@@ -2275,10 +2618,80 @@
             "in": "repo"
         },
         {
+            "path": "warehouse/set-dare.jpg",
+            "size": 39541,
+            "sha256": "fae78fdf04c10ea21be7b5766de764536c9787bd5676ec8be39bb8995bd3b3b9",
+            "zip": "assets/warehouse/set-dare.jpg",
+            "in": "repo"
+        },
+        {
             "path": "warehouse/set-floor-marks.jpg",
             "size": 95643,
             "sha256": "aea7607ec4ae0d2e9ef9ac70fc8b61251483a1efb15f47e87f1eaeb1109e3de8",
             "zip": "assets/warehouse/set-floor-marks.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-night.gz",
+            "size": 2797378,
+            "sha256": "a02436995ca54f34364a06634c805b67490ce7746e7d47753f2ba52073bfee66",
+            "zip": "assets/warehouse/set-night.gz",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-pad-color.jpg",
+            "size": 640260,
+            "sha256": "5b07f823e31dc80228e24892ec1785cf988e07f32e42e9d030c330dbc9dd01b3",
+            "zip": "assets/warehouse/set-pad-color.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-pad-normal.jpg",
+            "size": 85882,
+            "sha256": "b8c1502daaa71a8a5fa9025ce50c0829d2932ce93eb5b412baa6779d3dc2a50d",
+            "zip": "assets/warehouse/set-pad-normal.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-pad-rough.jpg",
+            "size": 278035,
+            "sha256": "8b9e1b3293ff96ef9eab826d5457f00c9e29f9a5d33cc564c8eb7a3951ac08a8",
+            "zip": "assets/warehouse/set-pad-rough.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-pad-water.jpg",
+            "size": 48295,
+            "sha256": "2c9735f22149e577fcb5b16e1d77242158cfd6d3c6226e3106b5fa44b333344b",
+            "zip": "assets/warehouse/set-pad-water.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-player-off.jpg",
+            "size": 44627,
+            "sha256": "3b9328fd07c63a333a949f494a7e2a3d339332ae3b21736832cf92e2ca5d466a",
+            "zip": "assets/warehouse/set-player-off.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-player-on.jpg",
+            "size": 39624,
+            "sha256": "4c6b02d89b57e86214b30127ebf56823cb74cbb056785c2dad433c734c640ca3",
+            "zip": "assets/warehouse/set-player-on.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-sky.jpg",
+            "size": 381504,
+            "sha256": "4c074920e1897ae48fc5ad5c688fc416fb284f297e69a3b16f638d24167b052a",
+            "zip": "assets/warehouse/set-sky.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "warehouse/set-song.mp3",
+            "size": 3713873,
+            "sha256": "2d9a9a78efa1b90294962a305cc86879ba0619b6fb8aee6a0a0f2313c98672fe",
+            "zip": "assets/warehouse/set-song.mp3",
             "in": "repo"
         },
         {
@@ -2304,8 +2717,8 @@
         },
         {
             "path": "warehouse/set-warehouse.gz",
-            "size": 606380,
-            "sha256": "10bc1ea6c9a4d3af05733ffb8c91203298c5a6be7d48a96247659d318d3492d8",
+            "size": 676819,
+            "sha256": "eb66aaf2912a86a80b45c1b3f1d0044364bb4959bbaa2d8fdf3d9f790a41c12f",
             "zip": "assets/warehouse/set-warehouse.gz",
             "in": "repo"
         },
@@ -2324,5 +2737,5 @@
             "in": "repo"
         }
     ],
-    "saved": "2026-12-30T07:03:30+00:00"
+    "saved": "2026-12-30T12:23:36+00:00"
 }

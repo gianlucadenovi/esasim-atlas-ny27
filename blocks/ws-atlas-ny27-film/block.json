@@ -6,30 +6,22 @@
     "icon": "camera",
     "side": "backend",
     "customizable": true,
-    "summary": "Films the recorded performance with Blender's path tracer: real materials, light and motion blur; adds titles and music. Finished frames are kept, so a run that stops goes on where it was.",
-    "help": "Wire film/*.py and the robot's .robot.json to Files, the show recorded by Atlas NY27 · Perform to The performance, and the soundtrack to Music. The first run gets Blender (about 400 MB) into the worker's cache. Try a few seconds first (From, To, One frame every), then the whole film.",
+    "summary": "Films the recorded show frame by frame in 4K: every frame is the mean of dozens of pictures, with motion blur, depth of field and soft shadows. Then cuts the film, wide or tall.",
+    "help": "Needs Chrome or Edge on the worker (every Windows PC has Edge) and its graphics card. The frames are kept in the worker's cache in pieces of ten seconds: a run that stops goes on where it was. Only these seconds: a list such as 5, 30.5, 126 gives just those pictures, for a quick look; c218 gives the cover's camera at second 218. Wire the wide film into After on the tall one to draw them one after the other.",
     "inputs": [
         {
             "id": "files",
-            "label": "Files",
+            "label": "Set, robot and recording",
             "type": "files",
             "many": true,
-            "help": "film/*.py and the robot's .robot.json"
+            "help": "cinema/*, warehouse/set-* and the robot of the project's assets"
         },
         {
-            "id": "show",
-            "label": "The performance",
-            "type": "files",
-            "many": true,
-            "help": "show.json.gz"
-        },
-        {
-            "id": "music",
-            "label": "Music",
-            "type": "files",
-            "many": true,
+            "id": "after",
+            "label": "After",
+            "type": "any",
             "optional": true,
-            "help": "The soundtrack, from the first second of the film"
+            "help": "Starts when this is done; not read"
         }
     ],
     "outputs": [
@@ -52,28 +44,48 @@
     ],
     "params": [
         {
-            "key": "quality",
-            "label": "Quality",
+            "key": "size",
+            "label": "Picture",
             "type": "select",
-            "default": "Good (1920 x 1080)",
+            "default": "4K wide (3840 x 2160)",
             "options": [
-                "Draft (960 x 540)",
-                "Good (1920 x 1080)",
-                "Cinema (1920 x 1080, slow)",
-                "4K (3840 x 2160, very slow)"
+                "4K wide (3840 x 2160)",
+                "4K tall (2160 x 3840)",
+                "HD wide (1920 x 1080)",
+                "HD tall (1080 x 1920)"
             ]
+        },
+        {
+            "key": "pictures",
+            "label": "Pictures in each frame",
+            "type": "number",
+            "default": 32,
+            "min": 1,
+            "max": 256,
+            "help": "More: smoother motion blur, softer shadows, less noise; the time grows with it"
+        },
+        {
+            "key": "only",
+            "label": "Only these seconds",
+            "type": "text",
+            "default": "",
+            "help": "Such as 5, 30.5, 126: only these pictures. Empty: the film"
         },
         {
             "key": "from_s",
             "label": "From (s)",
             "type": "number",
-            "default": 0
+            "default": 0,
+            "min": 0,
+            "max": 300
         },
         {
             "key": "to_s",
             "label": "To (s), 0: the end",
             "type": "number",
-            "default": 0
+            "default": 0,
+            "min": 0,
+            "max": 300
         },
         {
             "key": "every",
@@ -81,45 +93,18 @@
             "type": "number",
             "default": 1,
             "min": 1,
-            "max": 300,
-            "help": "1: the film; more: only pictures, for a quick look"
-        },
-        {
-            "key": "samples",
-            "label": "Samples, 0: from the quality",
-            "type": "number",
-            "default": 0
-        },
-        {
-            "key": "backend",
-            "label": "Backend",
-            "type": "select",
-            "default": "NVIDIA",
-            "options": [
-                "NVIDIA",
-                "CPU"
-            ]
+            "max": 3000
         }
     ],
     "hardware": [
-        "cpu",
         "nvidia"
     ],
-    "hardware_by": {
-        "param": "backend",
-        "map": {
-            "CPU": [
-                "cpu"
-            ],
-            "NVIDIA": [
-                "nvidia"
-            ]
-        }
-    },
     "packages": [
-        "pillow"
+        "imageio-ffmpeg",
+        "pillow",
+        "opencv-python-headless"
     ],
     "esasim": {
-        "version": 1
+        "version": 6
     }
 }

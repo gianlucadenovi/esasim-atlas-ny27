@@ -1,48 +1,154 @@
 <!-- esasim: cover -->
-![Atlas NY27](assets/cover.svg)
+![Atlas NY27](assets/cover.jpg)
 <!-- /esasim: cover -->
+
+<div align="center">
+
+<!-- Banner: the project's cover shows above; the same picture is pictures/banner.jpg. -->
 
 # Atlas NY27
 
-A robot on two wheels learns, only in simulation, to keep its balance, cross an obstacle course and dance. Then it performs a two-minute show for New Year 2027. **It is a tribute to the tremendous work done at Boston Dynamics.** Independent project, not made or endorsed by them; the robot is the marketplace's "Boston Dynamics Atlas on wheels", a look-alike.
+**A robot on two wheels learns to balance, skate and dance in simulation, then blows up a warehouse and dances into 2027 on a skyscraper's roof. Not an animation: every movement is a trained policy keeping its balance under real physics.**
 
-## What to open
+![type](https://img.shields.io/badge/type-robot%20learning%20%26%20film-blue) ![language](https://img.shields.io/badge/language-Python%20%C2%B7%20JavaScript-3776AB) ![runs on](https://img.shields.io/badge/runs%20on-NVIDIA%20GPU%20%7C%20browser-6f42c1) ![method](https://img.shields.io/badge/method-SuperMimic-2e7d32) ![physics](https://img.shields.io/badge/physics-MuJoCo-orange) [![made with](https://img.shields.io/badge/made%20with-EsaSim-0b7285)](https://esacode.com/)
+
+**A tribute to the tremendous work done at Boston Dynamics.** Independent project, not made or endorsed by them.
+
+</div>
+
+## Overview
+
+A night in a warehouse. Atlas rolls in, presses *play* on the music console and dances among the racks. Then it finds a big red button that nobody should push. It pushes it. The warehouse is gone, and the dance goes on on a helipad above the city, until midnight and the fireworks.
+
+The show lasts four minutes and twelve seconds, in **one take of one simulation, without a cut**. Nobody placed the robot's joints by hand. The dance moves come from people (motion capture), but a person has feet and Atlas has wheels: how to stay up, lean into a curve, push off, spin and land is what the policy had to find by itself.
+
+| | |
+|---|---|
+| ![The music console](pictures/press.jpg) | ![The wave in the blue room](pictures/blue.jpg) |
+| *It starts its own music: the hand really reaches the button* | *The wave, in blue light* |
+| ![Locking among the racks](pictures/jump.jpg) | ![House](pictures/kick.jpg) |
+| *Locking, among the racks* | *House, leaning into a step* |
+| ![The red button](pictures/button.jpg) | ![The blast](pictures/blast.jpg) |
+| *Do not push* | *It pushed* |
+| ![The rooftop](pictures/roof.jpg) | ![Skating through water](pictures/splash.jpg) |
+| *The rooftop, above the city* | *Skating through a puddle, leaning into the curve* |
+| ![Countdown](pictures/countdown.jpg) | ![Midnight](pictures/finale.jpg) |
+| *Four to go* | *Midnight* |
+
+What it shows:
+
+- **Learning in imagination.** The robot learns a model of its own body, then practises inside that model. This is SuperMimic, on one gaming graphics card.
+- **Dancing while balancing.** Moves made for feet, done on two wheels: house, locking, shuffle, hip hop, waves, and jumps with a full turn in the air.
+- **One simulation, two ways to see it.** The same take plays in your browser, where you move the camera, and becomes a 4K film.
+
+## Flows
+
+Run them in this order. Each training starts from what the one before learned.
 
 | Flow | What it does |
-| --- | --- |
-| **5 · THE SHOW** | Night patrol in a warehouse, the warehouse blows away, a dance on a skyscraper's roof, the red button, countdown, fireworks. Press *Start the show*, with sound. |
-| **Choose the moves** | See every Mixamo movement on Atlas, put a dance together, test it in simulation. |
-| **1 · TRAIN the basics** | Stand, roll, walk, skate, cross the obstacle course. Live view while it learns. |
-| **2 · TEST the basics** | Skills, the course, a course it has never seen, traps, bad conditions and moving ground, level by level. |
-| **3 · TRAIN the dance** | Copy captured human movements while balancing. |
-| **4 · TEST the dance** | Every move and the whole show, beside the dancer it copies; then shoved, with weak motors, with extra weight. |
+|---|---|
+| **1 · TRAIN the basics** | Stand, roll, walk and cross an obstacle course, with a live view. |
+| **2 · TEST the basics** | Skills, the course, an unseen course, traps, bad conditions and moving ground, level by level. No training. |
+| **3 · TRAIN skating** | Straights, long arcs, slaloms and figures of eight, at up to 2.7 m/s. |
+| **4 · TRAIN the dance** | Follows captured dances and its own skating, with a live view. |
+| **4 · TEST the dance** | Every move and the whole show, beside the dancer it copies; then shoved, with weak motors and with extra weight. No training. |
+| **5 · THE SHOW** | The whole show in the browser, with sound. **Open this one first**: it needs no training and no run. |
+| **6 · THE FILM** | Draws the show in 4K, wide (16:9) and for phones (9:16), with titles, sound and credits. |
+| **Choose the moves** | See every captured movement on Atlas, put a dance together and test whether it can be danced. |
 
-Run them in the order 1, 2, 3, 4, 5. Flow 2 needs the policy of flow 1; flows 4, 5 and *Choose the moves* need the policy of flow 3. The policies are kept in `policies/`.
+The flows named *Lab* are the workshop: mostly the soundtrack's many attempts.
+
+## How to watch the show
+
+1. Open **5 · THE SHOW** and switch to **View**.
+2. Press *Start the show*, with the sound on.
+3. The camera follows Atlas. Drag to look around it, scroll to come closer. A **3D mouse** (3Dconnexion) works too.
+
+**You need** Chrome or Edge and a decent graphics card. To train or to draw the film you also need a worker with an NVIDIA GPU: the robot was trained and filmed on an RTX 3070 with 8 GB.
 
 ## How it learns
 
-**SuperMimic**: the robots practise in MuJoCo (2,048 at once), a neural network learns to predict what their bodies do next, and the policy improves by practising inside that prediction. The training is counted in rounds, not minutes: when the GPU is shared it takes longer and learns the same.
+**SuperMimic** (Liao et al., [arXiv 2610.28480](https://arxiv.org/abs/2610.28480)) works in a loop:
 
-The legs and wheels work together. On smooth ground it rolls; where the step is too tall for a 12 cm wheel it lifts its legs; it can also do both and skate.
+1. **Practise.** 2,048 robots move at once in MuJoCo Warp, on the graphics card.
+2. **Understand.** A neural network, the *world model*, learns from sequences of 8 steps to predict what the robot's body will do next.
+3. **Imagine.** The policy tries 24 steps ahead inside that prediction. Because the prediction is a neural network, the policy learns directly which way each command should change, instead of guessing.
 
-## What it senses
+This is a **re-implementation**, not the authors' code, on a robot and a task that are not theirs.
 
-- **Head**: depth camera and lidar, as a map of 45 points of ground from 0.3 m behind to 1.1 m ahead. The map is a few centimetres off, drifts and is noisy, as real ones are. The step seen in that map is what makes it lift its legs; nobody tells it where the obstacles are.
-- **Pelvis**: inertial unit; with the wheels' odometry, its speed.
-- **Joints**: encoders and torque sensors in the 20 motors it commands.
-- **Wheels**: load, so it knows which one is on the ground.
+**What the policy knows**, 50 times a second: how its body is tilted and moving, the angles and speeds of its joints, which wheels carry weight, its last commands, and where the dance should be 1, 6 and 15 steps ahead (up to 0.3 s). That is 199 numbers. **What it decides**: the commands of 20 motors, the two wheels included. The motors have limits: their torque falls with speed, they answer with a delay, and their strength differs from robot to robot, so the policy cannot count on perfect ones.
 
-The dots in the views are what the head measures: green where it can roll, yellow when it sees a step.
+In the basics it also feels the ground through a map of 45 points around its feet, noisy and a little off, as a real sensor's would be. There it learns to roll where it can and to lift its legs where a step is too tall for its wheels, which have a 12 cm radius.
+
+**From a person to a robot on wheels.** The captured movements (Mixamo) are fitted to Atlas's body: joints, hands and head follow the dancer, and the path of the feet becomes a path for the wheels. The show joins about fifty of them on a clock of 100 beats a minute, with skating in between, so that every move starts on the beat.
+
+## Results
+
+The policy of the show, on 256 test robots during its last training on an RTX 3070:
+
+| | |
+|---|---|
+| Test dances completed without a fall | **99.6%** |
+| Joints, average error against the dancer | 2.2° |
+| Hands, average error | 2.2 cm |
+| Place on the floor, average error | 7.5 cm |
+
+Those tests are short dances. The whole show is much harder: more than 12,000 decisions in a row, with no second chance. In a last test, 64 robots started it: **50 of 64 danced all 252 seconds without a fall** (78%). Nine of the other fourteen fell at the same moment, in one house step on the rooftop. The film shows a take that made it, from the first second to the last.
+
+The dance was trained for about 35 hours in all, over several sessions, on that one card.
+
+## The film
+
+The film is drawn by the same scene as the live view, one frame at a time, with no hurry:
+
+- **64 pictures blended into each frame**, for motion blur, soft edges, soft shadows and depth of field;
+- 3840 × 2160 and 2160 × 3840, 30 frames a second, 7,810 frames for the show;
+- a virtual director with its own shots for each format, so that Atlas is always in the picture;
+- sounds placed from the simulation: the wheels follow their real speed, and each landing sounds when it happens.
+
+The soundtrack is composed by an open music model (ACE-Step 1.5) at 100 beats a minute, then arranged to follow the show: the button, the silence before the blast, the countdown and midnight.
 
 ## What is simulated and what is drawn
 
-Atlas's movement is always a full physics simulation driven by the trained policy; the show keeps the best of 64 attempts and says how many stayed up. The warehouse, the city, the button's pedestal, the drones and the fireworks are drawn around it. *Preview* in *Choose the moves* is without physics, and says so.
+**Simulated:** Atlas. Its body, motors, contacts and wheels, in MuJoCo, commanded by the trained policy. No joint is moved by hand.
 
-## Files
+**Drawn around it:** the warehouse, the blast, the city, the wet roof, the drones, the lights and the fireworks. They follow the story and do not touch the robot. The buttons light up on time, they do not feel the hand.
 
-- `lib/`: the code. `atlas_body` robot and motors, `atlas_learn` SuperMimic, `atlas_course` the basics, `atlas_dance` the dance and the show's choreography, `atlas_tests` the exams, `atlas_run` what the blocks call.
-- `motions/`: the movements already fitted to Atlas's body. The original Mixamo files are not included, because Mixamo does not allow passing them on.
-- `music/`: the show's soundtrack, composed with ACE-Step 1.5 (MIT licence) in the flow *Lab · Compose the show's music*.
+**In the browser** the show plays that one take, recorded from the simulation. To run the physics yourself, press **Run** in flow 5: a worker with an NVIDIA GPU simulates the whole show again, with many robots at once. The *Preview* in *Choose the moves* has no physics, and says so.
+
+## Limits
+
+- Simulation only: nothing here was tried on a real robot.
+- The robot is a look-alike made for the EsaSim marketplace. Its masses and motors are estimates, not Boston Dynamics' data.
+- In the dance the policy does not see the room. It follows a path planned to stay clear of the racks.
+- The policy commands the body, legs, arms and wheels. Neck and wrists follow the dance with their own controllers, and the fingers are held still.
+
+## What lives where
+
+| Path | What it holds |
+|---|---|
+| `lib/` | The code: `atlas_body` robot and motors, `atlas_learn` SuperMimic, `atlas_course` the basics, `atlas_dance` the dance and the choreography, `atlas_tests` the exams, `atlas_run` what the blocks call |
+| `motions/` | The movements, already fitted to Atlas's body |
+| `policies/` | The trained policies: `basics`, `skate`, `dance`, and `show`, the one that dances the show |
+| `warehouse/` | The set of the show, the recorded take and the song |
+| `cinema/` | The film: its renderer, titles, sound and cut |
+| `pictures/` | The pictures of this page |
+
+## Credits and licences
+
+Made by **Gianluca De Novi, PhD** ([gdenovi@esacode.com](mailto:gdenovi@esacode.com)) with Claude, on EsaSim.
+
+- **Boston Dynamics**, whose robots and dances inspired this. Atlas is their robot and their name; this project is a tribute and has no link with them.
+- **Robot:** "Boston Dynamics Atlas on wheels", an independent look-alike from the EsaSim marketplace (`LICENSE_477440330`).
+- **Physics:** MuJoCo and MuJoCo Warp, Apache-2.0.
+- **Method:** SuperMimic, Liao et al., arXiv 2610.28480.
+- **Dances:** Mixamo (Adobe), used under the Mixamo terms. The original files may not be passed on.
+- **Music:** composed with ACE-Step 1.5, MIT licence.
+- **3D in the browser:** three.js, MIT.
+
+---
+
+<sub>Built with EsaSim · MuJoCo · SuperMimic · three.js · Happy 2027</sub>
 
 <!-- esasim: files of the project -->
 
@@ -56,28 +162,38 @@ An [EsaSim](https://esacode.com/) project of the workspace Gianluca De Novi's wo
 - [2 · TEST the basics: levels and traps](blueprints/2-test-the-basics-levels-and-traps.json) · 4 blocks
 - [3 · TRAIN skating: fast tracks with curves](blueprints/3-train-skating-fast-tracks-with-curves.json) · 5 blocks · version 3
 - [4 · TEST the dance: every move, and when things go wrong](blueprints/4-test-the-dance-every-move-and-when-things-go-wrong.json) · 4 blocks
-- [4 · TRAIN the dance: copy captured movements while skating](blueprints/4-train-the-dance-copy-captured-movements-while-skating.json) · 5 blocks · version 3
+- [4 · TRAIN the dance: copy captured movements while skating](blueprints/4-train-the-dance-copy-captured-movements-while-skating.json) · 5 blocks · version 4
 - [5 · THE SHOW: Atlas and the red button](blueprints/5-the-show-atlas-and-the-red-button.json) · 4 blocks
-- [6 · THE FILM: rendered like cinema](blueprints/6-the-film-rendered-like-cinema.json) · 5 blocks · version 1
+- [6 · THE FILM: 4K, wide and for phones](blueprints/6-the-film-4k-wide-and-for-phones.json) · 5 blocks · version 5
 - [Choose the moves: pick Mixamo animations and test them](blueprints/choose-the-moves-pick-mixamo-animations-and-test-them.json) · 4 blocks
+- [Lab · Can the V100 make the music](blueprints/lab-can-the-v100-make-the-music.json) · 1 block · version 1
 - [Lab · Compose the show's music](blueprints/lab-compose-the-show-s-music.json) · 8 blocks · version 5
 - [Lab · Fetch a training's safety copy](blueprints/lab-fetch-a-training-s-safety-copy.json) · 1 block · version 4
 - [Lab · Music: choose the style (six auditions)](blueprints/lab-music-choose-the-style-six-auditions.json) · 12 blocks · version 1
+- [Lab · Music apart, to arrange the soundtrack](blueprints/lab-music-apart-to-arrange-the-soundtrack.json) · 2 blocks · version 1
+- [Lab · The long soundtrack: hall, blue room, rooftop](blueprints/lab-the-long-soundtrack-hall-blue-room-rooftop.json) · 6 blocks · version 1
 - [Lab · The soundtrack: big beat](blueprints/lab-the-soundtrack-big-beat.json) · 4 blocks · version 2
+- [Lab · The soundtrack: slap bass, wah guitar, a melody that stays](blueprints/lab-the-soundtrack-slap-bass-wah-guitar-a-melody-that-stays.json) · 4 blocks · version 4
+- [Lab · The soundtrack grows from samples 4 and 5](blueprints/lab-the-soundtrack-grows-from-samples-4-and-5.json) · 2 blocks · version 1
+- [Lab · The soundtrack in one piece, best quality](blueprints/lab-the-soundtrack-in-one-piece-best-quality.json) · 2 blocks · version 1
+- [Lab · The whole show in one piece, on the 3070](blueprints/lab-the-whole-show-in-one-piece-on-the-3070.json) · 2 blocks · version 2
 
 ### Workspace blocks it uses
 
 - [Atlas NY27 · Learn](blocks/ws-atlas-ny27-learn) · version 2
 - [Atlas NY27 · Dashboard](blocks/ws-atlas-ny27-dashboard) · version 8
 - [Atlas NY27 · Test](blocks/ws-atlas-ny27-test) · version 1
-- [Atlas NY27 · Warehouse walk](blocks/ws-atlas-ny27-warehouse-walk) · version 4
+- [Atlas NY27 · The show in 3D](blocks/ws-atlas-ny27-warehouse-walk) · version 15
 - [Atlas NY27 · Perform](blocks/ws-atlas-ny27-perform) · version 3
-- [Atlas NY27 · Film](blocks/ws-atlas-ny27-film) · version 1
+- [Atlas NY27 · Film](blocks/ws-atlas-ny27-film) · version 6
 - [Atlas NY27 · Moves](blocks/ws-atlas-ny27-moves) · version 1
+- [Atlas NY27 · Card probe](blocks/ws-atlas-ny27-card-probe) · version 1
 - [Text to music](blocks/ws-text-to-music) · version 50
 - [Music takes · listen, rate, download](blocks/ws-music-takes-listen-rate-download) · version 15
 - [Atlas NY27 · Soundtrack](blocks/ws-atlas-ny27-soundtrack) · version 1
 - [Atlas NY27 · Fetch safety copy](blocks/ws-atlas-ny27-fetch-safety-copy) · version 1
+- [Music apart: drums, bass, guitar](blocks/ws-music-apart-drums-bass-guitar) · version 1
+- [Music: go on from a take](blocks/ws-music-go-on-from-a-take) · version 1
 
 ### Assets
 
@@ -143,6 +259,6 @@ The files the project's views draw with (3D models, textures, sounds), in [asset
 - [atlas_wheels__l_hand__collision_477440330.stl](assets/atlas_wheels__l_hand__collision_477440330.stl) · 9.1 KB
 - [atlas_wheels__l_hip__black_477440330.obj](assets/atlas_wheels__l_hip__black_477440330.obj) · 96 KB
 - [atlas_wheels__l_hip__collision_477440330.stl](assets/atlas_wheels__l_hip__collision_477440330.stl) · 9.8 KB
-- and 271 more
+- and 330 more
 
 Keys pasted in blocks (secret settings) are not saved here, nor are the team and the results of runs.

@@ -1,0 +1,42 @@
+{
+    "id": "ws-music-go-on-from-a-take",
+    "version": "1",
+    "name": "Music: go on from a take",
+    "category": "AI",
+    "icon": "waveform",
+    "side": "backend",
+    "customizable": true,
+    "summary": "Continues a piece of music: what is there stays, and the empty window is composed so that it is the same song, by ACE-Step 1.5 SFT on every NVIDIA card of the worker.",
+    "help": "Wire the pieces of music and a jobs.json: prompt, bpm, key, steps, guidance, and jobs with name, src, start and end of the window in seconds, lyrics and seeds. Run the block Text to music once on the worker first: it brings the model.",
+    "inputs": [
+        {
+            "id": "files",
+            "label": "Music and jobs.json",
+            "type": "files",
+            "many": true
+        }
+    ],
+    "outputs": [
+        {
+            "id": "music",
+            "label": "The music",
+            "type": "files",
+            "formats": [
+                "m4a"
+            ]
+        }
+    ],
+    "params": [],
+    "hardware": [
+        "nvidia"
+    ],
+    "packages": [
+        "torch[cuda]",
+        "numpy",
+        "soundfile>=0.12",
+        "imageio-ffmpeg"
+    ],
+    "esasim": {
+        "version": 1
+    }
+}

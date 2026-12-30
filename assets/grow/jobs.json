@@ -1,0 +1,50 @@
+{
+ "prompt": "Aggressive funk rock instrumental, virtuoso slap and pop bass, crisp clean wah guitar chops, screaming lead guitar hook you can sing, tight syncopated live drums with ghost notes and fills, bright brass stabs, playful and dangerous, every instrument clear and separate, studio recording, polished punchy mix",
+ "bpm": 100,
+ "key": "E minor",
+ "steps": 60,
+ "guidance": 7.0,
+ "jobs": [
+  {
+   "name": "hall",
+   "src": "hall.m4a",
+   "start": 52.199999999999996,
+   "end": 108.0,
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "lyrics": "[main hook - lead guitar, slap bass, full drums]\n\n[funky break - slap bass and claps]\n\n[main hook - with brass]\n\n[slap bass solo - virtuoso]\n\n[wah guitar solo - aggressive]\n\n[drum break with bass stabs]\n\n[main hook - full band]"
+  },
+  {
+   "name": "roof",
+   "src": "roof.m4a",
+   "start": 46.199999999999996,
+   "end": 81.6,
+   "seeds": [
+    21,
+    22,
+    23,
+    24
+   ],
+   "lyrics": "[main riff - full band, brass]\n\n[lead guitar hook]\n\n[slap bass and wah guitar call and response]\n\n[guitar solo - higher and higher]\n\n[build up - snare roll, rising tension]"
+  },
+  {
+   "name": "final",
+   "src": "final.m4a",
+   "start": 9.299999999999999,
+   "end": 28.799999999999997,
+   "seeds": [
+    31,
+    32,
+    33,
+    34
+   ],
+   "lyrics": "[main hook - lead guitar with brass]\n\n[epic guitar solo - full power]\n\n[main hook - last time, last hit]"
+  }
+ ]
+}

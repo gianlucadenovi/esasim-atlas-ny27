@@ -1,0 +1,143 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 328
+    },
+    "name": "Lab · The soundtrack: slap bass, wah guitar, a melody that stays",
+    "description": "One continuous five-minute piece at 100 BPM that follows the show: soft start, full dance, blue room, button, rooftop, countdown, finale.",
+    "published_version": 4,
+    "updated": "2026-12-30 11:25:58",
+    "graph": {
+        "nodes": [
+            {
+                "id": "one",
+                "type": "ws-text-to-music",
+                "x": -420,
+                "y": 0,
+                "params": {
+                    "prompt": "Explosive big beat funk rock, slap bass guitar riff up front, wah wah funk guitar, aggressive catchy lead guitar melody, crunchy live breakbeat drums, turntable scratches, cocky swagger, call and response between bass and guitar, crystal clear punchy modern mix, high energy, instrumental",
+                    "model": "ACE-Step 1.5 XL SFT · 4B · best quality, 50 steps (GPU)",
+                    "count": 3,
+                    "seconds": 64,
+                    "seed": 2027,
+                    "bpm": 100,
+                    "key": "E minor",
+                    "lyrics": "[intro - slap bass alone]\n\n[drop - guitar and bass riff, full drums]\n\n[wah wah guitar groove]\n\n[lead guitar melody]\n\n[slap bass solo]\n\n[final riff - bigger]",
+                    "language": "en",
+                    "device": "NVIDIA GPU",
+                    "quant": "None (full precision)",
+                    "stream_live": false,
+                    "token": ""
+                },
+                "title": "Big beat funk"
+            },
+            {
+                "id": "two",
+                "type": "ws-text-to-music",
+                "x": -420,
+                "y": 260,
+                "params": {
+                    "prompt": "Aggressive funk rock instrumental, virtuoso slap and pop bass, crisp clean wah guitar chops, screaming lead guitar hook you can sing, tight syncopated live drums with ghost notes and fills, bright brass stabs, playful and dangerous, every instrument clear and separate, studio recording, polished punchy mix",
+                    "model": "ACE-Step 1.5 XL SFT · 4B · best quality, 50 steps (GPU)",
+                    "count": 3,
+                    "seconds": 64,
+                    "seed": 3100,
+                    "bpm": 100,
+                    "key": "E minor",
+                    "lyrics": "[intro - wah guitar and hi-hat]\n\n[main hook - lead guitar, slap bass, full drums]\n\n[funky break - slap bass and claps]\n\n[main hook - with brass]\n\n[guitar solo - wah]\n\n[ending - unison riff]",
+                    "language": "en",
+                    "device": "NVIDIA GPU",
+                    "quant": "None (full precision)",
+                    "stream_live": false,
+                    "token": ""
+                },
+                "title": "Funk rock with a hook"
+            },
+            {
+                "id": "ears",
+                "type": "ws-music-takes-listen-rate-download",
+                "x": 200,
+                "y": 0,
+                "params": {
+                    "autoplay": false,
+                    "volume": 80
+                },
+                "title": "Listen: big beat funk"
+            },
+            {
+                "id": "ears2",
+                "type": "ws-music-takes-listen-rate-download",
+                "x": 200,
+                "y": 260,
+                "params": {
+                    "autoplay": false,
+                    "volume": 80
+                },
+                "title": "Listen: funk rock"
+            }
+        ],
+        "edges": [
+            {
+                "id": "one.music>ears.music",
+                "from": {
+                    "node": "one",
+                    "port": "music"
+                },
+                "to": {
+                    "node": "ears",
+                    "port": "music"
+                }
+            },
+            {
+                "id": "one.mp3>ears.mp3",
+                "from": {
+                    "node": "one",
+                    "port": "mp3"
+                },
+                "to": {
+                    "node": "ears",
+                    "port": "mp3"
+                }
+            },
+            {
+                "id": "two.music>ears2.music",
+                "from": {
+                    "node": "two",
+                    "port": "music"
+                },
+                "to": {
+                    "node": "ears2",
+                    "port": "music"
+                }
+            },
+            {
+                "id": "two.mp3>ears2.mp3",
+                "from": {
+                    "node": "two",
+                    "port": "mp3"
+                },
+                "to": {
+                    "node": "ears2",
+                    "port": "mp3"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": {
+                "ears": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 6,
+                    "h": 7
+                },
+                "ears2": {
+                    "x": 6,
+                    "y": 0,
+                    "w": 6,
+                    "h": 7
+                }
+            }
+        }
+    }
+}

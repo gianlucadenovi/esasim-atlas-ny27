@@ -1,0 +1,49 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 333
+    },
+    "name": "Lab · The soundtrack grows from samples 4 and 5",
+    "description": "The two samples Gianluca chose, continued by the same model: hall, roof and midnight.",
+    "published_version": 1,
+    "updated": "2026-12-30 11:48:59",
+    "graph": {
+        "nodes": [
+            {
+                "id": "files",
+                "type": "project-assets",
+                "x": -400,
+                "y": 0,
+                "params": {
+                    "files": "grow/*"
+                },
+                "title": "Samples 4 and 5, with the gaps"
+            },
+            {
+                "id": "grow",
+                "type": "ws-music-go-on-from-a-take",
+                "x": 0,
+                "y": 0,
+                "params": [],
+                "title": "The same band goes on"
+            }
+        ],
+        "edges": [
+            {
+                "id": "files.files>grow.files",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "grow",
+                    "port": "files"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}

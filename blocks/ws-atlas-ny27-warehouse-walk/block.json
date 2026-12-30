@@ -1,13 +1,13 @@
 {
     "id": "ws-atlas-ny27-warehouse-walk",
     "version": "1",
-    "name": "Atlas NY27 · Warehouse walk",
+    "name": "Atlas NY27 · The show in 3D",
     "category": "Robotics",
     "icon": "box",
     "side": "frontend",
     "customizable": true,
-    "summary": "Atlas performs a simulated take in the film's warehouse, and you walk or fly through it in 3D.",
-    "help": "Nothing has to run. Atlas plays a take of the trained policy, recorded in the simulation. Follow Atlas and drag to turn around it, or walk with W A S D or the round stick, or press Connect 3D mouse and fly with a SpaceMouse (Chrome, Edge or Opera; left button: back to the start, right button: level at eye height). Tap anything to see its name and place. It draws with warehouse/set-* in the project's assets.",
+    "summary": "Atlas performs the whole four-minute show in one uncut simulation: the warehouse, the button, the explosion, the helipad, the countdown and the fireworks. Walk or fly through it.",
+    "help": "Nothing has to run. Atlas plays a take of the trained policy, recorded in the simulation without a cut: it presses play, dances around the hall, pushes the button and goes on dancing on the helipad until midnight and the fireworks. Sound turns on the music, the wheels and the fireworks. The buttons with ▸ jump to a moment. Follow Atlas and drag to turn around it, or walk with W A S D or the round stick, or press Connect 3D mouse and fly with a SpaceMouse (Chrome, Edge or Opera; left button: back to the start, right button: level at eye height). Tap anything in the hall to see its name and place. It draws with warehouse/set-* in the project's assets.",
     "inputs": [],
     "outputs": [],
     "params": [],
@@ -17,6 +17,6 @@
         "resize": "both"
     },
     "esasim": {
-        "version": 4
+        "version": 15
     }
 }

@@ -1,0 +1,26 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 331
+    },
+    "name": "Lab · Can the V100 make the music",
+    "description": "An empty grid: drag blocks from the menu.",
+    "published_version": 1,
+    "updated": "2026-12-30 11:21:12",
+    "graph": {
+        "nodes": [
+            {
+                "id": "probe",
+                "type": "ws-atlas-ny27-card-probe",
+                "x": 0,
+                "y": 0,
+                "params": []
+            }
+        ],
+        "edges": [],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}

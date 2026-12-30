@@ -1,0 +1,75 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 332
+    },
+    "name": "Lab · The soundtrack in one piece, best quality",
+    "description": "Whole songs of 4 minutes for the show, slow model, on Server2's Tesla V100.",
+    "published_version": 1,
+    "updated": "2026-12-30 11:35:00",
+    "graph": {
+        "nodes": [
+            {
+                "id": "song",
+                "type": "ws-text-to-music",
+                "x": -420,
+                "y": 0,
+                "params": {
+                    "prompt": "Explosive big beat funk rock, slap bass guitar riff up front, wah wah funk guitar, aggressive catchy lead guitar melody that comes back, crunchy live breakbeat drums with fills, turntable scratches, brass stabs, cocky swagger, call and response between bass and guitar, new idea in every section, crystal clear punchy modern mix, instrumental",
+                    "model": "ACE-Step 1.5 XL SFT · 4B · best quality, 50 steps (GPU)",
+                    "count": 3,
+                    "seconds": 250,
+                    "seed": 4001,
+                    "bpm": 100,
+                    "key": "E minor",
+                    "lyrics": "[soft intro - muted wah guitar and finger snaps]\n\n[drop - slap bass and guitar riff, full drums]\n\n[main melody - lead guitar]\n\n[funky break - slap bass solo, claps]\n\n[dark half time breakdown - deep bass, echoing guitar]\n\n[main melody - lead guitar with brass]\n\n[wah guitar solo]\n\n[drum break]\n\n[explosive drop - bigger riff, double energy]\n\n[slap bass and guitar call and response]\n\n[main melody - harmonized guitars]\n\n[build up - snare roll]\n\n[epic finale - main melody, soaring guitar solo, full power]\n\n[ending - unison riff, last hit]",
+                    "language": "en",
+                    "device": "NVIDIA GPU",
+                    "quant": "None (full precision)",
+                    "stream_live": false,
+                    "token": ""
+                },
+                "title": "The whole show, big beat funk"
+            },
+            {
+                "id": "ears",
+                "type": "ws-music-takes-listen-rate-download",
+                "x": 200,
+                "y": 0,
+                "params": {
+                    "autoplay": false,
+                    "volume": 80
+                },
+                "title": "Listen"
+            }
+        ],
+        "edges": [
+            {
+                "id": "song.music>ears.music",
+                "from": {
+                    "node": "song",
+                    "port": "music"
+                },
+                "to": {
+                    "node": "ears",
+                    "port": "music"
+                }
+            },
+            {
+                "id": "song.mp3>ears.mp3",
+                "from": {
+                    "node": "song",
+                    "port": "mp3"
+                },
+                "to": {
+                    "node": "ears",
+                    "port": "mp3"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}

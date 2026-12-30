@@ -6,7 +6,7 @@
     "name": "5 · THE SHOW: Atlas and the red button",
     "description": "Five Atlases on wheels dance into 2027. A tribute to the work of Boston Dynamics.",
     "published_version": 0,
-    "updated": "2026-12-30 05:57:30",
+    "updated": "2026-12-30 12:03:54",
     "graph": {
         "nodes": [
             {
@@ -33,9 +33,9 @@
                 "x": -420,
                 "y": 200,
                 "params": {
-                    "files": "policies/dance/*.pt"
+                    "files": "policies/show/*.pt"
                 },
-                "title": "What it learned in flow 4"
+                "title": "The policy of the show, trained in flow 4"
             },
             {
                 "id": "perform",

@@ -1,0 +1,86 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 329
+    },
+    "name": "Lab · The whole show in one piece, on the 3070",
+    "description": "Full-length soundtrack takes for the four-minute show, composed on the RTX 3070.",
+    "published_version": 2,
+    "updated": "2026-12-30 09:56:14",
+    "graph": {
+        "nodes": [
+            {
+                "id": "best",
+                "type": "ws-text-to-music",
+                "x": -420,
+                "y": 260,
+                "params": {
+                    "prompt": "Big beat electronic rock, crunchy live breakbeat drums, fat distorted guitar and bass riff in unison, soaring lead guitar, funky slap bass, turntable scratches, cocky swagger, instantly catchy riff, soft filtered intro, full energy, dark half time breakdown, explosive second drop, euphoric triumphant finale, punchy modern mix, instrumental",
+                    "model": "ACE-Step 1.5 XL SFT · 4B · best quality, 50 steps (GPU)",
+                    "count": 2,
+                    "seconds": 256,
+                    "seed": 721,
+                    "bpm": 100,
+                    "key": "E minor",
+                    "lyrics": "[soft intro - filtered bass, finger snaps]\n\n[drop - guitar and bass riff, full drums]\n\n[funky bass and drums groove]\n\n[breakdown - half time, dark growling bass]\n\n[riff - lead guitar melody]\n\n[build up - rising tension]\n\n[explosive drop - bigger riff, double energy]\n\n[lead guitar melody over the riff]\n\n[drum solo - percussion only]\n\n[countdown - riser, single hits]\n\n[epic finale - triumphant, lead guitar solo]\n\n[outro - last hit rings out]",
+                    "language": "en",
+                    "device": "NVIDIA GPU",
+                    "quant": "8-bit (about half the memory)",
+                    "stream_live": true,
+                    "token": ""
+                },
+                "title": "Best quality, two takes"
+            },
+            {
+                "id": "ears2",
+                "type": "ws-music-takes-listen-rate-download",
+                "x": 200,
+                "y": 260,
+                "params": {
+                    "autoplay": false,
+                    "volume": 80
+                },
+                "title": "Listen: best quality"
+            }
+        ],
+        "edges": [
+            {
+                "id": "best.music>ears2.music",
+                "from": {
+                    "node": "best",
+                    "port": "music"
+                },
+                "to": {
+                    "node": "ears2",
+                    "port": "music"
+                }
+            },
+            {
+                "id": "best.mp3>ears2.mp3",
+                "from": {
+                    "node": "best",
+                    "port": "mp3"
+                },
+                "to": {
+                    "node": "ears2",
+                    "port": "mp3"
+                }
+            },
+            {
+                "id": "best.telemetry>ears2.live",
+                "from": {
+                    "node": "best",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "ears2",
+                    "port": "live"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}

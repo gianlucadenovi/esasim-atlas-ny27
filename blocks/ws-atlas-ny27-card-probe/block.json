@@ -1,0 +1,21 @@
+{
+    "id": "ws-atlas-ny27-card-probe",
+    "version": "1",
+    "name": "Atlas NY27 · Card probe",
+    "category": "AI",
+    "icon": "cpu",
+    "side": "backend",
+    "customizable": true,
+    "summary": "Checks whether PyTorch can compute on this worker's NVIDIA cards.",
+    "help": "",
+    "inputs": [],
+    "outputs": [],
+    "params": [],
+    "hardware": [
+        "cpu",
+        "nvidia"
+    ],
+    "esasim": {
+        "version": 1
+    }
+}

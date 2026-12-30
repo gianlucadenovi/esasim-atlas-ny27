@@ -1,0 +1,49 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 330
+    },
+    "name": "Lab · Music apart, to arrange the soundtrack",
+    "description": "Drums, bass and guitar of the best takes, separated on the RTX 3070.",
+    "published_version": 1,
+    "updated": "2026-12-30 10:24:43",
+    "graph": {
+        "nodes": [
+            {
+                "id": "takes",
+                "type": "project-assets",
+                "x": -400,
+                "y": 0,
+                "params": {
+                    "files": "takes/*"
+                },
+                "title": "The takes"
+            },
+            {
+                "id": "apart",
+                "type": "ws-music-apart-drums-bass-guitar",
+                "x": 0,
+                "y": 0,
+                "params": [],
+                "title": "Drums, bass, guitar"
+            }
+        ],
+        "edges": [
+            {
+                "id": "takes.files>apart.music",
+                "from": {
+                    "node": "takes",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "apart",
+                    "port": "music"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}

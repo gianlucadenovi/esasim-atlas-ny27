@@ -129,9 +129,14 @@ def facing(ms, over=0.5, rate=2.2):
     """joined like join(), every move turning back towards the audience (heading 0) as it begins; ms: (move, heading or None: as it comes)"""
     out = ms[0][0]
     for m, want in ms[1:]:
-        if isinstance(want, tuple):          # ride to a place on the floor (backwards if the ride is backwards)
+        if callable(want):                                        # a way through the building: built from where it really stands
             k = min(int(over * 50), len(out.p) - 2)
-            to = torch.tensor(want) - out.p[-k, :2]
+            m = want(m, out.p[-k, :2], float(yaw_of(out.u[-k:-k + 1])[0]))
+        elif isinstance(want, tuple):          # ride to a place on the floor (backwards if the ride is backwards)
+            k = min(int(over * 50), len(out.p) - 2)
+            to = torch.tensor(want[:2]) - out.p[-k, :2]
+            if len(want) > 2:                                     # a dance that crosses the floor: the wheels do the way, the clip its own steps
+                m = want[2](m, float(to.norm()))
             way = m.p[-1, :2] - m.p[0, :2]
             f = float(to.norm() / way.norm().clamp(min=0.1))
             m = M(torch.cat([m.p[:, :2] * f, m.p[:, 2:]], 1), m.u, m.q)
@@ -273,6 +278,19 @@ def leap(home, z, height=0.24, spin=2 * math.pi, speed=0.0, seconds=2.4, land=1.
     return M(p, qyaw(torch.cumsum(wz, 0) * DT), q)
 
 
+def busy(m, arms, a):
+    """a jump whose arms and waist dance on (clip `arms` from second a) while it rolls up to it and after it has landed"""
+    if arms is None:
+        return m
+    t = torch.arange(len(m.p)) * DT
+    f = lambda x: x.clamp(0, 1) ** 2 * (3 - 2 * x.clamp(0, 1))          # noqa: E731
+    w = (1 - f((t - 0.55) / 0.35)) + f((t - 2.0) / 0.30)
+    J = [i for i, n in enumerate(ALL) if "shoulder" in n or "elbow" in n or "wrist" in n or n == "waist_yaw"]
+    q = m.q.clone()
+    q[:, J] = q[:, J] * (1 - w[:, None]) + arms.q[int(a * 50):int(a * 50) + len(t)][:, J] * w[:, None]
+    return M(m.p, m.u, q)
+
+
 OVER = 0.4                                                        # one section melts into the next, s
 
 
@@ -389,7 +407,78 @@ def path(kind, n):
     if kind == "weave":                                           # facing the audience: forward and back in long S curves
         P = T / max(1, round(T / 4.8))
         return 2.6 * torch.sin(2 * math.pi * t / P) * e, 1.0 * torch.cos(4 * math.pi * t / P) * e
-    raise ValueError("There is no path called \"%s\". There are: circle, eight, weave" % kind)
+    if kind == "slalom":                                          # down the aisle: quick S curves, the way it faces
+        return 2.35 * e, 1.25 * torch.cos(2 * math.pi * t / (4 * BEAT)) * e
+    raise ValueError("There is no path called \"%s\". There are: circle, eight, weave, slalom" % kind)
+
+
+def route(points, n, grip=4.6):
+    """a smooth way through `points` (the first is where it stands) in n frames: speed and turning, one per frame. Slower where it is tight"""
+    P = [torch.as_tensor(p, dtype=torch.float64) for p in points]
+    L = []
+    for a, b, c, d in zip([2 * P[0] - P[1]] + P[:-2], P[:-1], P[1:], P[2:] + [2 * P[-1] - P[-2]]):          # centripetal curves through every point
+        t = [0.0]
+        for u, v in ((a, b), (b, c), (c, d)):
+            t.append(t[-1] + max(1e-3, float((v - u).norm()) ** 0.5))
+        x = torch.linspace(t[1], t[2], 200, dtype=torch.float64)[:-1, None]
+        mix = lambda p, q, i, j: (t[j] - x) / (t[j] - t[i]) * p + (x - t[i]) / (t[j] - t[i]) * q          # noqa: E731
+        A1, A2, A3 = mix(a, b, 0, 1), mix(b, c, 1, 2), mix(c, d, 2, 3)
+        L.append(mix(mix(A1, A2, 0, 2), mix(A2, A3, 1, 3), 1, 2))
+    C = torch.cat(L + [P[-1][None]])
+    s = torch.cat([torch.zeros(1, dtype=torch.float64), torch.cumsum((C[1:] - C[:-1]).norm(dim=1), 0)])
+    g = torch.linspace(0, float(s[-1]), max(50, int(float(s[-1]) / 0.02)), dtype=torch.float64)
+    i = torch.searchsorted(s, g).clamp(1, len(s) - 1)
+    f = ((g - s[i - 1]) / (s[i] - s[i - 1]).clamp(min=1e-9))[:, None]
+    C = C[i - 1] * (1 - f) + C[i] * f
+    d = C[1:] - C[:-1]
+    y = torch.atan2(d[:, 1], d[:, 0])
+    y = y[0] + torch.cat([y[:1] * 0, torch.cumsum(torch.remainder(y[1:] - y[:-1] + math.pi, 2 * math.pi) - math.pi, 0)])
+    y = smooth(y.float(), 14)
+    ds = float(g[1] - g[0])
+    kap = smooth((torch.gradient(y, spacing=ds)[0]).abs(), 10).clamp(min=1e-3)
+    top = lambda c: torch.minimum(torch.sqrt(grip / kap), torch.full_like(kap, c))          # noqa: E731
+    T = n * DT - OVER                                             # it is there when the next move begins
+
+    def when(c):                                                  # how long it takes with cruising speed c, speeding up and braking gently
+        v = top(c)
+        for w, a in ((range(len(v)), 2.6), (range(len(v) - 1, -1, -1), 2.6)):
+            now = 0.15
+            for j in w:
+                now = min(float(v[j]), (now * now + 2 * a * ds) ** 0.5)
+                v[j] = now
+        return v, torch.cumsum(ds / v, 0)
+    lo, hi = 0.3, 6.5
+    for _ in range(18):
+        c = (lo + hi) / 2
+        lo, hi = (lo, c) if float(when(c)[1][-1]) < T else (c, hi)
+    v, t = when(hi)
+    late = float(t[-1]) / T
+    x = torch.arange(n) * DT * late
+    j = torch.searchsorted(t, x).clamp(0, len(t) - 1)
+    yaw, sp = y[j], v[j] * late * (x <= t[-1])
+    if late > 1.02:
+        print("a way of %.1f m needs %.1f s, it has %.1f s" % (float(g[-1]), float(t[-1]), T))
+    return smooth(sp, 5), smooth(torch.gradient(yaw, spacing=DT)[0], 5), float(y[0]), float(g[-1])
+
+
+def way_through(points, home, z, feet, end=None):
+    """skating (feet) or rolling with the arms dancing, through the places `points`"""
+    def go(m, at, yaw):
+        n = len(m.p)
+        v, w, y0, far = route([at.tolist()] + points, n)
+        d = wrap(y0 - yaw)                                        # turn to the way first, while it gathers speed
+        t = (torch.arange(n) * DT / max(0.6, abs(d) / 2.6)).clamp(0, 1)
+        turn = smooth(torch.gradient(d * t * t * (3 - 2 * t), spacing=DT)[0], 4)
+        if feet:
+            x = hold(home, n * DT + 0.001, z)
+            x = M(x.p[:n], x.u[:n], x.q[:n])
+            b = torch.arange(n) * DT / BEAT
+            x = stroke(travel(x, v, w + turn, home, z, grip=9.0), v, (v.abs() / 0.8).clamp(0, 1), smooth(((b % 8 >= 2) & (v > 1.0)).float(), 5))
+        else:
+            x = ride(m, home, z, down=0.05)
+            x = travel(x, v, w + turn, home, z, grip=9.0)
+        return moved(x, at.tolist(), yaw)
+    return go
 
 
 def stroke(m, v, amount, quick=None):
@@ -481,18 +570,25 @@ def patrol(home, z):
 
 
 BUTTON_AT = (0.9, -9.1)                                           # where the robot stands for it: at the edge of the helipad, facing out (heading -90 degrees)
-BUTTON = (0.50, -0.26, 0.06)                                      # where the palm meets the button, seen from the pelvis (forward, left, up)
+BUTTON = (0.68, -0.24, 0.06)                                      # where the palm meets the button, seen from the pelvis (forward, left, up)
 # the right arm with the palm flat, facing the ground, fingers ahead: on the button, and 15 cm above it (solved on the robot's own geometry; the palm stays within 1 degree
 # of level all the way down)
 ARM = ("waist_pitch", "r_shoulder_pitch", "r_shoulder_roll", "r_shoulder_yaw", "r_elbow", "r_wrist_yaw", "r_wrist_pitch", "r_wrist_roll")
-ON = (0.3022, 0.6813, 0.0079, -0.4940, 0.7986, -1.1974, -0.3130, 0.5681)
-OVER_IT = (0.1561, 0.4701, 0.0930, -0.5238, 1.4382, -1.3636, -0.4660, 0.0138)
+ON = (0.612, 1.400, -0.144, -0.265, 0.259, -1.340, -0.224, 0.581)
+OVER_IT = (0.360, 1.451, -0.144, -0.356, 0.133, -1.228, -0.191, 0.439)
+RAISED = (0.042, 0.176, 0.006, -0.050, 1.977, -1.541, -0.021, -0.520)  # beside the chest: the hand goes up before it goes ahead, so that it never crosses the console
 
 
-def reach(home):
+PUSH_AT = (0.30, 2.97)                                            # where it stands for the button on the white column (heading +90 degrees)
+WALL = (0.555, -0.199, 0.563)                                     # where the palm meets it, fingers up, seen from the pelvis
+WALL_ON = (0.1696, 1.1509, -0.1545, -0.1955, 1.4152, -1.9030, 0.0008, 0.5909)
+WALL_OVER = (0.0950, 0.8866, 0.0334, -0.3019, 1.9913, -1.8854, 0.2587, 0.4172)
+
+
+def reach(home, on=None, over=None):
     """the whole body with the palm on the button and above it"""
     out = {}
-    for name, pose in (("on", ON), ("over", OVER_IT)):
+    for name, pose in (("on", on or ON), ("over", over or OVER_IT)):
         out[name] = home.clone()
         for j, v in zip(ARM, pose):
             out[name][ALL.index(j)] = v
@@ -505,7 +601,8 @@ def press(home, z, body, beats=8, at=4):
     n = int(round((beats * BEAT + OVER) * 50))
     t = torch.arange(n) * DT
     T = at * BEAT
-    keys = [(0.0, home), (T - 1.5, home), (T - 0.60, r["over"]), (T - 0.36, r["over"]), (T, r["on"]), (T + 0.55, r["on"]), (T + 0.95, r["over"]), (T + 1.6, home), (1e3, home)]
+    r["up"] = reach(home, RAISED)["on"]
+    keys = [(0.0, r["up"]), (T - 1.45, r["up"]), (T - 0.62, r["over"]), (T - 0.34, r["over"]), (T, r["on"]), (T + 0.45, r["on"]), (T + 0.80, r["over"]), (T + 1.35, r["up"]), (T + 2.1, home), (1e3, home)]
     q = home.repeat(n, 1).clone()
     for (a, qa), (b, qb) in zip(keys, keys[1:]):
         i = (t >= a) & (t < b)
@@ -518,16 +615,114 @@ def press(home, z, body, beats=8, at=4):
     return M(p, torch.tensor([[1.0, 0, 0, 0]]).repeat(n, 1), q)
 
 
-#         the dance before the button (72 beats) and after midnight (64 beats): name:beats, chosen in the flow "Choose the moves"
-BEFORE = "guitar@5.88/circle:8, locking@3.98/weave:8, hiphop3@0.84/weave:8, hiphop4@2.2:8, skate/eight:16, house@9.82/weave:8, jump:8, shuffle@0.66:8"
-AFTER = "robot@8.42/circle:8, jump:8, guitar@4.06/circle:8, slide-mirror@5.72/weave:8, skate/eight:16, wave@0.76/circle:8, fistpump:4, bow:4"
+def dare(home, z, beats=8, at=5):
+    """"Do not push": it reads the sign, looks over its shoulder to one side and the other, the hand comes up, waits, and pushes on the beat `at`; then the hall begins to shake and it looks around, until everything blows up"""
+    r = reach(home, WALL_ON, WALL_OVER)
+    n = int(round((beats * BEAT + OVER) * 50))
+    t = torch.arange(n) * DT
+    T = at * BEAT
+    keys = [(0.0, home), (T - 1.70, home), (T - 0.95, r["over"]), (T - 0.30, r["over"]), (T, r["on"]), (T + 0.30, r["on"]), (T + 0.9, home), (1e3, home)]
+    q = home.repeat(n, 1).clone()
+    for (a, qa), (b, qb) in zip(keys, keys[1:]):
+        i = (t >= a) & (t < b)
+        w = ((t[i] - a) / (b - a)).clamp(0, 1)[:, None]
+        w = w * w if qb is r["on"] and qa is r["over"] else w * w * (3 - 2 * w)
+        q[i] = qa * (1 - w) + qb * w
+    bump = lambda a, b, e=0.22: smooth(((t >= a) & (t < b)).float(), int(e * 50))          # noqa: E731
+    q[:, ALL.index("neck_pitch")] += -0.30 * bump(0.3, 1.05) - 0.12 * bump(2.6, T)
+    q[:, ALL.index("neck_yaw")] += 0.95 * bump(1.15, 1.65, 0.16) - 0.95 * bump(1.85, 2.40, 0.16) - 0.15 * bump(2.6, T)
+    q[:, ALL.index("neck_yaw")] += 0.75 * bump(T + 0.55, T + 1.00, 0.16) - 0.75 * bump(T + 1.15, T + 1.60, 0.16)
+    q[:, ALL.index("neck_pitch")] += -0.22 * bump(T + 0.5, T + 1.6)
+    q[:, ALL.index("waist_yaw")] += 0.22 * bump(1.15, 1.65, 0.2) - 0.22 * bump(1.85, 2.40, 0.2)
+    p = torch.zeros(n, 3)
+    p[:, 2] = z
+    return M(p, torch.tensor([[1.0, 0, 0, 0]]).repeat(n, 1), q)
+
+
+# the goodbye: the right hand at the temple, the same hand flicked out to the audience, and a fist on each hip (solved on the robot's own geometry)
+AT_TEMPLE = dict(r_shoulder_pitch=1.9930, r_shoulder_roll=0.9287, r_shoulder_yaw=-1.0117, r_elbow=2.4135, r_wrist_yaw=0.2664, r_wrist_pitch=-0.2907, r_wrist_roll=-0.1835)
+FLICKED = dict(r_shoulder_pitch=1.4975, r_shoulder_roll=0.5424, r_shoulder_yaw=-0.5321, r_elbow=1.7055, r_wrist_yaw=-0.4993, r_wrist_pitch=-0.5541, r_wrist_roll=-0.3611)
+ON_HIP_L = dict(l_shoulder_pitch=-0.9020, l_shoulder_roll=0.7714, l_shoulder_yaw=-1.1987, l_elbow=2.0706, l_wrist_yaw=0.4640, l_wrist_pitch=0.2676, l_wrist_roll=0.5809)
+ON_HIP_R = dict(r_shoulder_pitch=-0.9020, r_shoulder_roll=0.7714, r_shoulder_yaw=-1.1987, r_elbow=2.0706, r_wrist_yaw=0.4640, r_wrist_pitch=0.2676, r_wrist_roll=0.5809)
+
+
+def salute(home, z, beats=8):
+    """the last thing it does: it stands tall with a hand on the hip, salutes the audience, flicks the hand out with a nod, and stays there, sure of itself"""
+    n = int(round((beats * BEAT + OVER) * 50))
+    t = torch.arange(n) * DT
+
+    def pose(*parts):
+        q = home.clone()
+        q[ALL.index("waist_pitch")] = -0.06
+        q[ALL.index("neck_pitch")] = -0.12
+        for d in parts:
+            for k, v in d.items():
+                q[ALL.index(k)] = v
+        return q
+    hip, up, out, end = pose(ON_HIP_L), pose(ON_HIP_L, AT_TEMPLE), pose(ON_HIP_L, FLICKED), pose(ON_HIP_L, ON_HIP_R)
+    keys = [(0.0, home), (0.75, hip), (1.30, up), (2.55, up), (2.85, out), (3.15, out), (3.95, end), (1e3, end)]
+    q = home.repeat(n, 1).clone()
+    for (a, qa), (b, qb) in zip(keys, keys[1:]):
+        i = (t >= a) & (t < b)
+        w = ((t[i] - a) / (b - a)).clamp(0, 1)[:, None]
+        q[i] = qa * (1 - w * w * (3 - 2 * w)) + qb * w * w * (3 - 2 * w)
+    bump = lambda a, b, e=0.16: smooth(((t >= a) & (t < b)).float(), int(e * 50))          # noqa: E731
+    q[:, ALL.index("neck_pitch")] += 0.30 * bump(2.60, 2.95)
+    q[:, ALL.index("waist_yaw")] += 0.10 * bump(1.2, 2.7, 0.3)
+    q[:, ALL.index("neck_yaw")] += -0.10 * bump(1.2, 2.7, 0.3)
+    p = torch.zeros(n, 3)
+    p[:, 2] = z
+    return M(p, torch.tensor([[1.0, 0, 0, 0]]).repeat(n, 1), q)
+
+
+#         the opening: it comes in by the door, presses "play" on the player and dances down the aisle (44 beats after the press); then the roof until the button (72
+#         beats) and after midnight (64 beats). name[@from second][/way]:beats
+HALL = "warm:8, house@8.64/to -16.8 0.4:8, locking@10.84/to -12.4 -0.5:8, skate/slalom:8, hiphop2@1.22/to -2.6 -0.6:8, shuffle@0.14/to 0 0:8, skate/route 5 -0.4 9.8 -0.9:8, wave@10.16~180:8, jump~180:4, locking@0.74~180:8, hiphop5@0.24~180:4, maraschino@0.22~180:4, skate/route 11.2 1.0 11.1 4.3 9.2 5.75 4 5.7 -4 5.7 -11.5 5.7:16, shuffle@0.74~180:8, skate/route -17 5.7 -20.6 5.5 -21.5 3.8 -20.4 1.2 -16.5 0:12, house@15.54~0:8, hiphop5@3.32~0:8, wave@2.28/route -12 0.9 -6.5 -0.7 -1.2 0.3:12, locking@5.48~0:8, skate/route 5 0.9 9.8 1.4 11.2 -0.6 9.8 -2.4 5 -1.2 -1.5 -0.6:16, hiphop2@1.76~0:8"
+ROOF = "jump:4, wave@7.64/route 1.7 1.3 0.6 -0.2 -0.6 0:8, locking@8.46~0:8, hiphop5@0.92/weave~0:8, jump~0:8, skate/eight:16, house@2.82/weave~0:8, jump:4, skate/route 5.5 0 5.5 5.5 0 6.6 -5.5 5.5 -6.6 0 -5.5 -5.5 0 -6 1.5 -1:20, jump:4, skate/eight:16, house@11.94/weave~0:8, shuffle@0.14~0:8, wave@6.20/circle:8, arms@16.14/to 1.99 -1.92:8, samba@13.94~0:4, excited@1.94~0:4"
+FINALE = "hiphop2@0.66~0:8, jump~0:8, house@5.98~0:8, locking@1.92~0:8, hiphop5@0.92~0:8, wave@8.82~0:8, shuffle@1.32~0:4, jump~0:4, salute~0:8"          # (midnight: it stays on the emblem in the middle of the pad)
+DOOR, PLAYER_AT, LEAD = (-25.3, 1.0), (-19.3, -1.45), 12
+PUSHB, BLASTB, COUNTB, MIDB, ENDB = 197, 200, 332, 344, 408          # beats of the music: the palm on "Do not push", the warehouse gone, the countdown, midnight, the end
+# where it comes in; where it stands to press play (heading -90 degrees); beats before the music
 TITLES = {"guitar": "Guitar solo", "robot": "The robot", "locking": "Locking", "wave": "The wave", "slide": "Slides", "house": "House", "shuffle": "Shuffle", "moonwalk": "Moonwalk", "fistpump": "Fist pump", "bow": "Thank you", "arms": "Arm waves", "dancing": "Freestyle", "excited": "Cheering", "greeting": "Greeting", "hiphop2": "Hip hop with kicks", "hiphop3": "Hip hop", "hiphop4": "Popping", "hiphop5": "Down low",
-          "maraschino": "Maraschino step", "northern": "Northern soul", "rumba": "Rumba", "samba": "Samba", "ride": "Riding the beat", "skate": "Skating", "spin": "Spin", "jump": "360° in the air", "carve": "Carving"}
+          "maraschino": "Maraschino step", "northern": "Northern soul", "rumba": "Rumba", "samba": "Samba", "ride": "Riding the beat", "skate": "Skating", "spin": "Spin", "jump": "360° in the air", "warm": "Feeling the beat", "salute": "See you in 2027", "carve": "Carving"}
+
+
+def warm(L, home, z, b):
+    """the music has just begun: first only the head nods, then the knees and the shoulders join in, and in the end the whole body dances"""
+    m = bars(cut(L["hiphop3"], 0.0), b)
+    n = len(m.p)
+    t = torch.arange(n) * DT
+    x = (t / (b * BEAT)).clamp(0, 1)
+    w = 0.08 + 0.92 * x ** 1.15
+    beat = torch.sin(math.pi * t / BEAT) ** 2                     # down on every beat
+    q = home + (m.q - home) * w[:, None]
+    a = (t / 0.8).clamp(0, 1)
+    q[:, ALL.index("neck_pitch")] += 0.20 * beat * a
+    k = 0.10 * beat * a * (0.35 + 0.65 * x)
+    for s in "lr":
+        q[:, ALL.index(s + "_knee")] += k
+        q[:, ALL.index(s + "_hip_pitch")] -= 0.0 * k
+        q[:, ALL.index(s + "_shoulder_pitch")] += 0.12 * torch.sin(math.pi * t / BEAT + (0 if s == "l" else math.pi)) * a * (1 - 0.5 * x)
+        q[:, ALL.index(s + "_elbow")] += 0.25 * a * (1 - x)
+    q[:, ALL.index("waist_yaw")] += 0.10 * torch.sin(math.pi * t / BEAT) * a * (1 - 0.5 * x)
+    y = yaw_of(m.u)
+    y = y[0] + torch.cat([y[:1] * 0, torch.cumsum(torch.remainder(y[1:] - y[:-1] + math.pi, 2 * math.pi) - math.pi, 0)])
+    dy = torch.cat([y[:1] * 0, y[1:] - y[:-1]])
+    yaw = torch.cumsum(dy * w, 0)
+    own = qmul(qyaw(-y), m.u)
+    own = F.normalize(torch.tensor([[1.0, 0, 0, 0]]) * (1 - w[:, None]) + own * w[:, None], dim=-1)
+    d = torch.zeros_like(m.p)
+    d[1:, :2] = m.p[1:, :2] - m.p[:-1, :2]
+    fwd = d[:, 0] * torch.cos(y) + d[:, 1] * torch.sin(y)
+    fwd = fwd * w
+    p = torch.stack([torch.cumsum(fwd * torch.cos(yaw), 0), torch.cumsum(fwd * torch.sin(yaw), 0), z + (m.p[:, 2] - z) * w - 0.10 * k], -1)
+    return M(p, F.normalize(qmul(qyaw(yaw), own), dim=-1), q)
 
 
 def section(L, home, z, word, room=None):
     """one entry of a play list -> (title, move, heading, beats). name[@from second][/path across the floor][:beats]"""
     name, _, b = word.strip().partition(":")
+    name, _, face = name.partition("~")                           # name~180: facing that way (degrees; 0 = the audience)
     name, _, way = name.partition("/")
     name, _, a = name.partition("@")
     mir = name.endswith("-mirror")
@@ -549,23 +744,44 @@ def section(L, home, z, word, room=None):
         if key == "ride":                                         # a full circle, the arms dancing
             m, want, way = ride(bars(L["arms"], b), home, z, down=0.05), None, way or "circle"
         elif key == "skate":                                      # and a circle the other way, stepping while it rolls
-            v, w = path(way or "circle", int(round(n * 50)))
-            m, want = race_skate(home, z, v, -w), None
-            way = ""
+            v, w = path("circle" if not way or way.startswith("route") else way, int(round(n * 50)))
+            m, want = race_skate(home, z, v, -w), 0 if way == "slalom" else None
+            way = way if way.startswith("route") else ""
+        elif key == "warm":
+            m, want = warm(L, home, z, b), 0
         elif key == "spin":
             m, want = ride(bars(L["excited"], b), home, z, turn=max(1, round(b / 4)) * full(b, 0.6), down=0.10, ease=0.6), None
         elif key == "jump":                                       # one every four beats, each landing on the third
-            m, want = bars(join([leap(home, z, seconds=4 * BEAT + OVER, land=3 * BEAT, spin=2 * math.pi * (1 if i % 2 == 0 else -1)) for i in range(max(1, b // 4))], OVER), b), None
+            m, want = bars(join([busy(leap(home, z, seconds=4 * BEAT + OVER, land=3 * BEAT, spin=2 * math.pi * (1 if i % 2 == 0 else -1)), L.get("arms"), 18.6 - 2.4 * (i % 2)) for i in range(max(1, b // 4))], OVER), b), None
+        elif key == "salute":
+            m, want = salute(home, z, b), 0
         elif key == "carve":
             k = max(1, round(n / 2.6))
             m, want = carve(home, z, [(n / k, 1.7, 1.25 if i % 2 else -1.25, (0, 0, 0)) for i in range(k)]), None
         else:
-            raise ValueError("There is no move called \"%s\". There are: %s" % (key, ", ".join(sorted(list(L) + ["ride", "skate", "spin", "jump", "carve"]))))
+            raise ValueError("There is no move called \"%s\". There are: %s" % (key, ", ".join(sorted(list(L) + ["ride", "skate", "spin", "jump", "salute", "carve"]))))
+    if way.startswith("route "):                                  # skate/route x y x y ... or, with the arms of a captured move, wave/route x y x y ...
+        c = [float(q) for q in way.split()[1:]]
+        return TITLES.get(key, key), m, way_through([c[i:i + 2] for i in range(0, len(c), 2)], home, z, key == "skate"), b
+    if way.startswith("to "):                                     # to a place on the floor: name/to x y
+        x, y = (float(q) for q in way.split()[1:3])
+
+        def across(m, far):
+            t = torch.arange(len(m.p)) * DT
+            e = (t / 0.8).clamp(0, 1) * ((t[-1] - t) / 0.7).clamp(0, 1)
+            e = e * e * (3 - 2 * e)
+            own = m.p[-1, :2] - m.p[0, :2]
+            f = yaw_of(m.u).median()
+            own = float(own[0] * torch.cos(f) + own[1] * torch.sin(f))
+            return travel(m, (far - own) / float(e.sum() * DT) * e, 0 * e, home, z)
+        return TITLES.get(key, key), mirror(m) if mir else m, (x, y, across), b
     if way:
         v, w = path(way, len(m.p))
         v = v * (1.0 if key == "ride" else 0.75)
         m = travel(m, v, w, home, z)
         want = None if way == "circle" else want
+    if face:
+        want = math.radians(float(face))
     return TITLES.get(key, key), mirror(m) if mir else m, want, b
 
 
@@ -602,17 +818,20 @@ def chain(parts):
     return seq, marks
 
 
-def show(L, home, z, body, before=None, after=None):
-    """the New Year show, 208 beats at 100 a minute: the night shift in the warehouse, the roof, the red button (beat 132), midnight (beat 144)"""
+def show(L, home, z, body, before=None, after=None, hall=None):
+    """the New Year show, 12 beats and then 408 with the music, at 100 a minute: it comes in, presses play, dances and skates all around the hall and the blue room, finds the button that says
+    "Do not push" (beat 197), lands on the helipad and dances there until the countdown, midnight (beat 344) and the fireworks"""
     still = hold(home, 30, z)
-    walk = patrol(home, z)
-    walk = M(walk.p - torch.cat([walk.p[int(40 * BEAT * 50), :2], torch.zeros(1)]), walk.u, walk.q)          # it ends in the middle of the floor
-    home_ = [("Patrol", walk, 0, 40), ("The beat", bars(L["arms"], 8), 0, 8)]
-    out = -math.pi / 2
-    to = ("To the button", ride(bars(still, 8), home, z, speed=2.1, ease=1.1, down=0.03), BUTTON_AT, 8)             # across the pad to its edge
-    push = ("The red button", press(home, z, body), out, 8)
-    count = ("Countdown", ride(bars(cut(L["arms"], 8.4), 8), home, z, speed=2.1, ease=1.1, down=0.03), (0.4, 0.0), 8)          # and back to the middle while the numbers fall
-    return chain(home_ + playlist(L, home, z, before or BEFORE, 72) + [to, push, count] + playlist(L, home, z, after or AFTER, 64))
+    way = math.atan2(PLAYER_AT[1] - DOOR[1], PLAYER_AT[0] - DOOR[0])
+    come = moved(ride(bars(still, 8), home, z, speed=math.dist(DOOR, PLAYER_AT) / 4.05, ease=1.0, down=0.03), DOOR, way)
+    t = torch.arange(len(come.q)) * DT                             # its hand is already up as it arrives at the console
+    w = ((t - (8 * BEAT - 1.75)) / 0.85).clamp(0, 1)[:, None]
+    w = w * w * (3 - 2 * w)
+    come = M(come.p, come.u, come.q * (1 - w) + reach(home, RAISED)["on"][None] * w)
+    parts = [("Good evening", come, None, 8), ("Play", press(home, z, body), -math.pi / 2, 8)] + playlist(L, home, z, hall or HALL, 180)
+    x, y = PUSH_AT
+    parts += [("What is this?", bars(cut(L["arms"], 16.4), 8), way_through([[x - 0.1, y - 1.5], [x, y]], home, z, False), 8), ("Do not push", dare(home, z), math.pi / 2, 8)]
+    return chain(parts + playlist(L, home, z, before or ROOF, 144) + playlist(L, home, z, after or FINALE, 64))
 
 
 class Reference:
@@ -947,13 +1166,15 @@ def library(files, body, before=None, after=None):
     return L, seq, marks
 
 
-def button_place(seq):
-    """where the red button stands in the show: under the palm of the robot as it is asked to press (x, y, z), and the beats of the button and of midnight"""
-    i = int(132 * BEAT * 50)
+def button_place(seq, beat=0):
+    """where the red button stands in the show: under the palm of the robot as it is asked to press (x, y, z), and the beats (of the music) of the button and of midnight.
+    beat=0: the player whose button starts the music"""
+    i = int((LEAD + beat) * BEAT * 50)
     a = float(yaw_of(seq.u[i:i + 1])[0])
     c, s = math.cos(a), math.sin(a)
+    BUTTON = WALL if beat == PUSHB else globals()["BUTTON"]
     x, y, z = [float(v) for v in seq.p[i]]
-    return {"x": round(x + c * BUTTON[0] - s * BUTTON[1], 3), "y": round(y + s * BUTTON[0] + c * BUTTON[1], 3), "z": round(z + BUTTON[2], 3), "yaw": round(a, 3), "beat": 132, "midnight": 144}
+    return {"x": round(x + c * BUTTON[0] - s * BUTTON[1], 3), "y": round(y + s * BUTTON[0] + c * BUTTON[1], 3), "z": round(z + BUTTON[2], 3), "yaw": round(a, 3), "beat": beat, "midnight": MIDB, "lead": round(LEAD * BEAT, 3)}
 
 
 def mixes(L, home, z, k=4, beats=96, seed=5):

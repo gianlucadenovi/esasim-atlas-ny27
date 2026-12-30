@@ -1,25 +1,24 @@
 # Atlas NY27 · Film
 
-Films the recorded performance with Blender's path tracer: real materials, light and motion blur; adds titles and music. Finished frames are kept, so a run that stops goes on where it was.
+Films the recorded show frame by frame in 4K: every frame is the mean of dozens of pictures, with motion blur, depth of field and soft shadows. Then cuts the film, wide or tall.
 
-Wire film/*.py and the robot's .robot.json to Files, the show recorded by Atlas NY27 · Perform to The performance, and the soundtrack to Music. The first run gets Blender (about 400 MB) into the worker's cache. Try a few seconds first (From, To, One frame every), then the whole film.
+Needs Chrome or Edge on the worker (every Windows PC has Edge) and its graphics card. The frames are kept in the worker's cache in pieces of ten seconds: a run that stops goes on where it was. Only these seconds: a list such as 5, 30.5, 126 gives just those pictures, for a quick look; c218 gives the cover's camera at second 218. Wire the wide film into After on the tall one to draw them one after the other.
 
 An [EsaSim](https://esacode.com/) blueprint block: it runs on a worker, in Python (`backend.py`, `def run(ctx)`).
 
 | | |
 |---|---|
-| Block | `ws-atlas-ny27-film` · version 1 |
+| Block | `ws-atlas-ny27-film` · version 6 |
 | Workspace | Gianluca De Novi's workspace |
 | Author | Gianluca De Novi |
-| Runs on | Any worker, NVIDIA GPU |
+| Runs on | NVIDIA GPU |
 
 ## Inputs
 
 | Port | Type | Description |
 |---|---|---|
-| `files` Files | Files | film/*.py and the robot's .robot.json Several connections. |
-| `show` The performance | Files | show.json.gz Several connections. |
-| `music` Music | Files | The soundtrack, from the first second of the film Several connections. Optional. |
+| `files` Set, robot and recording | Files | cinema/*, warehouse/set-* and the robot of the project's assets Several connections. |
+| `after` After | Anything | Starts when this is done; not read Optional. |
 
 ## Outputs
 
@@ -32,12 +31,12 @@ An [EsaSim](https://esacode.com/) blueprint block: it runs on a worker, in Pytho
 
 | Key | Type | Default | Description |
 |---|---|---|---|
-| `quality` Quality | select | `"Good (1920 x 1080)"` |  |
+| `size` Picture | select | `"4K wide (3840 x 2160)"` |  |
+| `pictures` Pictures in each frame | number | `32` | More: smoother motion blur, softer shadows, less noise; the time grows with it |
+| `only` Only these seconds | text | `""` | Such as 5, 30.5, 126: only these pictures. Empty: the film |
 | `from_s` From (s) | number | `0` |  |
 | `to_s` To (s), 0: the end | number | `0` |  |
-| `every` One frame every | number | `1` | 1: the film; more: only pictures, for a quick look |
-| `samples` Samples, 0: from the quality | number | `0` |  |
-| `backend` Backend | select | `"NVIDIA"` |  |
+| `every` One frame every | number | `1` |  |
 
 ## Use it in EsaSim
 

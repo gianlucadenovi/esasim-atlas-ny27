@@ -1,0 +1,172 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 321
+    },
+    "name": "6 · THE FILM: 4K, wide and for phones",
+    "description": "The show, filmed with a path tracer: real materials, light, motion blur, titles and music. A tribute to the work of Boston Dynamics.",
+    "published_version": 5,
+    "updated": "2026-12-30 11:24:51",
+    "graph": {
+        "nodes": [
+            {
+                "id": "set",
+                "type": "project-assets",
+                "x": -460,
+                "y": 0,
+                "params": {
+                    "files": "cinema/*, warehouse/set-*, atlas_wheels_477440330.robot.json"
+                },
+                "title": "Set, robot, recording, cameras"
+            },
+            {
+                "id": "film",
+                "type": "ws-atlas-ny27-film",
+                "x": -80,
+                "y": -220,
+                "params": {
+                    "size": "4K wide (3840 x 2160)",
+                    "pictures": 64,
+                    "only": "",
+                    "from_s": 0,
+                    "to_s": 0,
+                    "every": 1
+                },
+                "title": "The film, wide"
+            },
+            {
+                "id": "tall",
+                "type": "ws-atlas-ny27-film",
+                "x": 220,
+                "y": 200,
+                "params": {
+                    "size": "4K tall (2160 x 3840)",
+                    "pictures": 64,
+                    "only": "",
+                    "from_s": 0,
+                    "to_s": 0,
+                    "every": 1
+                },
+                "title": "The film, for phones"
+            },
+            {
+                "id": "look",
+                "type": "image-view",
+                "x": 540,
+                "y": -180,
+                "params": {
+                    "size": "large",
+                    "live": "on top"
+                },
+                "title": "Wide, as it is drawn"
+            },
+            {
+                "id": "look2",
+                "type": "image-view",
+                "x": 540,
+                "y": 240,
+                "params": {
+                    "size": "large",
+                    "live": "on top"
+                },
+                "title": "Phone, as it is drawn"
+            }
+        ],
+        "edges": [
+            {
+                "id": "set.files>film.files",
+                "from": {
+                    "node": "set",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "film",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "set.files>tall.files",
+                "from": {
+                    "node": "set",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "tall",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "film.film>tall.after",
+                "from": {
+                    "node": "film",
+                    "port": "film"
+                },
+                "to": {
+                    "node": "tall",
+                    "port": "after"
+                }
+            },
+            {
+                "id": "film.pictures>look.images",
+                "from": {
+                    "node": "film",
+                    "port": "pictures"
+                },
+                "to": {
+                    "node": "look",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "film.telemetry>look.images",
+                "from": {
+                    "node": "film",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "look",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "tall.pictures>look2.images",
+                "from": {
+                    "node": "tall",
+                    "port": "pictures"
+                },
+                "to": {
+                    "node": "look2",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "tall.telemetry>look2.images",
+                "from": {
+                    "node": "tall",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "look2",
+                    "port": "images"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": {
+                "look": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 6,
+                    "h": 8
+                },
+                "look2": {
+                    "x": 6,
+                    "y": 0,
+                    "w": 6,
+                    "h": 8
+                }
+            }
+        }
+    }
+}
