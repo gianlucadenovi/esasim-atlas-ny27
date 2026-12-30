@@ -1,0 +1,108 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 335
+    },
+    "name": "Paper · Pilot: the dance learned from nothing",
+    "description": "For the paper: how long a policy needs when it starts from nothing, on Server2. Keeps nothing in the project.",
+    "published_version": 2,
+    "updated": "2026-12-30 15:05:15",
+    "graph": {
+        "nodes": [
+            {
+                "id": "files",
+                "type": "project-assets",
+                "x": -420,
+                "y": 0,
+                "params": {
+                    "files": "lib/*.py, atlas_wheels_477440330.xml, motions/*.json"
+                },
+                "title": "Atlas, movements and library"
+            },
+            {
+                "id": "learn",
+                "type": "ws-atlas-ny27-paper-learn",
+                "x": 0,
+                "y": 0,
+                "params": {
+                    "task": "Copy the movements",
+                    "minutes": 240,
+                    "seed": 0,
+                    "card": 0,
+                    "settings": ""
+                },
+                "title": "Learn to dance from nothing (seed 0)"
+            },
+            {
+                "id": "live",
+                "type": "telemetry",
+                "x": 420,
+                "y": 120,
+                "params": {
+                    "interval": 2,
+                    "channels": "race,clip,dance",
+                    "keep": 3000
+                },
+                "title": "Live figures"
+            },
+            {
+                "id": "dash",
+                "type": "ws-atlas-ny27-dashboard",
+                "x": 840,
+                "y": 0,
+                "params": [],
+                "title": "The pilot"
+            }
+        ],
+        "edges": [
+            {
+                "id": "files.files>learn.files",
+                "from": {
+                    "node": "files",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "learn",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "learn.telemetry>live.from",
+                "from": {
+                    "node": "learn",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "live",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "live.stream>dash.live",
+                "from": {
+                    "node": "live",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "dash",
+                    "port": "live"
+                }
+            },
+            {
+                "id": "learn.curve>dash.results",
+                "from": {
+                    "node": "learn",
+                    "port": "curve"
+                },
+                "to": {
+                    "node": "dash",
+                    "port": "results"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}

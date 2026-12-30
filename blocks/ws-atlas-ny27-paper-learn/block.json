@@ -1,0 +1,108 @@
+{
+    "id": "ws-atlas-ny27-paper-learn",
+    "version": "1",
+    "name": "Atlas NY27 · Paper: learn",
+    "category": "Robotics",
+    "icon": "brain",
+    "side": "backend",
+    "customizable": true,
+    "summary": "The trainings of the paper: the dance learned from nothing, with the same pinned simulator on every machine.",
+    "help": "Installs its own MuJoCo 3.17.0, MuJoCo Warp 4.0.0 and Warp 1.16.0 (CUDA 12, so that older cards work too) in a folder of the worker's cache, and leaves the worker's own packages as they are.",
+    "inputs": [
+        {
+            "id": "files",
+            "label": "Atlas, movements and library",
+            "type": "files",
+            "many": true
+        },
+        {
+            "id": "start",
+            "label": "Policy to go on from",
+            "type": "files",
+            "optional": true
+        },
+        {
+            "id": "after",
+            "label": "After",
+            "type": "any",
+            "optional": true
+        }
+    ],
+    "outputs": [
+        {
+            "id": "policy",
+            "label": "Policy",
+            "type": "files",
+            "formats": [
+                "pt"
+            ]
+        },
+        {
+            "id": "curve",
+            "label": "Learning curve",
+            "type": "files",
+            "formats": [
+                "json"
+            ]
+        }
+    ],
+    "params": [
+        {
+            "key": "task",
+            "label": "What it learns",
+            "type": "select",
+            "default": "Copy the movements",
+            "options": [
+                "Copy the movements"
+            ]
+        },
+        {
+            "key": "minutes",
+            "label": "Minutes of learning",
+            "type": "number",
+            "default": 240,
+            "min": 1,
+            "max": 720
+        },
+        {
+            "key": "robots",
+            "label": "Robots learning at once",
+            "type": "number",
+            "default": 0,
+            "min": 0,
+            "max": 8192
+        },
+        {
+            "key": "seed",
+            "label": "Seed",
+            "type": "number",
+            "default": 1,
+            "min": 0,
+            "max": 1000
+        },
+        {
+            "key": "card",
+            "label": "Graphics card",
+            "type": "number",
+            "default": 0,
+            "min": 0,
+            "max": 7
+        },
+        {
+            "key": "settings",
+            "label": "Settings",
+            "type": "textarea",
+            "default": ""
+        }
+    ],
+    "hardware": [
+        "nvidia"
+    ],
+    "packages": [
+        "torch",
+        "numpy"
+    ],
+    "esasim": {
+        "version": 1
+    }
+}

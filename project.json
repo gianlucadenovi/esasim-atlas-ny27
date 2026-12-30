@@ -130,6 +130,12 @@
             "file": "blueprints/lab-the-whole-show-in-one-piece-on-the-3070.json",
             "published_version": 2,
             "nodes": 2
+        },
+        {
+            "name": "Paper · Pilot: the dance learned from nothing",
+            "file": "blueprints/paper-pilot-the-dance-learned-from-nothing.json",
+            "published_version": 2,
+            "nodes": 4
         }
     ],
     "blocks": [
@@ -207,6 +213,11 @@
             "id": "ws-music-go-on-from-a-take",
             "version": 1,
             "name": "Music: go on from a take"
+        },
+        {
+            "id": "ws-atlas-ny27-paper-learn",
+            "version": 1,
+            "name": "Atlas NY27 · Paper: learn"
         }
     ]
 }
