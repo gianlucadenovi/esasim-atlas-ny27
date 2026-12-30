@@ -51,7 +51,7 @@ Run them in this order. Each training starts from what the one before learned.
 |---|---|
 | **1 · TRAIN the basics** | Stand, roll, walk and cross an obstacle course, with a live view. |
 | **2 · TEST the basics** | Skills, the course, an unseen course, traps, bad conditions and moving ground, level by level. No training. |
-| **3 · TRAIN skating** | Straights, long arcs, slaloms and figures of eight, at up to 2.7 m/s. |
+| **3 · TRAIN skating** | Straights, long arcs, slaloms and figures of eight, faster and faster, up to 5.3 m/s. |
 | **4 · TRAIN the dance** | Follows captured dances and its own skating, with a live view. |
 | **4 · TEST the dance** | Every move and the whole show, beside the dancer it copies; then shoved, with weak motors and with extra weight. No training. |
 | **5 · THE SHOW** | The whole show in the browser, with sound. **Open this one first**: it needs no training and no run. |
@@ -265,6 +265,6 @@ The files the project's views draw with (3D models, textures, sounds), in [asset
 - [atlas_wheels__l_index_distal__black_477440330.obj](assets/atlas_wheels__l_index_distal__black_477440330.obj) · 44 KB
 - [atlas_wheels__l_index_distal__collision_477440330.stl](assets/atlas_wheels__l_index_distal__collision_477440330.stl) · 7.3 KB
 - [atlas_wheels__l_index_proximal__black_477440330.obj](assets/atlas_wheels__l_index_proximal__black_477440330.obj) · 38 KB
-- and 327 more
+- and 330 more
 
 Keys pasted in blocks (secret settings) are not saved here, nor are the team and the results of runs.

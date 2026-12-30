@@ -1911,6 +1911,27 @@
             "in": "repo"
         },
         {
+            "path": "paper/motor-load/analyse.py",
+            "size": 3994,
+            "sha256": "7f29c532ad77635350188ad8746527b847841949e8436005c7fd43e163ad2683",
+            "zip": "assets/paper/motor-load/analyse.py",
+            "in": "repo"
+        },
+        {
+            "path": "paper/motor-load/record.py",
+            "size": 3431,
+            "sha256": "45f1fbcc12eaa5a56a5e1661f68fbd4311162826a5dff34069cc2a54a8934b5a",
+            "zip": "assets/paper/motor-load/record.py",
+            "in": "repo"
+        },
+        {
+            "path": "paper/motor-load/results.txt",
+            "size": 3746,
+            "sha256": "a9cd4eab116eaed6e0c56f1b4dacd0f7e06dfa14f83fd89a21c1a5c1bf4d50b3",
+            "zip": "assets/paper/motor-load/results.txt",
+            "in": "repo"
+        },
+        {
             "path": "paper/plan.md",
             "size": 3868,
             "sha256": "f1194724bde8cda721a47fcaf66c646e3c903e52ac68c271da5040f2ff578a69",
@@ -2716,5 +2737,5 @@
             "in": "repo"
         }
     ],
-    "saved": "2026-12-30T15:26:25+00:00"
+    "saved": "2026-12-30T15:47:41+00:00"
 }

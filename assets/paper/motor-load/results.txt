@@ -1,0 +1,43 @@
+done 50 (12625, 64, 6, 28) T 252.3971
+T 12620 mech W 1080 copper 2469 total 3549 brake -482
+energy kJ per robot mean 895.6 sd 24.91 min 862.3 max 947.5 Wh 248.8
+P 1 s average max [3355, 6712, 12462] peak 20ms 31169.11049930964 13008.988603906684
+group  peakNm rms p99 max | rms/peak max/peak | %time>90%peak | maxspeed/noload | mech cop W share
+Knees          360 rms(worst joint) 124.7 p99 359.2 max 411.5 | 0.35 1.14 | 3.073% | spd 20.6/20 | 187.0 658.7  24% [np.str_('l_knee'), np.str_('r_knee')]
+Hips           360 rms(worst joint) 122.8 p99 329.5 max 413.9 | 0.34 1.15 | 1.156% | spd 19.5/20 | 289.1 1052.5  38% [np.str_('l_hip_pitch'), np.str_('r_hip_pitch')]
+Waist          360 rms(worst joint)  77.2 p99 229.2 max 407.7 | 0.21 1.13 | 0.060% | spd 6.7/20 | 46.5 221.9  8% [np.str_('waist_yaw'), np.str_('waist_pitch')]
+Shoulders      160 rms(worst joint)  35.2 p99  95.8 max 183.8 | 0.22 1.15 | 0.040% | spd 16.7/35 | 172.8 257.9  12% [np.str_('r_shoulder_pitch'), np.str_('l_shoulder_pitch')]
+Elbows         160 rms(worst joint)  17.2 p99  57.4 max 139.3 | 0.11 0.87 | 0.000% | spd 12.3/35 | 31.7 36.3  2% [np.str_('l_elbow'), np.str_('r_elbow')]
+Wheels         160 rms(worst joint)  23.2 p99  92.9 max 183.6 | 0.15 1.15 | 0.138% | spd 41.3/60 | 342.5 233.8  16% [np.str_('r_wheel'), np.str_('l_wheel')]
+Neck, wrists   160 rms(worst joint)   7.0 p99  17.2 max  74.9 | 0.04 0.47 | 0.000% | spd 10.5/35 | 10.0 7.9  1% [np.str_('l_wrist_pitch'), np.str_('r_wrist_pitch')]
+distance robot0 301.1700501506365 done0 True
+Skating               67.2 s  5666 W mech 1975  knee max 1.14
+360° in the air       21.6 s  3903 W mech  995  knee max 1.14
+Shuffle               16.8 s  3442 W mech 1179  knee max 1.14
+House                 24.0 s  3440 W mech  922  knee max 1.14
+Down low              16.8 s  3430 W mech  863  knee max 1.14
+The wave              26.4 s  2948 W mech  876  knee max 1.14
+Hip hop with kicks    14.4 s  2589 W mech  729  knee max 1.14
+Samba                  2.4 s  2556 W mech  576  knee max 1.11
+Locking               24.0 s  2524 W mech  683  knee max 1.14
+Maraschino step        2.4 s  2295 W mech  553  knee max 1.00
+Arm waves              4.8 s  2024 W mech  509  knee max 1.11
+What is this?          4.8 s  1948 W mech  471  knee max 0.92
+Cheering               2.4 s  1257 W mech  203  knee max 0.67
+See you in 2027        4.8 s  1192 W mech  151  knee max 1.11
+Good evening           4.8 s  1169 W mech  362  knee max 1.06
+Feeling the beat       4.8 s   918 W mech  106  knee max 0.91
+Play                   4.8 s   808 W mech  107  knee max 1.06
+Do not push            4.8 s   673 W mech   87  knee max 0.85
+knee peaks at [16, 20, 21, 24, 26, 27, 28, 34, 35, 36, 37, 38, 42, 43, 47, 49, 50, 53, 61, 62, 69, 70, 71, 72, 73, 74, 78, 79, 81, 92, 107, 108, 109, 110, 112, 113, 117, 128, 129, 139, 140, 141, 142, 143, 144, 145, 148, 151, 152, 153, 154, 155, 158, 161, 164, 165, 166, 169, 170, 171, 172, 173, 174, 175, 176, 177, 179, 180, 183, 184, 185, 187, 189, 196, 197, 198, 199, 203, 219, 220, 222, 230, 243, 244, 245, 246, 247]
+falls [159.99736 160.01736 160.01736 160.01736 160.27742 160.37744 160.39745
+ 160.39745 160.6175  167.43895 168.03908 168.07909 234.03317 234.05318]
+near fall: tau knees [398.93958 399.65424] faller [411.8131  412.53885]
+knee weakest side strength fallers 343 others 336 p 0.657
+  saturated 157.6-158.6 fallers 5.2% others 6.8% p 0.111
+  saturated 158.6-159.2 fallers 0.8% others 0.4% p 0.171
+  saturated 159.2-159.8 fallers 5.9% others 0.4% p 0.000
+hip_pitch weakest side strength fallers 346 others 338 p 0.511
+  saturated 157.6-158.6 fallers 12.9% others 11.4% p 0.449
+  saturated 158.6-159.2 fallers 0.8% others 2.1% p 0.105
+  saturated 159.2-159.8 fallers 22.0% others 1.2% p 0.000
